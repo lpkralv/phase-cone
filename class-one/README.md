@@ -95,10 +95,13 @@ The higher-fold reduction uses the private helpers `ResidueClass.higherRemainder
 
 ## Palomar
 
-The `ClassOnePalomar` declarations include the GRH and finite-exception
-boundaries, the modulus-two transfer, and the class-one and unrestricted
-real-point limits. The Challenge states the hypotheses for both the older
-interfaces and the version 3 results. [Challenge](../Palomar/ClassOne/Challenge.lean) · [Solution](../Palomar/ClassOne/Solution.lean)
+`ClassOnePalomar` registers the five theorems, four propositions and two
+corollaries in paper version 3, with the main formalized steps identified in
+the paper. The GRH and finite-exception boundaries derive the primitive local
+expansion from their respective zero hypotheses. The modulus-two Euler-deletion
+transfer and the certified integer sign threshold in Proposition 4.4 are also
+included. [Challenge](../Palomar/ClassOne/Challenge.lean) · [Solution](../Palomar/ClassOne/Solution.lean)
 
-The submission metadata maps the declarations to version 3, including the
-certified sign threshold in Proposition 4.4. [Hexagon 2611.01114v3](https://hexagonmath.org/2611.01114v3) · [Zenodo 24613364](https://doi.org/10.5281/zenodo.24613364) · [Metadata](formalization.yaml) · [Comparator](comparator.json)
+The metadata maps the registered declarations to the paper's numbering and
+lists their premises. The library and its check file cover a broader set of
+declarations. [Check.lean](Check.lean) · [Hexagon 2611.01114v3](https://hexagonmath.org/2611.01114v3) · [Zenodo 24613364](https://doi.org/10.5281/zenodo.24613364) · [Metadata](formalization.yaml) · [Comparator](comparator.json)
