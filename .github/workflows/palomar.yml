@@ -70,5 +70,5 @@ jobs:
       execution_profile: palomar-standard-v1
       request_id: ${{ inputs[matrix.request_input] || matrix.default_id }}
       options: >-
-        ${{ format('{{"comparator_config_path":"{0}/comparator.json","formalization_path":"{0}/formalization.yaml","authorization_relationship":{1}}}',
+        ${{ format('{{"comparator_config_path":"{0}/comparator.json","formalization_metadata_path":"{0}/formalization.yaml","authorization_relationship":{1}}}',
         matrix.folder, toJSON(inputs.authorization_relationship || 'I am a responsible author or maintainer')) }}
