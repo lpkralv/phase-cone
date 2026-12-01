@@ -1,7 +1,9 @@
-import GoldbachBoundaries.Phi2HInf.Fill.cauchy_meromorphic
+module
+
+public import GoldbachBoundaries.Phi2HInf.Fill.cauchy_meromorphic
 
 /-! A finite exceptional slot makes the remaining pair catalogue locally finite everywhere. -/
-noncomputable section
+public noncomputable section
 open Complex Filter Topology Set Metric
 namespace GoldbachBoundaries.Phi2HInf
 open GoldbachBoundaries Paper2 Phi2Proof

@@ -1,9 +1,11 @@
-import GoldbachBoundaries.PhiR.UnsubtractedGap
-import PrimeNumberTheoremAnd.Mathlib.NumberTheory.LSeries.RiemannZetaHadamard
+module
+
+public import GoldbachBoundaries.PhiR.UnsubtractedGap
+public import PrimeNumberTheoremAnd.Mathlib.NumberTheory.LSeries.RiemannZetaHadamard
 
 /-! # The Hadamard zero sum and the real-point tail -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex ComplexConjugate Complex.Hadamard Filter Set Topology
 

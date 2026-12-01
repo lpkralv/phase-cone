@@ -1,5 +1,7 @@
-import GoldbachBoundaries.Paper2.M5.FilterII
-import GoldbachBoundaries.Paper2.M5.Fill.F4Common
+module
+
+public import GoldbachBoundaries.Paper2.M5.FilterII
+public import GoldbachBoundaries.Paper2.M5.Fill.F4Common
 
 /-!
 # Filler F4: `evalH_root_bound`
@@ -9,7 +11,7 @@ leading coefficient `a ∈ ℂ[z]` is non-zero, so `E = {z : a(z) = 0}` is finit
 `H(z, ·)` is a non-zero polynomial of degree `≤ d = natDegree P`, with at most `d` roots.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

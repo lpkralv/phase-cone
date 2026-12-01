@@ -1,6 +1,8 @@
-import GoldbachBoundaries.Paper2.M1.Residue
-import GoldbachBoundaries.Paper2.M1.Fill.Fdelta_spec
-import GoldbachBoundaries.Paper2.M1.Fill.pinchPairs_finite
+module
+
+public import GoldbachBoundaries.Paper2.M1.Residue
+public import GoldbachBoundaries.Paper2.M1.Fill.Fdelta_spec
+public import GoldbachBoundaries.Paper2.M1.Fill.pinchPairs_finite
 
 /-!
 # Fill: `finsum_nu_eq_pairSum`
@@ -17,7 +19,7 @@ The paper's three cases are replaced by one bookkeeping identity. Write `g(x) = 
 So `∑_{x ∈ S} ν(x) g(x) = ∑_{Re a > c} f + ∑_{Re a ≤ c} f = 𝓡(s₀)`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

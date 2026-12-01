@@ -1,5 +1,7 @@
-import GoldbachBoundaries.Paper2.M4b.Fill.C1Common
-import GoldbachBoundaries.Paper2.M4b.Fill.differentiableOn_Ilog
+module
+
+public import GoldbachBoundaries.Paper2.M4b.Fill.C1Common
+public import GoldbachBoundaries.Paper2.M4b.Fill.differentiableOn_Ilog
 
 /-!
 # M4b filler C1: `differentiableOn_Iminus_Iplus`
@@ -9,7 +11,7 @@ a pole (`Ilog_eq_of_no_pole`, through `FillC1.Ilog_eq_of_lines`), and the fixed-
 (`differentiableOn_Ilog`).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

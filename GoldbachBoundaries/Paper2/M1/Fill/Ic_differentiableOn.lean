@@ -1,7 +1,9 @@
-import GoldbachBoundaries.Paper2.M1.Fill.E1Common
-import GoldbachBoundaries.Paper2.M1.Fill.«differentiableOn_verticalIntegral'»
-import GoldbachBoundaries.Paper2.M1.Fill.half_le_Binf
-import GoldbachBoundaries.Paper2.M1.Fill.isOpen_RegC
+module
+
+public import GoldbachBoundaries.Paper2.M1.Fill.E1Common
+public import GoldbachBoundaries.Paper2.M1.Fill.«differentiableOn_verticalIntegral'»
+public import GoldbachBoundaries.Paper2.M1.Fill.half_le_Binf
+public import GoldbachBoundaries.Paper2.M1.Fill.isOpen_RegC
 
 /-!
 # Filler E1: `Ic_differentiableOn` (Step 2 of `nr:thm:cont`)
@@ -13,7 +15,7 @@ On the line `Re w = c` no point is in `Σ_Q` (it would be in `F_δ` with `Re = c
 `differentiableOn_verticalIntegral'`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

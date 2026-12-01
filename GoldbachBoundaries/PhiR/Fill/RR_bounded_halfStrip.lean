@@ -1,4 +1,6 @@
-import GoldbachBoundaries.PhiR.Proof.M1Mellin
+module
+
+public import GoldbachBoundaries.PhiR.Proof.M1Mellin
 
 /-!
 On `a ≤ σ ≤ r + 2` the closed rectangle is compact and inside `σ > r - 3/2`, where `R` is continuous. On `σ ≥ r + 2`,
@@ -6,7 +8,7 @@ On `a ≤ σ ≤ r + 2` the closed rectangle is compact and inside `σ > r - 3/2
 series at the left edge (`Φ_r` at `r + 2`, `ζ` and `ζ'/ζ` at `3`, `Φ₂` at `4`), while `|1/P_j(s)| ≤ 1`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 

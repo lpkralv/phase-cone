@@ -1,7 +1,9 @@
-import GoldbachBoundaries.Paper2.M6.Fill.isOpen_OmegaP
-import GoldbachBoundaries.Paper2.M6.Fill.isPathConnected_OmegaP
+module
 
-noncomputable section
+public import GoldbachBoundaries.Paper2.M6.Fill.isOpen_OmegaP
+public import GoldbachBoundaries.Paper2.M6.Fill.isPathConnected_OmegaP
+
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

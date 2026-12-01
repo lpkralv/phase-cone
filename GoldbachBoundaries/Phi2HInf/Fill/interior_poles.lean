@@ -1,9 +1,11 @@
-import GoldbachBoundaries.Phi2HInf.Fill.phi2_hinf_continuation
-import GoldbachBoundaries.Phi2HInf.Proof.M3Cone
-import GoldbachBoundaries.Paper2.M5.Fill.exists_ordinate_in_interval
+module
+
+public import GoldbachBoundaries.Phi2HInf.Fill.phi2_hinf_continuation
+public import GoldbachBoundaries.Phi2HInf.Proof.M3Cone
+public import GoldbachBoundaries.Paper2.M5.Fill.exists_ordinate_in_interval
 
 /-! Route B §6.1: approach from the right and exclude every low collision. -/
-noncomputable section
+public noncomputable section
 open Complex Filter Topology Set Metric ComplexConjugate
 namespace GoldbachBoundaries.Phi2HInf
 open GoldbachBoundaries Paper2 Phi2Proof

@@ -1,6 +1,8 @@
-import GoldbachBoundaries.Paper2.M2.Rigidity
-import GoldbachBoundaries.Paper2.M2.Fill.ncard_zeros_le_Nzero
-import GoldbachBoundaries.Paper2.M2.Fill.Nzero_le_mul_log
+module
+
+public import GoldbachBoundaries.Paper2.M2.Rigidity
+public import GoldbachBoundaries.Paper2.M2.Fill.ncard_zeros_le_Nzero
+public import GoldbachBoundaries.Paper2.M2.Fill.Nzero_le_mul_log
 
 /-! Filler C: `ncard_notGood_le` of `Paper2/M2/Single.lean`.
 
@@ -9,7 +11,7 @@ For each bad pair `p = (ρ, q)` choose a representation `(ρ', k) ≠ (ρ, q)` o
 of `Φ` by `2` (the fibre lies in `rigPairs z`). So `#bad ≤ 2 N(2X) ≤ 4X log(2X)`. If the bad set is infinite its
 `ncard` is `0` and the bound is trivial. -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

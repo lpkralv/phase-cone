@@ -1,8 +1,11 @@
-import GoldbachBoundaries.PhaseCone.Sector
+module
+
+public import GoldbachBoundaries.PhaseCone.Sector
+import all GoldbachBoundaries.PhaseCone.Sector
 
 /-! The sector cone with polynomial coefficient mass in unit height bins. -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Set Topology
 
@@ -10,8 +13,7 @@ namespace GoldbachBoundaries.PhaseCone
 
 open Phi2HInf
 
--- Sector is a legacy module, so `import all` is unavailable. Resolve its
--- private helpers by their Lean names to reuse them without editing Sector.lean.
+-- Resolve the private helpers made available by `import all`.
 open Lean in
 local macro "sector_helper " name:ident : term =>
   pure (mkIdent (mkPrivateNameCore `GoldbachBoundaries.PhaseCone.Sector

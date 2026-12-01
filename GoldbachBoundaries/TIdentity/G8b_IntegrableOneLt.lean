@@ -1,4 +1,6 @@
-import GoldbachBoundaries.TIdentity.Basic
+module
+
+public import GoldbachBoundaries.TIdentity.Basic
 
 /-!
 # G8b: `Γ Q` is integrable on vertical lines `Re z = σ > 1`
@@ -7,7 +9,7 @@ The two line-integrability helpers `continuous_Gamma_line` and `integrable_Gamma
 (shared with G8c) are in `Basic.lean`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 open scoped Interval

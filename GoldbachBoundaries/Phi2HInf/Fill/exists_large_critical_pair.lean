@@ -1,9 +1,11 @@
-import GoldbachBoundaries.Phi2HInf.Fill.critical_basic
-import GoldbachBoundaries.Density
-import GoldbachBoundaries.Paper2.M5.Fill.exists_ordinate_in_interval
+module
+
+public import GoldbachBoundaries.Phi2HInf.Fill.critical_basic
+public import GoldbachBoundaries.Density
+public import GoldbachBoundaries.Paper2.M5.Fill.exists_ordinate_in_interval
 
 /-! Route B §6.2: eventual criticality replaces both uses of global RH in the template. -/
-noncomputable section
+public noncomputable section
 open Complex Filter Topology Set Metric ComplexConjugate
 namespace GoldbachBoundaries.Phi2HInf
 open GoldbachBoundaries Paper2

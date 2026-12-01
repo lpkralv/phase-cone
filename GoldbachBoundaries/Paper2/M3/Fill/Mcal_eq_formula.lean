@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M3.Real
+module
+
+public import GoldbachBoundaries.Paper2.M3.Real
 
 /-!
 # `Mcal_eq_formula`: `(nr:eq:hsq)` for `σ > 2`
@@ -7,7 +9,7 @@ A real lemma of `Hsq.lean`, moved here so that `Fill/tendsto_sub_two_mul_Gamma_T
 `Hsq.lean` (which imports that fill file). Statement and proof unchanged.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

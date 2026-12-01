@@ -1,9 +1,11 @@
-import GoldbachBoundaries.Phi2HInf.Fill.critical_boundary
-import GoldbachBoundaries.Phi2HInf.Fill.interior_poles
-import GoldbachBoundaries.PhiR.Fill.noMeromorphicExtensionAt_iff_of_eq_add_mul
+module
+
+public import GoldbachBoundaries.Phi2HInf.Fill.critical_boundary
+public import GoldbachBoundaries.Phi2HInf.Fill.interior_poles
+public import GoldbachBoundaries.PhiR.Fill.noMeromorphicExtensionAt_iff_of_eq_add_mul
 
 /-! Route B §6: genuine interior poles versus critical-pair radial limits. -/
-noncomputable section
+public noncomputable section
 open Complex Filter Topology Set Metric
 namespace GoldbachBoundaries.Phi2HInf
 open GoldbachBoundaries Paper2 Phi2Proof

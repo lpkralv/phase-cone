@@ -1,8 +1,10 @@
-import GoldbachBoundaries.Paper2.M2.Fill.BCommon
+module
+
+public import GoldbachBoundaries.Paper2.M2.Fill.BCommon
 
 /-! Filler group B: `singlePairs_finite_ncard_ge` (`Single.lean`). The proof is `singlePairs_finite_ncard_geB` in `Fill/BCommon.lean`. -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

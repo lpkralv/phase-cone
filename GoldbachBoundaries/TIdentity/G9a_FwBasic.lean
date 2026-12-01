@@ -1,4 +1,6 @@
-import GoldbachBoundaries.TIdentity.Basic
+module
+
+public import GoldbachBoundaries.TIdentity.Basic
 
 /-!
 # G9a: `Fw_continuousOn_and_le_exp`
@@ -6,7 +8,7 @@ import GoldbachBoundaries.TIdentity.Basic
 The summability helper `summable_log_mul_exp_neg` (shared with G9b, G9c) is in `Basic.lean`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 open scoped Interval

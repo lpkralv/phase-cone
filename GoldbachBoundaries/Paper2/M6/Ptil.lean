@@ -1,8 +1,10 @@
-import GoldbachBoundaries.Paper2.M6.Omega
-import GoldbachBoundaries.Paper2.M6.Fill.hasDerivAt_Ptil
-import GoldbachBoundaries.Paper2.M6.Fill.Ptil_eqOn_P
-import GoldbachBoundaries.Paper2.M6.Fill.P_conj
-import GoldbachBoundaries.Paper2.M6.Fill.Ptil_conj
+module
+
+public import GoldbachBoundaries.Paper2.M6.Omega
+public import GoldbachBoundaries.Paper2.M6.Fill.hasDerivAt_Ptil
+public import GoldbachBoundaries.Paper2.M6.Fill.Ptil_eqOn_P
+public import GoldbachBoundaries.Paper2.M6.Fill.P_conj
+public import GoldbachBoundaries.Paper2.M6.Fill.Ptil_conj
 
 /-!
 # M6: the principal sheet `P̃` (`cl:lem:P`(ii))
@@ -16,7 +18,7 @@ path in the simply connected `Ω`; the explicit formula uses only that eastward 
 `nr:lem:Q`(i)), but `Σ̄ = Σ` is unconditional (paper 1's `conj_mem_nontrivialZeros`).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

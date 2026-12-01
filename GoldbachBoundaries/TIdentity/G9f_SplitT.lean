@@ -1,12 +1,14 @@
-import GoldbachBoundaries.TIdentity.G9b_MellinFw
-import GoldbachBoundaries.TIdentity.G9c_MellinFwSq
+module
+
+public import GoldbachBoundaries.TIdentity.G9b_MellinFw
+public import GoldbachBoundaries.TIdentity.G9c_MellinFwSq
 
 /-!
 Uses `mellin_Fw` (G9b, at `s - 1`) and `mellin_Fw_sq` (G9c). The elementary facts about `t^r` on
 `(0, 1]` are local `have`s here (the same facts are top-level lemmas in `G9e_SplitQ.lean`).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 open scoped Interval

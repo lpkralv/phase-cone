@@ -1,7 +1,9 @@
-import GoldbachBoundaries.Paper2.M2.LW
-import GoldbachBoundaries.Paper2.M2.Fill.pinchPairs_other_mem
+module
 
-noncomputable section
+public import GoldbachBoundaries.Paper2.M2.LW
+public import GoldbachBoundaries.Paper2.M2.Fill.pinchPairs_other_mem
+
+public noncomputable section
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 namespace GoldbachBoundaries.Paper2.M2
 open GoldbachBoundaries GoldbachBoundaries.Paper2 GoldbachBoundaries.Paper2.M1

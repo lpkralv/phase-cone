@@ -1,8 +1,10 @@
-import GoldbachBoundaries.ResidueClass.Smoothed
+module
+
+public import GoldbachBoundaries.ResidueClass.Smoothed
 
 /-! # Mellin transforms of the square and finite powers of the smoothed sum -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Set MeasureTheory
 

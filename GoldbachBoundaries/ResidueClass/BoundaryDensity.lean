@@ -1,9 +1,11 @@
-import GoldbachBoundaries.ResidueClass.WeightedCone
-import GoldbachBoundaries.Phi2.Proof.M5Boundary
+module
+
+public import GoldbachBoundaries.ResidueClass.WeightedCone
+public import GoldbachBoundaries.Phi2.Proof.M5Boundary
 
 /-! # Density of nonzero binary residues from zeta ordinates -/
 
-noncomputable section
+public noncomputable section
 
 open Complex ComplexConjugate Set
 

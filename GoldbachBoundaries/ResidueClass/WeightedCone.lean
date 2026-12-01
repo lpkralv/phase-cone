@@ -1,9 +1,11 @@
-import GoldbachBoundaries.ResidueClass.RadialLimit
-import GoldbachBoundaries.Phi2HInf.Fill.sum_bKer_ne_zero_hinf
+module
+
+public import GoldbachBoundaries.ResidueClass.RadialLimit
+public import GoldbachBoundaries.Phi2HInf.Fill.sum_bKer_ne_zero_hinf
 
 /-! # Noncancellation of the large critical pairs -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Set Filter
 

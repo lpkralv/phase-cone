@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M5.Fill.F2Common
+module
+
+public import GoldbachBoundaries.Paper2.M5.Fill.F2Common
 
 /-!
 # Fill: `filter_rect_limit` (group F2)
@@ -14,7 +16,7 @@ into the two horizontal sides and the two differences "truncated line integral m
 * Horizontal sides: `|gH| ≤ K(1 + Y')^{-4} · C log² Y' · B(1 + |τ₀|)(1 + Y') ≤ M/(1 + Y')`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 open scoped Interval

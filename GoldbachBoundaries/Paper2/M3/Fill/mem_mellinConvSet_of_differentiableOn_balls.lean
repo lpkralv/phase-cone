@@ -1,7 +1,9 @@
-import GoldbachBoundaries.Paper2.M3.Landau
-import GoldbachBoundaries.Paper2.M3.Fill.measurable_phiH
-import GoldbachBoundaries.Paper2.M3.Fill.laplaceConvSet_phiH
-import GoldbachBoundaries.Paper2.M3.Fill.laplace_phiH_eq_Mcal
+module
+
+public import GoldbachBoundaries.Paper2.M3.Landau
+public import GoldbachBoundaries.Paper2.M3.Fill.measurable_phiH
+public import GoldbachBoundaries.Paper2.M3.Fill.laplaceConvSet_phiH
+public import GoldbachBoundaries.Paper2.M3.Fill.laplace_phiH_eq_Mcal
 
 /-!
 # Fill: `mem_mellinConvSet_of_differentiableOn_balls` (filler group F)
@@ -12,7 +14,7 @@ Step 2 of `nr:thm:test`. If some `x > a` were outside `S = mellinConvSet`, then 
 containing `2`) gives `Mt = 𝓛 φ` on `Δ(σ_c, r σ_c) ∩ {Re > σ_c}`, contradicting Landau (`laplace_no_extension`).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

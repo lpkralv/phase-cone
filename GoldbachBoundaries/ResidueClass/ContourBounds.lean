@@ -1,9 +1,11 @@
-import GoldbachBoundaries.ResidueClass.LocalLogDerivative
-import GoldbachBoundaries.ResidueClass.SelectedHeights
+module
+
+public import GoldbachBoundaries.ResidueClass.LocalLogDerivative
+public import GoldbachBoundaries.ResidueClass.SelectedHeights
 
 /-! # Bounds for the character average on the positive contour -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Set MeasureTheory
 

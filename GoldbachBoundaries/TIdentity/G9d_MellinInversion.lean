@@ -1,6 +1,8 @@
-import GoldbachBoundaries.TIdentity.G8b_IntegrableOneLt
-import GoldbachBoundaries.TIdentity.G9a_FwBasic
-import GoldbachBoundaries.TIdentity.G9b_MellinFw
+module
+
+public import GoldbachBoundaries.TIdentity.G8b_IntegrableOneLt
+public import GoldbachBoundaries.TIdentity.G9a_FwBasic
+public import GoldbachBoundaries.TIdentity.G9b_MellinFw
 
 /-!
 # G9d: `Fw_eq_verticalIntegral'`
@@ -9,7 +11,7 @@ Mellin inversion (`mellinInv_mellin_eq`) for `F`, then the normalization
 `mellinInv c g t = (2π)⁻¹ ∫ t^{-(c+iy)} g(c+iy) dy = (2πi)⁻¹ · (i ∫ ...) = VerticalIntegral' ...`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 open scoped Interval

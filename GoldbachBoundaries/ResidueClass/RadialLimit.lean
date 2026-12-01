@@ -1,8 +1,10 @@
-import GoldbachBoundaries.ResidueClass.CauchySquare
+module
+
+public import GoldbachBoundaries.ResidueClass.CauchySquare
 
 /-! # Radial limits of the binary Cauchy series -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Set Topology
 

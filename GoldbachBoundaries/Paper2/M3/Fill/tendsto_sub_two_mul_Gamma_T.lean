@@ -1,8 +1,10 @@
-import GoldbachBoundaries.Paper2.M3.Fill.CCommon
-import GoldbachBoundaries.Paper2.M3.Fill.tendsto_sub_two_mul_Mcal
-import GoldbachBoundaries.Paper2.M3.Fill.Mcal_eq_formula
+module
 
-noncomputable section
+public import GoldbachBoundaries.Paper2.M3.Fill.CCommon
+public import GoldbachBoundaries.Paper2.M3.Fill.tendsto_sub_two_mul_Mcal
+public import GoldbachBoundaries.Paper2.M3.Fill.Mcal_eq_formula
+
+public noncomputable section
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 namespace GoldbachBoundaries.Paper2.M3
 open GoldbachBoundaries GoldbachBoundaries.Paper2 GoldbachBoundaries.Paper2.M1

@@ -1,7 +1,9 @@
-import GoldbachBoundaries.Paper2.M1.Fill.E2Common
-import GoldbachBoundaries.Paper2.M1.Fill.isQCont_eventuallyEq
+module
 
-noncomputable section
+public import GoldbachBoundaries.Paper2.M1.Fill.E2Common
+public import GoldbachBoundaries.Paper2.M1.Fill.isQCont_eventuallyEq
+
+public noncomputable section
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 namespace GoldbachBoundaries.Paper2.M1
 open GoldbachBoundaries GoldbachBoundaries.Paper2

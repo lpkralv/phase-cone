@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M5.FilterII
+module
+
+public import GoldbachBoundaries.Paper2.M5.FilterII
 
 /-!
 # Filler F4: `CH_eq_two_terms`
@@ -8,7 +10,7 @@ Under RH and (F), the index type of `C_H(τ₀)` is `{(ρ₁, ρ₂), (ρ₂, ρ
 the symmetry of `H`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

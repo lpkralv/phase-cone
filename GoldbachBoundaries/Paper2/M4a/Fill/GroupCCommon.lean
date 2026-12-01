@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M4a.Fill.isBigO_integral_param
+module
+
+public import GoldbachBoundaries.Paper2.M4a.Fill.isBigO_integral_param
 
 /-!
 # Fill (group C): shared helpers for the expansions of `J_{ab}` near pinches
@@ -10,7 +12,7 @@ import GoldbachBoundaries.Paper2.M4a.Fill.isBigO_integral_param
   `F(s) - (ψ(0)∫w)(s - α)^m = O((s - α)^{m+1})` at `α` (from `isBigO_integral_param`).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

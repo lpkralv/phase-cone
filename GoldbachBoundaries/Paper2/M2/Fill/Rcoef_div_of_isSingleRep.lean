@@ -1,9 +1,11 @@
-import GoldbachBoundaries.Paper2.M2.Rigidity
+module
+
+public import GoldbachBoundaries.Paper2.M2.Rigidity
 
 /-! Filler C: `Rcoef_div_of_isSingleRep` of `Paper2/M2/Single.lean`. The computation follows the proof of
 `cor_one_add_values` in `Paper2/Statements.lean`. -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

@@ -1,5 +1,7 @@
-import GoldbachBoundaries.Paper2.M4b.Mero
-import GoldbachBoundaries.Paper2.M4b.Fill.exists_pole_near_line
+module
+
+public import GoldbachBoundaries.Paper2.M4b.Mero
+public import GoldbachBoundaries.Paper2.M4b.Fill.exists_pole_near_line
 
 /-!
 # M4b: Theorem E (iii) (`cl:thm:mero`(iii)), the natural boundary of `D^log`
@@ -12,7 +14,7 @@ poles accumulating at `s₀` exclude a meromorphic extension there (paper 1's
 `noMeromorphicExtensionAt_of_poles_in_every_ball`).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

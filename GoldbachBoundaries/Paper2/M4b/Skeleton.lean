@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M4b.SeriesS
+module
+
+public import GoldbachBoundaries.Paper2.M4b.SeriesS
 
 /-!
 # M4b skeleton: the targets of Milestone M4b (Theorem E and the hypothesis checks of Section 4)

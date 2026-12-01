@@ -1,14 +1,16 @@
-import GoldbachBoundaries.Paper2.M5.General
-import GoldbachBoundaries.Paper2.M5.Fill.QCommon
-import GoldbachBoundaries.Paper2.M5.Fill.poleSetQ_re_cases
-import GoldbachBoundaries.Paper2.M5.Fill.norm_sigmaTail_four_le
+module
+
+public import GoldbachBoundaries.Paper2.M5.General
+public import GoldbachBoundaries.Paper2.M5.Fill.QCommon
+public import GoldbachBoundaries.Paper2.M5.Fill.poleSetQ_re_cases
+public import GoldbachBoundaries.Paper2.M5.Fill.norm_sigmaTail_four_le
 
 /-! Filler group Q: `Qleft_i` (`Qleft.lean`). `w = x₀ + iy`, `1/3 < x₀ < 1/2`. Off `Σ_Q` by `poleSetQ_re_cases`.
 For `|y| ≥ 2`: `Q(w) = A(w) - A(2w) - A(3w) + tail`; `norm_negLogDerivZeta_le_of_sep` at `w` (`δ = 1/2 - x₀`) and at
 `2w` (`δ = 2x₀ - 1/2`), using RH (`Re ρ = 1/2`); `Re 3w = 3x₀ > 1`; the tail by `norm_sigmaTail_four_le`. For
 `|y| ≤ 2`: `Qcont` is continuous on the compact segment (it misses `Σ_Q`). -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

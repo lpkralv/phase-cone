@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M5.Tk
+module
+
+public import GoldbachBoundaries.Paper2.M5.Tk
 
 /-!
 # Filler F4: shared helpers
@@ -6,7 +8,7 @@ import GoldbachBoundaries.Paper2.M5.Tk
 `evalH` as an iterated univariate evaluation (`MvPolynomial.finSuccEquiv`), and the swap of the two variables.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

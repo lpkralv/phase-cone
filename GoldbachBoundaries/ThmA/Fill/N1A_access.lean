@@ -1,8 +1,10 @@
-import GoldbachBoundaries.ThmA.G18_LocalAccess
-import GoldbachBoundaries.ThmA.Fill.PsegA_split
-import GoldbachBoundaries.ThmA.Fill.Qcont_pole_split
-import GoldbachBoundaries.ThmA.Fill.differentiableOn_intervalIntegral_of_continuousOn
-import GoldbachBoundaries.ThmA.Fill.logInt
+module
+
+public import GoldbachBoundaries.ThmA.G18_LocalAccess
+public import GoldbachBoundaries.ThmA.Fill.PsegA_split
+public import GoldbachBoundaries.ThmA.Fill.Qcont_pole_split
+public import GoldbachBoundaries.ThmA.Fill.differentiableOn_intervalIntegral_of_continuousOn
+public import GoldbachBoundaries.ThmA.Fill.logInt
 
 /-!
 # Fill: `N1A_access` (G19c, `lem:access`(i), and (ii) for `N₁`)
@@ -22,7 +24,7 @@ compact box and the parameter `u'` to `[0, 1-b]`, which changes nothing on the b
 around `[-t₀, 1-b-t₀]`.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory
 open scoped Interval

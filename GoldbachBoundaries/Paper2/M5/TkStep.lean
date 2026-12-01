@@ -1,13 +1,15 @@
-import GoldbachBoundaries.Paper2.M5.TkLine
-import GoldbachBoundaries.Paper2.M5.Fill.differentiableOn_TkPlus_TkMin
-import GoldbachBoundaries.Paper2.M5.Fill.TkStep_eq_upper
-import GoldbachBoundaries.Paper2.M5.Fill.TkStep_eq_strip
-import GoldbachBoundaries.Paper2.M5.Fill.meromorphicOn_TkStep
-import GoldbachBoundaries.Paper2.M5.Fill.TkStep_pole_facts
-import GoldbachBoundaries.Paper2.M5.Fill.TkStep_strip_formula
-import GoldbachBoundaries.Paper2.M5.Fill.TkStep_growth
-import GoldbachBoundaries.Paper2.M5.Fill.tkPack_one
-import GoldbachBoundaries.Paper2.M5.Fill.eventuallyEq_of_tkPack
+module
+
+public import GoldbachBoundaries.Paper2.M5.TkLine
+public import GoldbachBoundaries.Paper2.M5.Fill.differentiableOn_TkPlus_TkMin
+public import GoldbachBoundaries.Paper2.M5.Fill.TkStep_eq_upper
+public import GoldbachBoundaries.Paper2.M5.Fill.TkStep_eq_strip
+public import GoldbachBoundaries.Paper2.M5.Fill.meromorphicOn_TkStep
+public import GoldbachBoundaries.Paper2.M5.Fill.TkStep_pole_facts
+public import GoldbachBoundaries.Paper2.M5.Fill.TkStep_strip_formula
+public import GoldbachBoundaries.Paper2.M5.Fill.TkStep_growth
+public import GoldbachBoundaries.Paper2.M5.Fill.tkPack_one
+public import GoldbachBoundaries.Paper2.M5.Fill.eventuallyEq_of_tkPack
 
 /-!
 # M5: the induction step of `cl:thm:Tk` (Theorem G)
@@ -29,7 +31,7 @@ The three regions of the paper's proof, with `k = m + 1`:
 The growth (iv) is region (b)'s formula with a fixed line (`TkStep_growth`, through `norm_TkLine_le`, so (Z6)).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

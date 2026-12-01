@@ -1,4 +1,6 @@
-import GoldbachBoundaries.ThmA.Fill.differentiableOn_intervalIntegral_of_continuousOn
+module
+
+public import GoldbachBoundaries.ThmA.Fill.differentiableOn_intervalIntegral_of_continuousOn
 
 /-!
 # Fill, Group C: shared helpers for the log and Cauchy kernel lemmas (G18a, G18b, G19a, G19b)
@@ -13,7 +15,7 @@ import GoldbachBoundaries.ThmA.Fill.differentiableOn_intervalIntegral_of_continu
   splitting off `f(-δ)/(δ+u)`).
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory
 open scoped Interval

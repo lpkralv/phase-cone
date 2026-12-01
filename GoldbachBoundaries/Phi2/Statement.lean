@@ -1,5 +1,7 @@
-import GoldbachBoundaries.Phi2.Defs
-import GoldbachBoundaries.Phi2.Proof.M5Boundary
+module
+
+public import GoldbachBoundaries.Phi2.Defs
+public import GoldbachBoundaries.Phi2.Proof.M5Boundary
 
 /-!
 The statement is in the style of paper 1's `thm_B` (parts 2 and 3): a meromorphic continuation of `Φ₂` to `ℍ` with
@@ -13,7 +15,7 @@ expansion of `ζ'/ζ`, and Littlewood's gap theorem `ZLittlewood` (paper 2's (Z8
 proved (`Phi2Proof.Z1_of_RH`).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric
 

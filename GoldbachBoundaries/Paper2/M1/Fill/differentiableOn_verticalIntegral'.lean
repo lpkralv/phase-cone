@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M1.Shift
+module
+
+public import GoldbachBoundaries.Paper2.M1.Shift
 
 /-!
 # Fill: `differentiableOn_verticalIntegral'`
@@ -10,7 +12,7 @@ radius `R/2` bounds `‖∂ₛ F(s, c + iy)‖ ≤ g(y)/(R/2)` for `s ∈ ball s
 measurable in `y` as a pointwise limit of difference quotients, each continuous in `y`.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

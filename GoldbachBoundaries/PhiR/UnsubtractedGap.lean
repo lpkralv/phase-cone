@@ -1,10 +1,12 @@
-import GoldbachBoundaries.PhiR.LowZerosSpec
-import GoldbachBoundaries.PhiR.UnsubtractedSign
-import Mathlib.Analysis.SpecialFunctions.Complex.Arctan
+module
+
+public import GoldbachBoundaries.PhiR.LowZerosSpec
+public import GoldbachBoundaries.PhiR.UnsubtractedSign
+public import Mathlib.Analysis.SpecialFunctions.Complex.Arctan
 
 /-! # The integer gap for the unsubtracted real-point limit -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Set
 

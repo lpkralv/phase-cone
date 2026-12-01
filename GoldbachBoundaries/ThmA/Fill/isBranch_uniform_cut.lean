@@ -1,8 +1,10 @@
-import GoldbachBoundaries.ThmA.G20_Branches
-import GoldbachBoundaries.ThmA.Fill.GCommon
-import GoldbachBoundaries.ThmA.Fill.jump_of_access
-import GoldbachBoundaries.ThmA.Fill.J_spec
-import GoldbachBoundaries.ThmA.Fill.cutDisc_facts
+module
+
+public import GoldbachBoundaries.ThmA.G20_Branches
+public import GoldbachBoundaries.ThmA.Fill.GCommon
+public import GoldbachBoundaries.ThmA.Fill.jump_of_access
+public import GoldbachBoundaries.ThmA.Fill.J_spec
+public import GoldbachBoundaries.ThmA.Fill.cutDisc_facts
 
 /-!
 # Fill: `isBranch_uniform_cut` (`prop:branches`, the discs `V_p` at cut points)
@@ -15,7 +17,7 @@ and is a branch at every point of `V` (its germ at points of `Ω_ℍ ∩ V` is `
 `Gn + (M_α + m₀)`).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric
 

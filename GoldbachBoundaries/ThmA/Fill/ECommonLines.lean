@@ -1,8 +1,10 @@
-import GoldbachBoundaries.ThmA.G16_Decomp
-import GoldbachBoundaries.ThmA.Fill.ECommonDom
-import GoldbachBoundaries.ThmA.Fill.norm_Eaux_le
-import GoldbachBoundaries.ThmA.Fill.Pv_eq_Eb_add
-import GoldbachBoundaries.ThmA.Fill.exists_Eaux
+module
+
+public import GoldbachBoundaries.ThmA.G16_Decomp
+public import GoldbachBoundaries.ThmA.Fill.ECommonDom
+public import GoldbachBoundaries.ThmA.Fill.norm_Eaux_le
+public import GoldbachBoundaries.ThmA.Fill.Pv_eq_Eb_add
+public import GoldbachBoundaries.ThmA.Fill.exists_Eaux
 
 /-!
 # Fill, Group E: vertical-line tools and `E_b` on vertical lines (owner: E_b-shift filler)
@@ -22,7 +24,7 @@ Helpers (prefix `lines_`):
 * `lines_aestronglyMeasurable`: measurability of `y ↦ Γ E_b t^{-z}` on `Re z = σ > 1/2`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory
 open scoped Interval

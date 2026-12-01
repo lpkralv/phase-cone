@@ -1,8 +1,10 @@
-import GoldbachBoundaries.Phi2.Fill.ACommon
+module
+
+public import GoldbachBoundaries.Phi2.Fill.ACommon
 
 /-! Filler A: `norm_hL_le` (M1). Proof in `Phi2/Fill/ACommon.lean` (`FillA.continuousOn_hL'`, `norm_hL_le'`, ports of `TIdentity.continuousOn_hErr`, `norm_hErr_le`). -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 

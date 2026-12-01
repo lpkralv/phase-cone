@@ -1,7 +1,9 @@
-import GoldbachBoundaries.T0HInf.InverseMellinDerivative
+module
+
+public import GoldbachBoundaries.T0HInf.InverseMellinDerivative
 
 /-! Apply the Euler filter `1 + x d/dx` inside an absolutely convergent inverse Mellin integral. -/
-noncomputable section
+public noncomputable section
 open Complex Filter Topology Set Metric MeasureTheory
 namespace GoldbachBoundaries.T0HInf
 open GoldbachBoundaries Paper2

@@ -1,4 +1,6 @@
-import GoldbachBoundaries.ThmA.G20_Branches
+module
+
+public import GoldbachBoundaries.ThmA.G20_Branches
 
 /-!
 # Group G shared helpers (access discs, jump, branches)
@@ -7,7 +9,7 @@ Elementary geometry of discs centred on the line `α + ℝ v` and the identity t
 subset. Used by `jump_of_access` and `isBranch_uniform_cut`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric
 

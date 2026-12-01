@@ -1,9 +1,11 @@
-import GoldbachBoundaries.Paper2.M5.FilterII
-import GoldbachBoundaries.Paper2.M5.Fill.evalH_root_bound
-import GoldbachBoundaries.Paper2.M5.Fill.exists_ordinate_in_interval
-import GoldbachBoundaries.Paper2.M5.Fill.CH_eq_two_terms
-import GoldbachBoundaries.Paper2.M5.Fill.exists_tau0_CH_ne_zero
-import GoldbachBoundaries.Paper2.M5.Fill.noMeromorphicExtensionAt_of_line_blowup
+module
+
+public import GoldbachBoundaries.Paper2.M5.FilterII
+public import GoldbachBoundaries.Paper2.M5.Fill.evalH_root_bound
+public import GoldbachBoundaries.Paper2.M5.Fill.exists_ordinate_in_interval
+public import GoldbachBoundaries.Paper2.M5.Fill.CH_eq_two_terms
+public import GoldbachBoundaries.Paper2.M5.Fill.exists_tau0_CH_ne_zero
+public import GoldbachBoundaries.Paper2.M5.Fill.noMeromorphicExtensionAt_of_line_blowup
 
 /-!
 # M5: Theorem F (iii) (`cl:thm:filter`(iii)): `σ = 1` is a natural boundary of `D_H` under RH, (F) and Littlewood
@@ -27,7 +29,7 @@ sufficiently large `t` some zero has ordinate `γ` with `|γ - t| < a/log log lo
 with `∀ᶠ t in atTop`. The Lean name differs (`ZLittlewood`, not `Z8`); the content matches.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

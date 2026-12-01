@@ -1,5 +1,9 @@
-import GoldbachBoundaries.ThmA.G15_Kernel
-import GoldbachBoundaries.ThmA.Fill.differentiableOn_intervalIntegral_of_continuousOn
+module
+
+public import GoldbachBoundaries.ThmA.G15_Kernel
+public import GoldbachBoundaries.ThmA.Fill.differentiableOn_intervalIntegral_of_continuousOn
+
+public section
 
 set_option maxHeartbeats 1000000
 noncomputable section

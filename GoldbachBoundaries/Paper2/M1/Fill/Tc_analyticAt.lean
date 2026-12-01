@@ -1,10 +1,12 @@
-import GoldbachBoundaries.Paper2.M1.Fill.E2Common
-import GoldbachBoundaries.Paper2.M1.Fill.Fdelta_spec
-import GoldbachBoundaries.Paper2.M1.Fill.Ic_differentiableOn
-import GoldbachBoundaries.Paper2.M1.Fill.half_le_Binf
-import GoldbachBoundaries.Paper2.M1.Fill.isOpen_RegC
+module
 
-noncomputable section
+public import GoldbachBoundaries.Paper2.M1.Fill.E2Common
+public import GoldbachBoundaries.Paper2.M1.Fill.Fdelta_spec
+public import GoldbachBoundaries.Paper2.M1.Fill.Ic_differentiableOn
+public import GoldbachBoundaries.Paper2.M1.Fill.half_le_Binf
+public import GoldbachBoundaries.Paper2.M1.Fill.isOpen_RegC
+
+public noncomputable section
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 namespace GoldbachBoundaries.Paper2.M1
 open GoldbachBoundaries GoldbachBoundaries.Paper2

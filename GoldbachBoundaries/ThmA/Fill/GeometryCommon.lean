@@ -1,8 +1,10 @@
-import GoldbachBoundaries.ThmA.G14_Geometry
-import GoldbachBoundaries.ThmA.Fill.catalogue_locallyFinite
-import Mathlib.Analysis.Complex.Convex
+module
 
-noncomputable section
+public import GoldbachBoundaries.ThmA.G14_Geometry
+public import GoldbachBoundaries.ThmA.Fill.catalogue_locallyFinite
+public import Mathlib.Analysis.Complex.Convex
+
+public noncomputable section
 open Complex Filter Topology Set Metric
 namespace GoldbachBoundaries.ThmA
 

@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M5.FilterI
+module
+
+public import GoldbachBoundaries.Paper2.M5.FilterI
 
 /-!
 # Fill, group F3: shared helpers
@@ -7,7 +9,7 @@ Helpers for Step 3 of Theorem F(ii) and the value `Λ₀` of (iv): limits along 
 `Γ` and `K_s(w)`, and continuity, differentiability and polynomial growth of `evalH`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

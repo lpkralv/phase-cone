@@ -1,7 +1,9 @@
-import GoldbachBoundaries.PhiR.Proof.M2Continuation
-import GoldbachBoundaries.Phi2.Proof.M5Boundary
-import GoldbachBoundaries.PhiR.Fill.noMeromorphicExtensionAt_comp_sub_iff
-import GoldbachBoundaries.PhiR.Fill.noMeromorphicExtensionAt_iff_of_eq_add_mul
+module
+
+public import GoldbachBoundaries.PhiR.Proof.M2Continuation
+public import GoldbachBoundaries.Phi2.Proof.M5Boundary
+public import GoldbachBoundaries.PhiR.Fill.noMeromorphicExtensionAt_comp_sub_iff
+public import GoldbachBoundaries.PhiR.Fill.noMeromorphicExtensionAt_iff_of_eq_add_mul
 
 /-!
 Lemmas proved in `Fill/` (abstract complex analysis, no number theory): `noMeromorphicExtensionAt_comp_sub_iff`,
@@ -10,7 +12,7 @@ Lemmas proved in `Fill/` (abstract complex analysis, no number theory): `noMerom
 `noMeromorphicExtensionAt_PhiR_iff`, `phiR_boundary`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 

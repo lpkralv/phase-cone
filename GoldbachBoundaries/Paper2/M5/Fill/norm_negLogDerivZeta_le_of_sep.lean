@@ -1,9 +1,11 @@
-import GoldbachBoundaries.Paper2.M5.General
+module
+
+public import GoldbachBoundaries.Paper2.M5.General
 
 /-! Filler group Q: `norm_negLogDerivZeta_le_of_sep` (`Qleft.lean`). (Z3) at `z`; each window term
 `m(ρ)/(z - ρ)` has norm `≤ m(ρ)/δ`; M1's `sum_zetaMult_window_le` bounds the window's total multiplicity. -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

@@ -1,4 +1,6 @@
-import GoldbachBoundaries.ThmA.G15_Kernel
+module
+
+public import GoldbachBoundaries.ThmA.G15_Kernel
 
 /-!
 # Fill: G15a, holomorphic dependence of an interval integral on a parameter
@@ -11,7 +13,7 @@ Proof: differentiation under the integral sign
 difference quotients, each continuous in `u`.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory
 open scoped Interval

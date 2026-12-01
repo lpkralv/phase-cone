@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M4a.Fill.ECommon
+module
+
+public import GoldbachBoundaries.Paper2.M4a.Fill.ECommon
 
 /-!
 # M4a filler E: `analyticOnNhd_bracket`
@@ -7,7 +9,7 @@ For `s ∈ D_L` the points `(1, s)` and `(L(s) - 1, s)` lie in the open (K1) dom
 differentiable; compose with `s ↦ (1, s)` and `s ↦ (L(s) - 1, s)`, and use that `D_L` is open.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric
 

@@ -1,11 +1,13 @@
-import GoldbachBoundaries.Phi2.Fill.BCommon
+module
+
+public import GoldbachBoundaries.Phi2.Fill.BCommon
 
 /-! Filler B: `negLogDerivZeta_good_height` (`M2Explicit.lean`). The `ψ` part of paper 2's `Qleft_ii` with `n = 1`:
 `M5.exists_sep_height` gives `Y' ∈ [Y, Y + 1]` with `|Y' - γ| ≥ δ = 1/(1 + C log Y)` for every zero; on `x ± iY'`,
 `1/3 ≤ x ≤ 1`, `ζ ≠ 0` (a zero there would have ordinate `±Y'`) and `M5.exists_sep_bound_nonneg` gives
 `|ψ| ≤ K δ⁻¹ log(Y' + 3) ≤ 2K(1 + C) log² Y`. The lower side uses `ρ̄` (`conj_mem_nontrivialZeros`). -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics ComplexConjugate
 

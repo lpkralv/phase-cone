@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M1.Shift
+module
+
+public import GoldbachBoundaries.Paper2.M1.Shift
 
 /-!
 # M1: the continuation of `T` to `σ > 2B_∞` (`nr:thm:cont`)
@@ -25,7 +27,7 @@ docstring; `Assembly.lean` imports them. The real lemmas that use them moved to 
 and the real lemmas that use none of them.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

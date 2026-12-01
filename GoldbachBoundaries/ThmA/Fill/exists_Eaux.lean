@@ -1,7 +1,9 @@
-import GoldbachBoundaries.ThmA.G15_Kernel
-import GoldbachBoundaries.ThmA.Fill.Qcont_pole_split
+module
 
-noncomputable section
+public import GoldbachBoundaries.ThmA.G15_Kernel
+public import GoldbachBoundaries.ThmA.Fill.Qcont_pole_split
+
+public noncomputable section
 open Complex Filter Topology Set Metric MeasureTheory
 open scoped Interval
 namespace GoldbachBoundaries.ThmA

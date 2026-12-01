@@ -1,5 +1,7 @@
-import GoldbachBoundaries.Paper2.M2.Single
-import GoldbachBoundaries.ThmA.Fill.germ_unique
+module
+
+public import GoldbachBoundaries.Paper2.M2.Single
+public import GoldbachBoundaries.ThmA.Fill.germ_unique
 
 /-!
 # Filler (Group D): `neg_deriv_eventuallyEq_Qcont_of_isPBranch`
@@ -10,7 +12,7 @@ Unfold `IsPBranch`: a path `γ` in `{Re z > 0} ∖ Σ_Q` from `{Re z > 1}` to `z
 at `γ 1 = z₁` equal.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

@@ -1,7 +1,9 @@
-import GoldbachBoundaries.Phi2HInf.Proof.RCutoff
-import GoldbachBoundaries.Phi2HInf.Fill.r_finite_mellin
+module
 
-noncomputable section
+public import GoldbachBoundaries.Phi2HInf.Proof.RCutoff
+public import GoldbachBoundaries.Phi2HInf.Fill.r_finite_mellin
+
+public noncomputable section
 open Complex Filter Topology Set Metric MeasureTheory
 namespace GoldbachBoundaries.Phi2HInf
 open GoldbachBoundaries Paper2 Phi2Proof PhiRProof

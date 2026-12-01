@@ -1,8 +1,10 @@
-import GoldbachBoundaries.ResidueClass.Zeros
+module
+
+public import GoldbachBoundaries.ResidueClass.Zeros
 
 /-! # Mellin inversion of the exponentially smoothed residue-class weights -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Set MeasureTheory
 

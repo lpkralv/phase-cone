@@ -1,5 +1,7 @@
-import GoldbachBoundaries.Paper2.M5.Fill.F2Common
-import GoldbachBoundaries.Paper2.M5.Fill.«rectangleIntegral'_eq_sum_of_simplePoles_rect»
+module
+
+public import GoldbachBoundaries.Paper2.M5.Fill.F2Common
+public import GoldbachBoundaries.Paper2.M5.Fill.«rectangleIntegral'_eq_sum_of_simplePoles_rect»
 
 /-!
 # Fill: `filter_rect`
@@ -10,7 +12,7 @@ misses `Σ_Q` (`poleSetQ_re_cases`, and `GoodY` for the horizontal sides); `Qcon
 there (`Re(s - z) ∈ (1/2, 1)`). At each pole the principal part comes from M4b's `isBigO_mul_sub_residue`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

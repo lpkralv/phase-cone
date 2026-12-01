@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M3.Landau
+module
+
+public import GoldbachBoundaries.Paper2.M3.Landau
 
 /-!
 # Fill: `exists_differentiableOn_balls` (filler group F)
@@ -8,7 +10,7 @@ with the orders of `F`; on each disc `F` is analytic off the centre, so every po
 and `Mt` is analytic there.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

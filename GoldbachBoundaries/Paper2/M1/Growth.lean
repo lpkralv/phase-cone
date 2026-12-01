@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M1.Kernel
+module
+
+public import GoldbachBoundaries.Paper2.M1.Kernel
 
 /-!
 # M1: growth of `Q` to the right of the zeros (`nr:lem:growthQ`)
@@ -17,7 +19,7 @@ are proved in `Fill/<name>.lean`, statements unchanged, each with its sketch as 
 them. This file keeps the statements' context and the real lemmas that use none of them.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

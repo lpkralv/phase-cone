@@ -1,10 +1,12 @@
-import GoldbachBoundaries.Paper2.M5.Tk
-import GoldbachBoundaries.Paper2.M5.Fill.exists_factor_H
-import GoldbachBoundaries.Paper2.M5.Fill.analyticAt_Afun
-import GoldbachBoundaries.Paper2.M5.Fill.norm_gA_le
-import GoldbachBoundaries.Paper2.M5.Fill.differentiableOn_FilLine
-import GoldbachBoundaries.Paper2.M5.Fill.FilLine_eq_of_le
-import GoldbachBoundaries.Paper2.M5.Fill.differentiableOn_Fil
+module
+
+public import GoldbachBoundaries.Paper2.M5.Tk
+public import GoldbachBoundaries.Paper2.M5.Fill.exists_factor_H
+public import GoldbachBoundaries.Paper2.M5.Fill.analyticAt_Afun
+public import GoldbachBoundaries.Paper2.M5.Fill.norm_gA_le
+public import GoldbachBoundaries.Paper2.M5.Fill.differentiableOn_FilLine
+public import GoldbachBoundaries.Paper2.M5.Fill.FilLine_eq_of_le
+public import GoldbachBoundaries.Paper2.M5.Fill.differentiableOn_Fil
 
 /-!
 # M5: Theorem F (i) (`cl:thm:filter`(i)): `D_H` is holomorphic on `ℍ`
@@ -23,7 +25,7 @@ route needs (R) for `k_H` with its reality clause in M4b's formal statement, whi
 argument is used.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

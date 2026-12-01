@@ -1,9 +1,11 @@
-import GoldbachBoundaries.Phi2HInf.Fill.cauchy_meromorphic
-import GoldbachBoundaries.Phi2HInf.Fill.zero_mellin
-import GoldbachBoundaries.Phi2HInf.Fill.contour_regularization
+module
+
+public import GoldbachBoundaries.Phi2HInf.Fill.cauchy_meromorphic
+public import GoldbachBoundaries.Phi2HInf.Fill.zero_mellin
+public import GoldbachBoundaries.Phi2HInf.Fill.contour_regularization
 
 /-! Route B §4.1–4.2, equations (3)–(7). These inputs do not assume RH or H∞. -/
-noncomputable section
+public noncomputable section
 open Complex Filter Topology Set Metric MeasureTheory
 namespace GoldbachBoundaries.Phi2HInf
 open GoldbachBoundaries Paper2 Phi2Proof

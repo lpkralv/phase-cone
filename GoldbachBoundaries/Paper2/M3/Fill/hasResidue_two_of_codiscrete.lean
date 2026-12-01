@@ -1,7 +1,9 @@
-import GoldbachBoundaries.Paper2.M3.Fill.tendsto_sub_two_mul_Gamma_T
-import GoldbachBoundaries.Paper2.M3.Fill.order_residue_of_tendsto_ofReal
+module
 
-noncomputable section
+public import GoldbachBoundaries.Paper2.M3.Fill.tendsto_sub_two_mul_Gamma_T
+public import GoldbachBoundaries.Paper2.M3.Fill.order_residue_of_tendsto_ofReal
+
+public noncomputable section
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 namespace GoldbachBoundaries.Paper2.M3
 open GoldbachBoundaries GoldbachBoundaries.Paper2 GoldbachBoundaries.Paper2.M1

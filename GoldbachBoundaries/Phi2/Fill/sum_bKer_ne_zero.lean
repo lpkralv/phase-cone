@@ -1,6 +1,8 @@
-import GoldbachBoundaries.Phi2.Fill.DCommon
-import GoldbachBoundaries.Phi2.Fill.bKer_cone
-import GoldbachBoundaries.Phi2.Fill.norm_bKer_le
+module
+
+public import GoldbachBoundaries.Phi2.Fill.DCommon
+public import GoldbachBoundaries.Phi2.Fill.bKer_cone
+public import GoldbachBoundaries.Phi2.Fill.norm_bKer_le
 
 /-! Filler D: `sum_bKer_ne_zero` (`M4NonCancel.lean`). Divide by `b_τ(u₀)`. In the window `u_i ≤ u₀ + √u₀` every
 term has real part `≥ 0` (`bKer_cone`) and the `i₀` term is `q_{i₀} ≥ 1`. Outside, `|b_τ(u_i)/b_τ(u₀)| ≤ 2e^{-π(u_i - u₀)}`
@@ -8,7 +10,7 @@ term has real part `≥ 0` (`bKer_cone`) and the `i₀` term is `q_{i₀} ≥ 1`
 contributes at most `16 K (n+2)² e^{-πn}`; the tail of this convergent series past `N` is `≤ 1/2` once `u₀ ≥ (N+1)²`.
 So the real part of the normalised sum is `≥ 1/2`. -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics ComplexConjugate
 

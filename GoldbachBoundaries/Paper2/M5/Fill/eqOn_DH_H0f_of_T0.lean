@@ -1,5 +1,7 @@
-import GoldbachBoundaries.Paper2.M5.FilterI
-import GoldbachBoundaries.Paper2.M5.Fill.F1Common
+module
+
+public import GoldbachBoundaries.Paper2.M5.FilterI
+public import GoldbachBoundaries.Paper2.M5.Fill.F1Common
 
 /-!
 # Filler F1: `eqOn_DH_H0f_of_T0` (statement verbatim from `Paper2/M5/FilterII.lean`)
@@ -10,7 +12,7 @@ M4b's `prop_T0_proof` gives (R) for `k₀`, `W₀^log`, `Q` and `L = id`: on `2 
 `F1_differentiableOn_Fil`), and `F = DH H0f` on `σ > 2`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

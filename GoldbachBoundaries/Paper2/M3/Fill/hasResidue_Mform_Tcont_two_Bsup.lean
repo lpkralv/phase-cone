@@ -1,5 +1,7 @@
-import GoldbachBoundaries.Paper2.M3.Test
-import GoldbachBoundaries.Paper2.M3.Fill.GCommon
+module
+
+public import GoldbachBoundaries.Paper2.M3.Test
+public import GoldbachBoundaries.Paper2.M3.Fill.GCommon
 
 /-!
 # Fill: `hasResidue_Mform_Tcont_two_Bsup` (group G)
@@ -11,7 +13,7 @@ point `2B - 1 ∈ (0, 1)` is no `1/k`, so `Qcont` is analytic there. In both cas
 `Γ(2B)A` (`2B ≠ 2`), and `Γ(2B) = Real.Gamma (2B)` (`Complex.Gamma_ofReal`).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

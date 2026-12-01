@@ -1,12 +1,14 @@
-import GoldbachBoundaries.ThmA.G18_LocalAccess
-import GoldbachBoundaries.ThmA.Fill.FCommon
-import GoldbachBoundaries.ThmA.Fill.PsegA_split
-import GoldbachBoundaries.ThmA.Fill.Qcont_pole_split
-import GoldbachBoundaries.ThmA.Fill.differentiableOn_intervalIntegral_of_continuousOn
-import GoldbachBoundaries.ThmA.Fill.logEnd
+module
+
+public import GoldbachBoundaries.ThmA.G18_LocalAccess
+public import GoldbachBoundaries.ThmA.Fill.FCommon
+public import GoldbachBoundaries.ThmA.Fill.PsegA_split
+public import GoldbachBoundaries.ThmA.Fill.Qcont_pole_split
+public import GoldbachBoundaries.ThmA.Fill.differentiableOn_intervalIntegral_of_continuousOn
+public import GoldbachBoundaries.ThmA.Fill.logEnd
 
 /- The regular-part calculation is adapted from the parallel Group G filler N1A_access. -/
-noncomputable section
+@[expose] public noncomputable section
 open Complex Filter Topology Set Metric MeasureTheory
 open scoped Interval
 namespace GoldbachBoundaries.ThmA

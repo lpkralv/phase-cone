@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Phi2.Fill.BCommon
+module
+
+public import GoldbachBoundaries.Phi2.Fill.BCommon
 
 /-! Filler B: `rect_kernelL` (`M2Explicit.lean`). Paper 2's `M5.rectangleIntegral'_eq_sum_of_simplePoles_rect` on
 `[2/5, 3/4] × [-Y', Y']` with `S` the zeros with `|γ| < Y'` (pattern: `M5.filter_rect`). Off `S` the closed rectangle
@@ -6,7 +8,7 @@ has no zero of `ζ` (RH puts a zero on `Re = 1/2`; one with `|γ| = Y'` would si
 `hside`), and `kernelL t = (t^{-w}Γ(w)) ψ(w)` is holomorphic there. At `ρ ∈ S` the principal part is
 `t^{-ρ}Γ(ρ)(-m(ρ))/(w - ρ)` (`M4b.isBigO_mul_sub_residue`, `hasResidue_negLogDerivZeta_of_mem_nontrivialZeros`). -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics ComplexConjugate
 

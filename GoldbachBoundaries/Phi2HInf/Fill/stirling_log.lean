@@ -1,8 +1,10 @@
-import GoldbachBoundaries.Phi2HInf.Proof.Defs
-import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
+module
+
+public import GoldbachBoundaries.Phi2HInf.Proof.Defs
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
 
 /-! Principal-log identities and uniform Taylor errors used by the strip cone. -/
-noncomputable section
+public noncomputable section
 open Complex Filter Topology Set Metric
 namespace GoldbachBoundaries.Phi2HInf
 

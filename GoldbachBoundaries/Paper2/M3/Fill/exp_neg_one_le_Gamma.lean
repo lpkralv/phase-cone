@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M3.Numerics
+module
+
+public import GoldbachBoundaries.Paper2.M3.Numerics
 
 /-!
 # Fill: `exp_neg_one_le_Gamma`
@@ -6,7 +8,7 @@ import GoldbachBoundaries.Paper2.M3.Numerics
 `Γ(x) = ∫_0^∞ e^{-u} u^{x-1} du ≥ ∫_1^∞ e^{-u} u^{x-1} du ≥ ∫_1^∞ e^{-u} du = e⁻¹` for `x ≥ 1`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

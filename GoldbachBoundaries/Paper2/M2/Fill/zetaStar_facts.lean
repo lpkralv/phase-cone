@@ -1,7 +1,9 @@
-import GoldbachBoundaries.Paper2.M2.QCount
-import GoldbachBoundaries.Paper2.M2.Fill.rep_facts
+module
 
-noncomputable section
+public import GoldbachBoundaries.Paper2.M2.QCount
+public import GoldbachBoundaries.Paper2.M2.Fill.rep_facts
+
+public noncomputable section
 open Complex ComplexConjugate
 namespace GoldbachBoundaries.Paper2.M2
 open GoldbachBoundaries GoldbachBoundaries.Paper2

@@ -1,9 +1,11 @@
-import GoldbachBoundaries.Phi2HInf.Statements
+module
+
+public import GoldbachBoundaries.Phi2HInf.Statements
 
 /-! T₀, route B §§4–6: definitions. The prime sum and the Lambda sum are distinct.
 Every zero pair below is ordered; multiplicity is included in `zeroCoef`.
 The six final premises are reused without modification. -/
-noncomputable section
+@[expose] public noncomputable section
 open Complex Filter Topology Set Metric MeasureTheory
 namespace GoldbachBoundaries.T0HInf
 open GoldbachBoundaries Paper2

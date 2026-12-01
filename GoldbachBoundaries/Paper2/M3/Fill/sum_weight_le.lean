@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M3.Numerics
+module
+
+public import GoldbachBoundaries.Paper2.M3.Numerics
 
 /-!
 # Fill: `sum_weight_le`
@@ -8,7 +10,7 @@ For a zero with `β ∈ [1/2, 1)`: `m(ρ)/(1 + γ²) ≤ 2m(ρ)Re(1/ρ)`, since 
 with `β = B` (an injection into `NontrivialZeros`) is at most `C₀`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

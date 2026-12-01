@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M1.Kernel
+module
+
+public import GoldbachBoundaries.Paper2.M1.Kernel
 
 /-!
 # Fill: `norm_KerS_mul_pow_le` (Group C)
@@ -8,7 +10,7 @@ import GoldbachBoundaries.Paper2.M1.Kernel
 continuous (entire), hence bounded on the compact rectangle of `s`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

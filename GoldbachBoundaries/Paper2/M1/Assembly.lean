@@ -1,60 +1,62 @@
-import GoldbachBoundaries.Paper2.M1.Residue
-import GoldbachBoundaries.Paper2.M1.Fill.Binf_le_Bsup_le_one
-import GoldbachBoundaries.Paper2.M1.Fill.Bsup_attained
-import GoldbachBoundaries.Paper2.M1.Fill.Bsup_facts
-import GoldbachBoundaries.Paper2.M1.Fill.Bsup_lt_one_of_Hinf
-import GoldbachBoundaries.Paper2.M1.Fill.Fdelta_spec
-import GoldbachBoundaries.Paper2.M1.Fill.IcQ_congr
-import GoldbachBoundaries.Paper2.M1.Fill.Ic_differentiableOn
-import GoldbachBoundaries.Paper2.M1.Fill.Ic_sub_Ic
-import GoldbachBoundaries.Paper2.M1.Fill.Qcont_conj
-import GoldbachBoundaries.Paper2.M1.Fill.Rcoef_eq_finsum
-import GoldbachBoundaries.Paper2.M1.Fill.Rcoef_inv
-import GoldbachBoundaries.Paper2.M1.Fill.Rcoef_real_conj
-import GoldbachBoundaries.Paper2.M1.Fill.T_differentiableOn
-import GoldbachBoundaries.Paper2.M1.Fill.«T_eq_verticalIntegral'_KerS»
-import GoldbachBoundaries.Paper2.M1.Fill.TcQ_congr
-import GoldbachBoundaries.Paper2.M1.Fill.Tc_analyticAt
-import GoldbachBoundaries.Paper2.M1.Fill.Tc_eq_T
-import GoldbachBoundaries.Paper2.M1.Fill.Tc_indep
-import GoldbachBoundaries.Paper2.M1.Fill.Tc_meromorphicAt
-import GoldbachBoundaries.Paper2.M1.Fill.Tc_mono_delta
-import GoldbachBoundaries.Paper2.M1.Fill.Tcont_conj
-import GoldbachBoundaries.Paper2.M1.Fill.Tcont_props
-import GoldbachBoundaries.Paper2.M1.Fill.conj_mem_poleSetQ
-import GoldbachBoundaries.Paper2.M1.Fill.«differentiableOn_verticalIntegral'»
-import GoldbachBoundaries.Paper2.M1.Fill.eventuallyEq_Tcont_of_codiscrete
-import GoldbachBoundaries.Paper2.M1.Fill.exists_adm_reg
-import GoldbachBoundaries.Paper2.M1.Fill.exists_goodHeight
-import GoldbachBoundaries.Paper2.M1.Fill.finite_zeros_re_gt
-import GoldbachBoundaries.Paper2.M1.Fill.finsum_nu_eq_pairSum
-import GoldbachBoundaries.Paper2.M1.Fill.half_le_Binf
-import GoldbachBoundaries.Paper2.M1.Fill.hasResidue_Qcont_Rcoef
-import GoldbachBoundaries.Paper2.M1.Fill.hasResidue_Tc
-import GoldbachBoundaries.Paper2.M1.Fill.hasResidue_Tcont
-import GoldbachBoundaries.Paper2.M1.Fill.integrable_KerS_Q_line
-import GoldbachBoundaries.Paper2.M1.Fill.isOpen_RegC
-import GoldbachBoundaries.Paper2.M1.Fill.isQCont_eventuallyEq
-import GoldbachBoundaries.Paper2.M1.Fill.mellin_one_add_cpow_neg
-import GoldbachBoundaries.Paper2.M1.Fill.meromorphicOn_term
-import GoldbachBoundaries.Paper2.M1.Fill.meromorphicOrderAt_Qcont_ge
-import GoldbachBoundaries.Paper2.M1.Fill.meromorphicOrderAt_Qcont_neg_iff
-import GoldbachBoundaries.Paper2.M1.Fill.norm_KerS_mul_pow_le
-import GoldbachBoundaries.Paper2.M1.Fill.norm_Qcont_le_growth
-import GoldbachBoundaries.Paper2.M1.Fill.norm_gs_le_far
-import GoldbachBoundaries.Paper2.M1.Fill.norm_negLogDerivZeta_le_strip
-import GoldbachBoundaries.Paper2.M1.Fill.norm_sigmaTail_two_le
-import GoldbachBoundaries.Paper2.M1.Fill.not_mem_poleSetQ_of_goodHeight
-import GoldbachBoundaries.Paper2.M1.Fill.«one_add_cpow_neg_eq_verticalIntegral'»
-import GoldbachBoundaries.Paper2.M1.Fill.pairSum_one_add
-import GoldbachBoundaries.Paper2.M1.Fill.pinchPairs_finite
-import GoldbachBoundaries.Paper2.M1.Fill.pinchPairs_one_add_subset
-import GoldbachBoundaries.Paper2.M1.Fill.pinch_locallyFinite
-import GoldbachBoundaries.Paper2.M1.Fill.poleSetQ_locallyFinite
-import GoldbachBoundaries.Paper2.M1.Fill.poleSetQ_re_bounds
-import GoldbachBoundaries.Paper2.M1.Fill.poleSetQ_re_le_Bsup
-import GoldbachBoundaries.Paper2.M1.Fill.sum_zetaMult_window_le
-import GoldbachBoundaries.Paper2.M1.Fill.«verticalIntegral'_eq_add_sum_of_simplePoles»
+module
+
+public import GoldbachBoundaries.Paper2.M1.Residue
+public import GoldbachBoundaries.Paper2.M1.Fill.Binf_le_Bsup_le_one
+public import GoldbachBoundaries.Paper2.M1.Fill.Bsup_attained
+public import GoldbachBoundaries.Paper2.M1.Fill.Bsup_facts
+public import GoldbachBoundaries.Paper2.M1.Fill.Bsup_lt_one_of_Hinf
+public import GoldbachBoundaries.Paper2.M1.Fill.Fdelta_spec
+public import GoldbachBoundaries.Paper2.M1.Fill.IcQ_congr
+public import GoldbachBoundaries.Paper2.M1.Fill.Ic_differentiableOn
+public import GoldbachBoundaries.Paper2.M1.Fill.Ic_sub_Ic
+public import GoldbachBoundaries.Paper2.M1.Fill.Qcont_conj
+public import GoldbachBoundaries.Paper2.M1.Fill.Rcoef_eq_finsum
+public import GoldbachBoundaries.Paper2.M1.Fill.Rcoef_inv
+public import GoldbachBoundaries.Paper2.M1.Fill.Rcoef_real_conj
+public import GoldbachBoundaries.Paper2.M1.Fill.T_differentiableOn
+public import GoldbachBoundaries.Paper2.M1.Fill.«T_eq_verticalIntegral'_KerS»
+public import GoldbachBoundaries.Paper2.M1.Fill.TcQ_congr
+public import GoldbachBoundaries.Paper2.M1.Fill.Tc_analyticAt
+public import GoldbachBoundaries.Paper2.M1.Fill.Tc_eq_T
+public import GoldbachBoundaries.Paper2.M1.Fill.Tc_indep
+public import GoldbachBoundaries.Paper2.M1.Fill.Tc_meromorphicAt
+public import GoldbachBoundaries.Paper2.M1.Fill.Tc_mono_delta
+public import GoldbachBoundaries.Paper2.M1.Fill.Tcont_conj
+public import GoldbachBoundaries.Paper2.M1.Fill.Tcont_props
+public import GoldbachBoundaries.Paper2.M1.Fill.conj_mem_poleSetQ
+public import GoldbachBoundaries.Paper2.M1.Fill.«differentiableOn_verticalIntegral'»
+public import GoldbachBoundaries.Paper2.M1.Fill.eventuallyEq_Tcont_of_codiscrete
+public import GoldbachBoundaries.Paper2.M1.Fill.exists_adm_reg
+public import GoldbachBoundaries.Paper2.M1.Fill.exists_goodHeight
+public import GoldbachBoundaries.Paper2.M1.Fill.finite_zeros_re_gt
+public import GoldbachBoundaries.Paper2.M1.Fill.finsum_nu_eq_pairSum
+public import GoldbachBoundaries.Paper2.M1.Fill.half_le_Binf
+public import GoldbachBoundaries.Paper2.M1.Fill.hasResidue_Qcont_Rcoef
+public import GoldbachBoundaries.Paper2.M1.Fill.hasResidue_Tc
+public import GoldbachBoundaries.Paper2.M1.Fill.hasResidue_Tcont
+public import GoldbachBoundaries.Paper2.M1.Fill.integrable_KerS_Q_line
+public import GoldbachBoundaries.Paper2.M1.Fill.isOpen_RegC
+public import GoldbachBoundaries.Paper2.M1.Fill.isQCont_eventuallyEq
+public import GoldbachBoundaries.Paper2.M1.Fill.mellin_one_add_cpow_neg
+public import GoldbachBoundaries.Paper2.M1.Fill.meromorphicOn_term
+public import GoldbachBoundaries.Paper2.M1.Fill.meromorphicOrderAt_Qcont_ge
+public import GoldbachBoundaries.Paper2.M1.Fill.meromorphicOrderAt_Qcont_neg_iff
+public import GoldbachBoundaries.Paper2.M1.Fill.norm_KerS_mul_pow_le
+public import GoldbachBoundaries.Paper2.M1.Fill.norm_Qcont_le_growth
+public import GoldbachBoundaries.Paper2.M1.Fill.norm_gs_le_far
+public import GoldbachBoundaries.Paper2.M1.Fill.norm_negLogDerivZeta_le_strip
+public import GoldbachBoundaries.Paper2.M1.Fill.norm_sigmaTail_two_le
+public import GoldbachBoundaries.Paper2.M1.Fill.not_mem_poleSetQ_of_goodHeight
+public import GoldbachBoundaries.Paper2.M1.Fill.«one_add_cpow_neg_eq_verticalIntegral'»
+public import GoldbachBoundaries.Paper2.M1.Fill.pairSum_one_add
+public import GoldbachBoundaries.Paper2.M1.Fill.pinchPairs_finite
+public import GoldbachBoundaries.Paper2.M1.Fill.pinchPairs_one_add_subset
+public import GoldbachBoundaries.Paper2.M1.Fill.pinch_locallyFinite
+public import GoldbachBoundaries.Paper2.M1.Fill.poleSetQ_locallyFinite
+public import GoldbachBoundaries.Paper2.M1.Fill.poleSetQ_re_bounds
+public import GoldbachBoundaries.Paper2.M1.Fill.poleSetQ_re_le_Bsup
+public import GoldbachBoundaries.Paper2.M1.Fill.sum_zetaMult_window_le
+public import GoldbachBoundaries.Paper2.M1.Fill.«verticalIntegral'_eq_add_sum_of_simplePoles»
 
 /-!
 # M1: the 56 lemmas, assembled

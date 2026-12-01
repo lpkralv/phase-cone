@@ -1,4 +1,6 @@
-import GoldbachBoundaries.TIdentity.G7d_QcontBound
+module
+
+public import GoldbachBoundaries.TIdentity.G7d_QcontBound
 
 /-!
 # G8c: under RH, `Γ Q` is integrable on `Re z = σ ∈ (1/2, 1)`
@@ -7,7 +9,7 @@ Uses `analyticAt_Qcont_of_RH`, `continuous_Gamma_line` and `integrable_Gamma_mul
 `Basic.lean` (shared with G8b and G8d).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 open scoped Interval

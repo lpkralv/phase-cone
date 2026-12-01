@@ -1,5 +1,7 @@
-import GoldbachBoundaries.Paper2.M4b.Rising
-import GoldbachBoundaries.Paper2.M4b.Fill.Ilog_eq_of_no_pole
+module
+
+public import GoldbachBoundaries.Paper2.M4b.Rising
+public import GoldbachBoundaries.Paper2.M4b.Fill.Ilog_eq_of_no_pole
 
 /-!
 # M4b filler C1: shared helpers for the continuation `Fmero`
@@ -8,7 +10,7 @@ Facts about the lines `cMinus`, `cPlus`, and a two-sided form of `Ilog_eq_of_no_
 the same side of `L(s) - 1`). They live in the sub-namespace `FillC1`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

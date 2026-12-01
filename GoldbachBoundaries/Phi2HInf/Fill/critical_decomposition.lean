@@ -1,8 +1,10 @@
-import GoldbachBoundaries.Phi2HInf.Fill.pairCat_geometry
-import GoldbachBoundaries.Phi2HInf.Fill.summable_norm_zeroCoef_hinf
+module
+
+public import GoldbachBoundaries.Phi2HInf.Fill.pairCat_geometry
+public import GoldbachBoundaries.Phi2HInf.Fill.summable_norm_zeroCoef_hinf
 
 /-! Absolute convergence permits the critical/exceptional partition on HH. -/
-noncomputable section
+public noncomputable section
 open Complex Filter Topology Set Metric
 namespace GoldbachBoundaries.Phi2HInf
 open GoldbachBoundaries Paper2 Phi2Proof

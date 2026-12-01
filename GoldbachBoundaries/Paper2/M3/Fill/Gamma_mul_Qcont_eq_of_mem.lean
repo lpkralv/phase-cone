@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M3.Fill.FCommon
+module
+
+public import GoldbachBoundaries.Paper2.M3.Fill.FCommon
 
 /-!
 # Fill: `Gamma_mul_Qcont_eq_of_mem` (filler group F)
@@ -8,7 +10,7 @@ there by `differentiableOn_m1_of_mem`), and vanishes on `Re z > max(1, ·)` (pap
 has order `⊤` everywhere on the convex `H`; at `z ∉ Σ_Q` it is analytic, hence `f z = 0`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

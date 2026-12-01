@@ -1,10 +1,12 @@
-import GoldbachBoundaries.ResidueClass.GammaWeights
-import GoldbachBoundaries.Phi2HInf.Fill.zero_mellin
-import Mathlib.Analysis.Complex.LocallyUniformLimit
+module
+
+public import GoldbachBoundaries.ResidueClass.GammaWeights
+public import GoldbachBoundaries.Phi2HInf.Fill.zero_mellin
+public import Mathlib.Analysis.Complex.LocallyUniformLimit
 
 /-! # The Cauchy series from the Mellin transform of the squared zero sum -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Set MeasureTheory Metric
 
@@ -12,7 +14,7 @@ namespace GoldbachBoundaries.ResidueClass
 
 variable {q : ℕ} [NeZero q]
 
-private instance countable_ordinates : Countable (Ordinates q) := by
+instance countable_ordinates : Countable (Ordinates q) := by
   have h (n : ℕ) : (Ordinates q ∩ Icc (-(n : ℝ)) (n : ℝ)).Countable :=
     (finite_Ordinates_inter _ _).countable
   refine ((Set.countable_iUnion h).mono ?_).to_subtype

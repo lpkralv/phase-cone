@@ -1,7 +1,9 @@
-import GoldbachBoundaries.T0HInf.Defs
+module
+
+public import GoldbachBoundaries.T0HInf.Defs
 
 /-! Differentiating an absolutely convergent inverse Mellin integral on a fixed vertical line. -/
-noncomputable section
+public noncomputable section
 open Complex Filter Topology Set Metric MeasureTheory
 namespace GoldbachBoundaries.T0HInf
 open GoldbachBoundaries Paper2

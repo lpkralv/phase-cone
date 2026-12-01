@@ -1,8 +1,11 @@
-import GoldbachBoundaries.T0HInf.ZeroCoefficients
-import GoldbachBoundaries.T0HInf.InverseMellinDerivative
+module
+
+public import GoldbachBoundaries.T0HInf.ZeroCoefficients
+public import GoldbachBoundaries.T0HInf.InverseMellinDerivative
+import Mathlib.Analysis.Calculus.SmoothSeries
 
 /-! Absolute differentiation of the old all-zero series supplies the filtered coefficients. -/
-noncomputable section
+public noncomputable section
 open Complex Filter Topology Set Metric MeasureTheory
 namespace GoldbachBoundaries.T0HInf
 open GoldbachBoundaries Paper2

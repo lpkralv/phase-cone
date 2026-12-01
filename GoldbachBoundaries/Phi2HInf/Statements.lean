@@ -1,8 +1,10 @@
-import GoldbachBoundaries.Phi2HInf.Defs
-import GoldbachBoundaries.PhiR.Statement
-import GoldbachBoundaries.Paper2.Statements
-import GoldbachBoundaries.Phi2HInf.Proof.M5Boundary
-import GoldbachBoundaries.Phi2HInf.Proof.RBoundary
+module
+
+public import GoldbachBoundaries.Phi2HInf.Defs
+public import GoldbachBoundaries.PhiR.Statement
+public import GoldbachBoundaries.Paper2.Statements
+public import GoldbachBoundaries.Phi2HInf.Proof.M5Boundary
+public import GoldbachBoundaries.Phi2HInf.Proof.RBoundary
 
 /-!
 The two theorems have exactly the shape of the RH versions `GoldbachBoundaries.phi2_natural_boundary` and
@@ -13,7 +15,7 @@ Non-vacuity (deliverable 3) is discussed in the plan; `bsup_lt_one_of_hinf` belo
 `Hinf` the whole argument rests on.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric
 

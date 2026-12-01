@@ -1,5 +1,7 @@
-import GoldbachBoundaries.Paper2.M5.FilterIII
-import GoldbachBoundaries.Paper2.M5.Fill.F3Common
+module
+
+public import GoldbachBoundaries.Paper2.M5.FilterIII
+public import GoldbachBoundaries.Paper2.M5.Fill.F3Common
 
 /-!
 # Fill, group F3: `Lambda0_eq_limit`
@@ -11,7 +13,7 @@ of `lambda0Term` (inclusion) and the lower half is its image under conjugation, 
 `∑_Z = 2 ∑_{γ > 0}`, and summability of `lambda0Term` is the restriction of `hsum`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

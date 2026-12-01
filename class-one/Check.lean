@@ -1,13 +1,15 @@
-import GoldbachBoundaries.PhaseCone.SectorPoly
-import GoldbachBoundaries.PhiR.RealPoint
-import GoldbachBoundaries.PhiR.UnsubtractedRealLimit
-import GoldbachBoundaries.PhiR.UnsubtractedSign
-import GoldbachBoundaries.PhiR.UnsubtractedGap
-import GoldbachBoundaries.PhiR.UnsubtractedFinal
-import GoldbachBoundaries.ResidueClass.RealPoint
-import GoldbachBoundaries.ResidueClass.Statement
-import GoldbachBoundaries.ResidueClass.LocalProved
-import GoldbachBoundaries.ResidueClass.TwoBoundary
+module
+
+public import GoldbachBoundaries.PhaseCone.SectorPoly
+public import GoldbachBoundaries.PhiR.RealPoint
+public import GoldbachBoundaries.PhiR.UnsubtractedRealLimit
+public import GoldbachBoundaries.PhiR.UnsubtractedSign
+public import GoldbachBoundaries.PhiR.UnsubtractedGap
+public import GoldbachBoundaries.PhiR.UnsubtractedFinal
+public import GoldbachBoundaries.ResidueClass.RealPoint
+public import GoldbachBoundaries.ResidueClass.Statement
+public import GoldbachBoundaries.ResidueClass.LocalProved
+public import GoldbachBoundaries.ResidueClass.TwoBoundary
 
 #print axioms GoldbachBoundaries.PhaseCone.sum_bKer_ne_zero_hinf_of_sector
 #print axioms GoldbachBoundaries.PhaseCone.sum_bKer_ne_zero_sector

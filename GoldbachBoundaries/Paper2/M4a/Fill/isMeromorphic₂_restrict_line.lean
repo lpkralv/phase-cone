@@ -1,6 +1,8 @@
-import GoldbachBoundaries.Paper2.M4a.Fill.analyticOnNhd_lineCoeff
-import GoldbachBoundaries.Paper2.M4a.Fill.eq_div_of_continuousAt
-import GoldbachBoundaries.Paper2.M4a.Fill.exists_lineCoeff_ne_zero
+module
+
+public import GoldbachBoundaries.Paper2.M4a.Fill.analyticOnNhd_lineCoeff
+public import GoldbachBoundaries.Paper2.M4a.Fill.eq_div_of_continuousAt
+public import GoldbachBoundaries.Paper2.M4a.Fill.exists_lineCoeff_ne_zero
 
 /-!
 # M4a filler E: `isMeromorphic₂_restrict_line`
@@ -12,7 +14,7 @@ off them `eq_div_of_continuousAt` gives `k(c₀ + c₁y, y) = b_m(y)/a_m(y)` whe
 No coprimality of `u, v` is used.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric
 

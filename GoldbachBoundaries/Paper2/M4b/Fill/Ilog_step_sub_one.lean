@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M4b.Fill.BShiftCommon
+module
+
+public import GoldbachBoundaries.Paper2.M4b.Fill.BShiftCommon
 
 /-!
 # Fill: `Ilog_step_sub_one`
@@ -10,7 +12,7 @@ differentiable at `1`, `H(1) = Rcoef 1 = 1` (`exists_numerator_of_simplePole` wi
 (differentiable at `z_*`: `Re z_* > 1/2`, `z_* ≠ 1`) gives the pole condition with residue `-g(z_*)`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 

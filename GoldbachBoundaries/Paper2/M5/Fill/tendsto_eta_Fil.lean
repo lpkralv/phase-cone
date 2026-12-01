@@ -1,9 +1,11 @@
-import GoldbachBoundaries.Paper2.M5.Fill.F3Common
-import GoldbachBoundaries.Paper2.M5.Fill.differentiableOn_Jfil
-import GoldbachBoundaries.Paper2.M5.Fill.filter_shift
-import GoldbachBoundaries.Paper2.M5.Fill.norm_resTerm_le
-import GoldbachBoundaries.Paper2.M5.Fill.tendsto_eta_midTerm
-import GoldbachBoundaries.Paper2.M5.Fill.tendsto_eta_resTerm
+module
+
+public import GoldbachBoundaries.Paper2.M5.Fill.F3Common
+public import GoldbachBoundaries.Paper2.M5.Fill.differentiableOn_Jfil
+public import GoldbachBoundaries.Paper2.M5.Fill.filter_shift
+public import GoldbachBoundaries.Paper2.M5.Fill.norm_resTerm_le
+public import GoldbachBoundaries.Paper2.M5.Fill.tendsto_eta_midTerm
+public import GoldbachBoundaries.Paper2.M5.Fill.tendsto_eta_resTerm
 
 /-!
 # Fill, group F3: `tendsto_eta_Fil`
@@ -15,7 +17,7 @@ On `0 < η ≤ 1/4` (eventually in `𝓝[>] 0`), `η Fil = η J + η midTerm + �
 The skeleton lemmas are used by name.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

@@ -1,5 +1,9 @@
-import GoldbachBoundaries.LowZeros.ReleaseBridge
-import GoldbachBoundaries.PhiR.D0Tail
+module
+
+public import GoldbachBoundaries.LowZeros.ReleaseBridge
+public import GoldbachBoundaries.PhiR.D0Tail
+
+public section
 
 open Filter Topology
 

@@ -1,12 +1,14 @@
-import GoldbachBoundaries.Paper2.M5.Qleft
-import GoldbachBoundaries.Paper2.M1.Fill.KernelCommon
-import GoldbachBoundaries.Paper2.M1.Fill.«one_add_cpow_neg_eq_verticalIntegral'»
+module
+
+public import GoldbachBoundaries.Paper2.M5.Qleft
+public import GoldbachBoundaries.Paper2.M1.Fill.KernelCommon
+public import GoldbachBoundaries.Paper2.M1.Fill.«one_add_cpow_neg_eq_verticalIntegral'»
 
 /-! Filler for `tsum_add_prime_eq_verticalIntegral'` (M5, group T1). Adapted from M1's
 `Fill/T_eq_verticalIntegral'_KerS.lean` and M4b's `Fill/tsum_eq_verticalIntegral'_of_mellin.lean` (left prime sum
 replaced by a general absolutely convergent Dirichlet series `∑ a_i n_i^{-w}`). -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

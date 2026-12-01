@@ -1,7 +1,9 @@
-import GoldbachBoundaries.T0HInf.Catalogue
+module
+
+public import GoldbachBoundaries.T0HInf.Catalogue
 
 /-! Critical-family dominated convergence and the finite exceptional partition. -/
-noncomputable section
+public noncomputable section
 open Complex Filter Topology Set Metric MeasureTheory
 namespace GoldbachBoundaries.T0HInf
 open GoldbachBoundaries Paper2

@@ -1,11 +1,13 @@
-import GoldbachBoundaries.ResidueClass.ContourShift
-import GoldbachBoundaries.ResidueClass.MellinSquare
-import GoldbachBoundaries.ResidueClass.CauchySquare
-import GoldbachBoundaries.ResidueClass.Correction
+module
+
+public import GoldbachBoundaries.ResidueClass.ContourShift
+public import GoldbachBoundaries.ResidueClass.MellinSquare
+public import GoldbachBoundaries.ResidueClass.CauchySquare
+public import GoldbachBoundaries.ResidueClass.Correction
 
 /-! # The binary Mellin identity and meromorphic continuation -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Set MeasureTheory
 

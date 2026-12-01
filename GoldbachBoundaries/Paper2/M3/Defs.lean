@@ -1,6 +1,8 @@
-import GoldbachBoundaries.Paper2.M2.Skeleton
-import GoldbachBoundaries.Paper2.M1.Skeleton
-import GoldbachBoundaries.TIdentity.Assembly
+module
+
+public import GoldbachBoundaries.Paper2.M2.Skeleton
+public import GoldbachBoundaries.Paper2.M1.Skeleton
+public import GoldbachBoundaries.TIdentity.Assembly
 
 /-!
 # Paper 2, Milestone M3 (Theorem C of paper 2): definitions
@@ -33,7 +35,7 @@ Paper 1's `TIdentity` library has the same functions under other names: `Theta =
 the function `N(z)` of Step 3 of `nr:thm:test`.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

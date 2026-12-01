@@ -1,7 +1,9 @@
-import GoldbachBoundaries.Paper2.M4b.ExG
-import GoldbachBoundaries.Paper2.M4b.Fill.E1Common
+module
 
-noncomputable section
+public import GoldbachBoundaries.Paper2.M4b.ExG
+public import GoldbachBoundaries.Paper2.M4b.Fill.E1Common
+
+public noncomputable section
 open Complex Filter Topology Set MeasureTheory
 namespace GoldbachBoundaries.Paper2.M4b
 open GoldbachBoundaries GoldbachBoundaries.Paper2

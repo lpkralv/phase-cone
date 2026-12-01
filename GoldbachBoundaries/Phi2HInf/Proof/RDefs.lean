@@ -1,10 +1,12 @@
-import GoldbachBoundaries.Phi2HInf.Proof.M1Regularization
-import GoldbachBoundaries.PhiR.Proof.M3Boundary
+module
+
+public import GoldbachBoundaries.Phi2HInf.Proof.M1Regularization
+public import GoldbachBoundaries.PhiR.Proof.M3Boundary
 
 /-! Item 40 §§3–5: finite exceptional subtraction for the higher-fold series.
 The recursive finite transform enumerates ordered tuples, with repetitions.
 All functions here are explicit; no choice of a meromorphic continuation occurs. -/
-noncomputable section
+@[expose] public noncomputable section
 open Complex Filter Topology Set Metric MeasureTheory
 namespace GoldbachBoundaries.Phi2HInf
 open GoldbachBoundaries Paper2 Phi2Proof PhiRProof

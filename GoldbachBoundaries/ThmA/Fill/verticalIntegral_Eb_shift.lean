@@ -1,5 +1,7 @@
-import GoldbachBoundaries.ThmA.Fill.ECommonLines
-import GoldbachBoundaries.ThmA.Fill.ECommonDom
+module
+
+public import GoldbachBoundaries.ThmA.Fill.ECommonLines
+public import GoldbachBoundaries.ThmA.Fill.ECommonDom
 
 /-!
 # Fill, Group E: `verticalIntegral_Eb_shift` (owner: filler L)
@@ -13,7 +15,7 @@ dominated convergence (`dom_tendsto_verticalIntegral'`, dominating function
 `C · (1+|y|)^{-3}(1 + |y| + |log|y - Im w_b||)`, pointwise convergence off `y = Im w_b`).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory
 open scoped Interval

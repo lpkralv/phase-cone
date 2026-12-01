@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M5.TkLine
+module
+
+public import GoldbachBoundaries.Paper2.M5.TkLine
 
 /-!
 # M5 filler T3: `tkPack_one`
@@ -6,7 +8,7 @@ import GoldbachBoundaries.Paper2.M5.TkLine
 The base case `k = 1` of Theorem G: `F = Qcont`, `H = 0`, from paper 1's facts about `Qcont`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

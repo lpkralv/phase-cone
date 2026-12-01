@@ -1,5 +1,7 @@
-import GoldbachBoundaries.Paper2.M3.Test
-import GoldbachBoundaries.Paper2.M3.Fill.GCommon
+module
+
+public import GoldbachBoundaries.Paper2.M3.Test
+public import GoldbachBoundaries.Paper2.M3.Fill.GCommon
 
 /-!
 # Fill: `order_Mform_Tcont_nonneg` (group G)
@@ -12,7 +14,7 @@ entry `1` would put `x - 1` in `Σ_Q`; a pair with no entry `1` has sum of real 
 `x`, `Qcont` at `x - 1`, and `x ≠ 2`: residue `0`. A meromorphic function with residue `0` has order `≥ 0`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

@@ -1,4 +1,6 @@
-import GoldbachBoundaries.TIdentity.G7c_LogDerivZetaBound
+module
+
+public import GoldbachBoundaries.TIdentity.G7c_LogDerivZetaBound
 
 /-!
 # G7d: `lem:growth` for `Q`. Under RH, `‖Qcont z‖ ≤ C_ε log |Im z|` on `Re z ≥ 1/2 + ε`, `|Im z| ≥ 4`
@@ -13,7 +15,7 @@ Proof. Put `d = 1/2 + ε` and pick `N ≥ 2` with `N d ≥ 2` (`exists_tail_inde
 So `‖Qcont z‖ ≤ C₀ log |y| + N B + T ≤ (C₀ + N B + T) log |y|`, since `log |y| ≥ log 4 > 1`.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Set Metric ArithmeticFunction LSeries
 open scoped LSeries.notation

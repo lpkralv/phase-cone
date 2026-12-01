@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Phi2.Fill.BCommon
+module
+
+public import GoldbachBoundaries.Phi2.Fill.BCommon
 
 /-! Filler B: `norm_verticalIntegral'_kernelL_two_fifths_le` (`M2Explicit.lean`). The pattern of
 `TIdentity.norm_verticalIntegral'_kernelQ_le`: on the line, `|t^{-w}| = t^{-2/5}`, so
@@ -6,7 +8,7 @@ import GoldbachBoundaries.Phi2.Fill.BCommon
 `∫ c f = c ∫ f` hold with no integrability hypothesis, so the constant `(2π)⁻¹ ∫ |Γψ|` works whatever its value
 (it is finite and genuine under RH, (Z2), (Z3): `fillB_integrable_kernelL_line`). -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics ComplexConjugate
 

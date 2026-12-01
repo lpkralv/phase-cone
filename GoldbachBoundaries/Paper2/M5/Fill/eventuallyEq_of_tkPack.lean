@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M5.TkLine
+module
+
+public import GoldbachBoundaries.Paper2.M5.TkLine
 
 /-!
 # M5 filler T3: `eventuallyEq_of_tkPack`
@@ -7,7 +9,7 @@ Identity theorem on the connected `halfPlane (k - 1)`: at `k + 1` both `G` and t
 so they agree off a discrete subset, hence on a punctured neighbourhood of every point (as M4b's `eventuallyEq_Fmero`).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

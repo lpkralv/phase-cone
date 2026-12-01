@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M4a.H2log
+module
+
+public import GoldbachBoundaries.Paper2.M4a.H2log
 
 /-!
 # Fill (group C): `exists_ne_zero_of_isBigO_pow`
@@ -8,7 +10,7 @@ A leading term `c(s - α)^m`, `c ≠ 0`, is not cancelled. If `f = 0` on `U ∈ 
 i.e. `c = 0`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

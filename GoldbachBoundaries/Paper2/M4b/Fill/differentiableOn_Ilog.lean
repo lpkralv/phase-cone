@@ -1,5 +1,7 @@
-import GoldbachBoundaries.Paper2.M4b.Fill.norm_integrand_le_far
-import GoldbachBoundaries.Paper2.M4b.Fill.differentiableAt_integrand
+module
+
+public import GoldbachBoundaries.Paper2.M4b.Fill.norm_integrand_le_far
+public import GoldbachBoundaries.Paper2.M4b.Fill.differentiableAt_integrand
 
 /-!
 # Fill: `differentiableOn_Ilog`
@@ -11,7 +13,7 @@ compact `K ⊆ U`: `M(1+|y|)^{-3/2}` for `|y| ≥ Y` (`norm_integrand_le_far` wi
 `K × [-Y, Y]` (compactness). Integrability on the line: the same bound with `K = {s}`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 

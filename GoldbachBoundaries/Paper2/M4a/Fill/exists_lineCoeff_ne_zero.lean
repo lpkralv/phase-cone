@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M4a.Fill.ECommon
+module
+
+public import GoldbachBoundaries.Paper2.M4a.Fill.ECommon
 
 /-!
 # M4a filler E: `exists_lineCoeff_ne_zero`
@@ -8,7 +10,7 @@ If every transverse coefficient vanished at every point of the line near `s₀`,
 theorem). Then `v = 0` on a product neighbourhood of `(c₀ + c₁s₀, s₀)`, hence on the whole (connected) ball.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric
 

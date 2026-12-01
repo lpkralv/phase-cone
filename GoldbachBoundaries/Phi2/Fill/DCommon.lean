@@ -1,8 +1,10 @@
-import GoldbachBoundaries.Phi2.Proof.M3Radial
+module
+
+public import GoldbachBoundaries.Phi2.Proof.M3Radial
 
 /-! Filler D, shared helpers for `sum_bKer_ne_zero`: summing a weighted family over unit-interval fibres. -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics ComplexConjugate
 

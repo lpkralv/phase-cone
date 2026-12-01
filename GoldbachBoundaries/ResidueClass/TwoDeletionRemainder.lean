@@ -1,8 +1,10 @@
-import GoldbachBoundaries.ResidueClass.TwoEulerDeletion
+module
+
+public import GoldbachBoundaries.ResidueClass.TwoEulerDeletion
 
 /-! # The holomorphic Mellin remainder for the deletion at two -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Set MeasureTheory Asymptotics
 open scoped Topology
@@ -231,7 +233,7 @@ def twoEulerCorrection (r : ℕ) (s : ℂ) : ℂ :=
     (Gamma s * (1 - (2 : ℂ) ^ (-z)))
 
 /-- The Mellin remainder after dividing by Gamma. -/
-def twoHolomorphicRemainder (r : ℕ) (s : ℂ) : ℂ :=
+@[no_expose] def twoHolomorphicRemainder (r : ℕ) (s : ℂ) : ℂ :=
   mellin (twoHeatRemainderC r) s / Gamma s
 
 theorem analyticOnNhd_twoHolomorphicRemainder (hRH : RiemannHypothesis) {r : ℕ} (hr : 2 ≤ r) :

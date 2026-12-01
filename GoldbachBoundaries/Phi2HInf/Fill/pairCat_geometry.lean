@@ -1,8 +1,10 @@
-import GoldbachBoundaries.Phi2HInf.Proof.Defs
-import GoldbachBoundaries.Paper2.M1.Fill.sum_zetaMult_window_le
+module
+
+public import GoldbachBoundaries.Phi2HInf.Proof.Defs
+public import GoldbachBoundaries.Paper2.M1.Fill.sum_zetaMult_window_le
 
 /-! Compact pair geometry under H∞; no coefficient or Gamma estimates enter. -/
-noncomputable section
+public noncomputable section
 open Complex Filter Topology Set Metric
 namespace GoldbachBoundaries.Phi2HInf
 open GoldbachBoundaries Paper2 Phi2Proof

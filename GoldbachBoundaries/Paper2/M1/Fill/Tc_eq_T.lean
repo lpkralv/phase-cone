@@ -1,8 +1,10 @@
-import GoldbachBoundaries.Paper2.M1.Fill.E1Common
-import GoldbachBoundaries.Paper2.M1.Fill.Fdelta_spec
-import GoldbachBoundaries.Paper2.M1.Fill.«T_eq_verticalIntegral'_KerS»
-import GoldbachBoundaries.Paper2.M1.Fill.half_le_Binf
-import GoldbachBoundaries.Paper2.M1.Fill.poleSetQ_re_bounds
+module
+
+public import GoldbachBoundaries.Paper2.M1.Fill.E1Common
+public import GoldbachBoundaries.Paper2.M1.Fill.Fdelta_spec
+public import GoldbachBoundaries.Paper2.M1.Fill.«T_eq_verticalIntegral'_KerS»
+public import GoldbachBoundaries.Paper2.M1.Fill.half_le_Binf
+public import GoldbachBoundaries.Paper2.M1.Fill.poleSetQ_re_bounds
 
 /-!
 # Filler E1: `Tc_eq_T` (Step 1 of `nr:thm:cont`)
@@ -12,7 +14,7 @@ import GoldbachBoundaries.Paper2.M1.Fill.poleSetQ_re_bounds
 `[σ - Re a < c]` vanish.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

@@ -1,5 +1,7 @@
-import GoldbachBoundaries.Paper2.M3.AConst
-import GoldbachBoundaries.Paper2.M3.Fill.pinchPairs_two_Bsup
+module
+
+public import GoldbachBoundaries.Paper2.M3.AConst
+public import GoldbachBoundaries.Paper2.M3.Fill.pinchPairs_two_Bsup
 
 /-!
 # Fill: `pairSum_two_Bsup`
@@ -14,7 +16,7 @@ pairs `(1, 1/k)`, `(1/k, 1)` each give `R_1 R_{1/k} Γ(1)Γ(1/k)/Γ(1 + 1/k) = �
 `Γ(1 + 1/k) = Γ(1/k)/k`); for `k` not squarefree there are none and `μ(k) = 0`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

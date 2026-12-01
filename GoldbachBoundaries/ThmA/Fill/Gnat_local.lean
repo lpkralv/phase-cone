@@ -1,15 +1,17 @@
-import GoldbachBoundaries.ThmA.G18_LocalAccess
-import GoldbachBoundaries.ThmA.Fill.FCommon
-import GoldbachBoundaries.ThmA.Fill.Dc_local_two
-import GoldbachBoundaries.ThmA.Fill.Gnat_spec
-import GoldbachBoundaries.ThmA.Fill.N1A_local
-import GoldbachBoundaries.ThmA.Fill.Pv_spec
-import GoldbachBoundaries.ThmA.Fill.analyticOn_Dc
-import GoldbachBoundaries.ThmA.Fill.decomp_exists
-import GoldbachBoundaries.ThmA.Fill.exists_good_discs
-import GoldbachBoundaries.ThmA.Fill.slitDisc_facts
+module
 
-noncomputable section
+public import GoldbachBoundaries.ThmA.G18_LocalAccess
+public import GoldbachBoundaries.ThmA.Fill.FCommon
+public import GoldbachBoundaries.ThmA.Fill.Dc_local_two
+public import GoldbachBoundaries.ThmA.Fill.Gnat_spec
+public import GoldbachBoundaries.ThmA.Fill.N1A_local
+public import GoldbachBoundaries.ThmA.Fill.Pv_spec
+public import GoldbachBoundaries.ThmA.Fill.analyticOn_Dc
+public import GoldbachBoundaries.ThmA.Fill.decomp_exists
+public import GoldbachBoundaries.ThmA.Fill.exists_good_discs
+public import GoldbachBoundaries.ThmA.Fill.slitDisc_facts
+
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory
 

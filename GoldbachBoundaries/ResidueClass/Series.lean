@@ -1,9 +1,11 @@
-import GoldbachBoundaries.ResidueClass.Definitions
-import GoldbachBoundaries.PhiR.Fill.mellin_FL_pow
+module
+
+public import GoldbachBoundaries.ResidueClass.Definitions
+public import GoldbachBoundaries.PhiR.Fill.mellin_FL_pow
 
 /-! # Restricted coefficients and Dirichlet series -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex
 open scoped LSeries.notation

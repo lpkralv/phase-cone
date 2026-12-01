@@ -1,14 +1,16 @@
-import GoldbachBoundaries.PhiR.Proof.M3Boundary
-import GoldbachBoundaries.PhiR.Fill.riemannZeta_ne_zero_of_re_eq_zero
-import GoldbachBoundaries.PhiR.Fill.tendsto_eta_Phi2c
-import GoldbachBoundaries.PhiR.Fill.analyticAt_phiRRest_line
+module
+
+public import GoldbachBoundaries.PhiR.Proof.M3Boundary
+public import GoldbachBoundaries.PhiR.Fill.riemannZeta_ne_zero_of_re_eq_zero
+public import GoldbachBoundaries.PhiR.Fill.tendsto_eta_Phi2c
+public import GoldbachBoundaries.PhiR.Fill.analyticAt_phiRRest_line
 
 /-!
 Lemmas proved in `Fill/`: `riemannZeta_ne_zero_of_re_eq_zero`, `tendsto_eta_Phi2c`, `analyticAt_phiRRest_line`.
 Real proof: `tendsto_eta_PhiRc`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 

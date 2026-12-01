@@ -1,7 +1,9 @@
-import GoldbachBoundaries.Phi2.Proof.M4NonCancel
-import GoldbachBoundaries.TBoundary
-import GoldbachBoundaries.Phi2.Fill.finite_exceptional
-import GoldbachBoundaries.Phi2.Fill.exists_large_pair
+module
+
+public import GoldbachBoundaries.Phi2.Proof.M4NonCancel
+public import GoldbachBoundaries.TBoundary
+public import GoldbachBoundaries.Phi2.Fill.finite_exceptional
+public import GoldbachBoundaries.Phi2.Fill.exists_large_pair
 
 /-!
 Real proofs: `exists_Ioo_subset_diff_finite`, `exists_tau_pairAtom_ne_zero`, `eventuallyEq_codiscreteWithin_of_nhdsNE`,
@@ -9,7 +11,7 @@ Real proofs: `exists_Ioo_subset_diff_finite`, `exists_tau_pairAtom_ne_zero`, `ev
 `phi2_boundary`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics ComplexConjugate
 

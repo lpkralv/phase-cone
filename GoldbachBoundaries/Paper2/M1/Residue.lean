@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M1.Cont
+module
+
+public import GoldbachBoundaries.Paper2.M1.Cont
 
 /-!
 # M1: the residue at a pinch point (`nr:thm:residue`) and `nr:cor:1+u`
@@ -16,7 +18,7 @@ docstring; `Assembly.lean` imports them. This file keeps the statements' context
 them.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

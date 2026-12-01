@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M1.QnoRH
+module
+
+public import GoldbachBoundaries.Paper2.M1.QnoRH
 
 /-!
 # M1: the numbers `B` and `B_∞` (`nr:lem:B` (i)-(iv))
@@ -13,7 +15,7 @@ above by `1`, so the suprema are genuine; the infimum is over a family bounded b
 keeps the statements' context and the real lemmas that use none of them.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

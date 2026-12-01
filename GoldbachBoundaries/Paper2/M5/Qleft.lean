@@ -1,10 +1,12 @@
-import GoldbachBoundaries.Paper2.M5.General
-import GoldbachBoundaries.Paper2.M5.Fill.norm_negLogDerivZeta_le_of_sep
-import GoldbachBoundaries.Paper2.M5.Fill.norm_sigmaTail_four_le
-import GoldbachBoundaries.Paper2.M5.Fill.exists_sep_height
-import GoldbachBoundaries.Paper2.M5.Fill.Qleft_i
-import GoldbachBoundaries.Paper2.M5.Fill.Qleft_ii
-import GoldbachBoundaries.Paper2.M5.Fill.Qleft_iii
+module
+
+public import GoldbachBoundaries.Paper2.M5.General
+public import GoldbachBoundaries.Paper2.M5.Fill.norm_negLogDerivZeta_le_of_sep
+public import GoldbachBoundaries.Paper2.M5.Fill.norm_sigmaTail_four_le
+public import GoldbachBoundaries.Paper2.M5.Fill.exists_sep_height
+public import GoldbachBoundaries.Paper2.M5.Fill.Qleft_i
+public import GoldbachBoundaries.Paper2.M5.Fill.Qleft_ii
+public import GoldbachBoundaries.Paper2.M5.Fill.Qleft_iii
 
 /-!
 # M5: `cl:lem:Qleft`, the growth of `Q` at and left of the critical line (RH, (Z1)-(Z3))
@@ -25,7 +27,7 @@ The target `lem_Qleft_proof` is assembled at the end; the bounds are stated for 
 with `IsQCont` by M1's `isQCont_eventuallyEq` (the points are off `Σ_Q`).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

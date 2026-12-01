@@ -1,6 +1,8 @@
-import GoldbachBoundaries.Paper2.M4a.Catalogue
-import GoldbachBoundaries.Paper2.M4a.Fill.Rcoef_div_of_RH
-import GoldbachBoundaries.Paper2.M4a.Fill.cP_ne_zero_of_RH
+module
+
+public import GoldbachBoundaries.Paper2.M4a.Catalogue
+public import GoldbachBoundaries.Paper2.M4a.Fill.Rcoef_div_of_RH
+public import GoldbachBoundaries.Paper2.M4a.Fill.cP_ne_zero_of_RH
 
 /-!
 # M4a: the coefficients `c_a = -R_a` under RH (`cl:lem:P`(iv), the values)
@@ -13,7 +15,7 @@ so `k = n` and `R_{ρ/n} = -μ(n)m(ρ)/n` (`Rcoef_div_of_RH`). Reality and `c_{�
 The target `lem_P_iv_values_proof` is at the end of the file (`H3.lean` uses it).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

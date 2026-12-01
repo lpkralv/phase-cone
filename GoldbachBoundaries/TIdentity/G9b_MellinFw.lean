@@ -1,4 +1,6 @@
-import GoldbachBoundaries.TIdentity.G9a_FwBasic
+module
+
+public import GoldbachBoundaries.TIdentity.G9a_FwBasic
 
 /-!
 # G9b: `mellin_Fw`
@@ -9,7 +11,7 @@ Mathlib's `hasSum_mellin` (`Mathlib/NumberTheory/LSeries/MellinEqDirichlet.lean`
 David Loeffler); the integrability and summability steps are copied from that proof.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 open scoped Interval

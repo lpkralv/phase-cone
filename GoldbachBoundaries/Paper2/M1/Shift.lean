@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M1.Growth
+module
+
+public import GoldbachBoundaries.Paper2.M1.Growth
 
 /-!
 # M1: general contour tools (reusable beyond M1)
@@ -17,7 +19,7 @@ docstring; `Assembly.lean` imports them. This file keeps the statements' context
 them.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

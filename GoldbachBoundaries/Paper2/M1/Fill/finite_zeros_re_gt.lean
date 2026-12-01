@@ -1,9 +1,11 @@
-import GoldbachBoundaries.Paper2.M1.BNumbers
-import GoldbachBoundaries.Paper2.M1.Fill.BCommon
+module
+
+public import GoldbachBoundaries.Paper2.M1.BNumbers
+public import GoldbachBoundaries.Paper2.M1.Fill.BCommon
 
 /-! Filler group B: `finite_zeros_re_gt` (`BNumbers.lean`). -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

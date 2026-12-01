@@ -1,6 +1,8 @@
-import GoldbachBoundaries.Paper2.M3.Defs
-import GoldbachBoundaries.Paper2.M3.Fill.Rcoef_of_half_le_re
-import GoldbachBoundaries.Paper2.M3.Fill.mem_nontrivialZeros_of_zeta_eq_zero
+module
+
+public import GoldbachBoundaries.Paper2.M3.Defs
+public import GoldbachBoundaries.Paper2.M3.Fill.Rcoef_of_half_le_re
+public import GoldbachBoundaries.Paper2.M3.Fill.mem_nontrivialZeros_of_zeta_eq_zero
 
 /-!
 # M3: Mathlib's RH and the zeros in the strip; `R_ρ` at a zero with `β ≥ 1/2`
@@ -15,7 +17,7 @@ both go through `riemannHypothesis_iff` below.
 in `nr:rem:classical`(ii) and (with `β = B`) in the proof of `nr:thm:real`(b).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

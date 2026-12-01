@@ -1,7 +1,9 @@
-import GoldbachBoundaries.ThmA.G16_Decomp
-import GoldbachBoundaries.ThmA.Fill.differentiableOn_intervalIntegral_of_continuousOn
+module
 
-noncomputable section
+public import GoldbachBoundaries.ThmA.G16_Decomp
+public import GoldbachBoundaries.ThmA.Fill.differentiableOn_intervalIntegral_of_continuousOn
+
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory
 open scoped Interval

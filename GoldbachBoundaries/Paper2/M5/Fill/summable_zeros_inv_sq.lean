@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M5.FilterI
+module
+
+public import GoldbachBoundaries.Paper2.M5.FilterI
 
 /-!
 # Fill: `summable_zeros_inv_sq`
@@ -9,7 +11,7 @@ Group the zeros by `⌊γ⌋ = n ∈ ℤ` (`Equiv.sigmaFiberEquiv`). Each fibre 
 (`Real.summable_abs_int_rpow`). `summable_sigma_of_nonneg` concludes.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

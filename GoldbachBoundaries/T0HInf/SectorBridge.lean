@@ -1,9 +1,11 @@
-import GoldbachBoundaries.PhaseCone.SectorPoly
-import GoldbachBoundaries.T0HInf.FilteredKernel
-import GoldbachBoundaries.Phi2HInf.Fill.collision_family
+module
+
+public import GoldbachBoundaries.PhaseCone.SectorPoly
+public import GoldbachBoundaries.T0HInf.FilteredKernel
+public import GoldbachBoundaries.Phi2HInf.Fill.collision_family
 
 /-! The filtered atoms follow from the sector cone at the original collision heights. -/
-noncomputable section
+public noncomputable section
 open Complex Filter Topology Set
 namespace GoldbachBoundaries.T0HInf
 open GoldbachBoundaries Paper2

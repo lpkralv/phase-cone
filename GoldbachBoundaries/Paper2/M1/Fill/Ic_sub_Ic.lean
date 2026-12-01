@@ -1,6 +1,8 @@
-import GoldbachBoundaries.Paper2.M1.Fill.E1Common
-import GoldbachBoundaries.Paper2.M1.Fill.Fdelta_spec
-import GoldbachBoundaries.Paper2.M1.Fill.half_le_Binf
+module
+
+public import GoldbachBoundaries.Paper2.M1.Fill.E1Common
+public import GoldbachBoundaries.Paper2.M1.Fill.Fdelta_spec
+public import GoldbachBoundaries.Paper2.M1.Fill.half_le_Binf
 
 /-!
 # Filler E1: `Ic_sub_Ic` (the shift between two admissible lines)
@@ -11,7 +13,7 @@ Between the lines `c' < c` the poles of `g_s(w) = K_s(w) Q(w) Q(s - w)` are the 
 admissibility and the two region conditions.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

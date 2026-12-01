@@ -1,8 +1,10 @@
-import GoldbachBoundaries.Phi2HInf.Fill.critical_basic
-import Mathlib.Analysis.Complex.LocallyUniformLimit
+module
+
+public import GoldbachBoundaries.Phi2HInf.Fill.critical_basic
+public import Mathlib.Analysis.Complex.LocallyUniformLimit
 
 /-! Normal convergence on each smaller right half-plane, for critical pairs only. -/
-noncomputable section
+public noncomputable section
 open Complex Filter Topology Set Metric
 namespace GoldbachBoundaries.Phi2HInf
 open GoldbachBoundaries Paper2 Phi2Proof

@@ -1,4 +1,6 @@
-import GoldbachBoundaries.ThmA.Fill.ECommonCauchy
+module
+
+public import GoldbachBoundaries.ThmA.Fill.ECommonCauchy
 
 /-!
 # Fill, Group E: `verticalIntegral_CauchyS_shift` (G16d)
@@ -11,7 +13,7 @@ Proof: Fubini on both lines (`cauchy_integrable_prod`, `ECommonCauchy.lean`) wri
 `Γ(x_u) t^{-x_u}`; the endpoint `u = 1-b` is null; `v ∫ Γ(x_u) t^{-x_u} du = L(t)`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 open scoped Interval

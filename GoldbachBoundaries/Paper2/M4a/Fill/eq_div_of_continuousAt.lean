@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M4a.Fill.ECommon
+module
+
+public import GoldbachBoundaries.Paper2.M4a.Fill.ECommon
 
 /-!
 # M4a filler E: `eq_div_of_continuousAt`
@@ -9,7 +11,7 @@ import GoldbachBoundaries.Paper2.M4a.Fill.ECommon
 continuous at `z₀`, with limit `b/a`; continuity of `K` gives `K z₀ = b/a`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric
 

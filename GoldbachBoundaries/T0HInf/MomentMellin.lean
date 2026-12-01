@@ -1,7 +1,9 @@
-import GoldbachBoundaries.T0HInf.FpBasic
+module
+
+public import GoldbachBoundaries.T0HInf.FpBasic
 
 /-! Mellin transforms of positive prime moments, with absolute convergence. -/
-noncomputable section
+@[expose] public noncomputable section
 open Complex Filter Topology Set Metric MeasureTheory
 namespace GoldbachBoundaries.T0HInf
 open GoldbachBoundaries Paper2

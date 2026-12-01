@@ -1,10 +1,12 @@
-import GoldbachBoundaries.Phi2.Proof.M3Radial
-import GoldbachBoundaries.Phi2.Fill.norm_bKer
+module
+
+public import GoldbachBoundaries.Phi2.Proof.M3Radial
+public import GoldbachBoundaries.Phi2.Fill.norm_bKer
 
 /-! Filler D: `norm_bKer_le` (`M4NonCancel.lean`), from `norm_bKer`: for `0 ≤ a ≤ b`,
 `cosh a ≤ e^a = e^b e^{-(b-a)} ≤ 2 e^{-(b-a)} cosh b`, applied at `a = πu₀, b = πu` and `a = π(u₀+τ), b = π(u+τ)`. -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics ComplexConjugate
 

@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M5.FilterIV
+module
+
+public import GoldbachBoundaries.Paper2.M5.FilterIV
 
 /-!
 # M5 skeleton: the targets of Milestone M5 (`cl:lem:Qleft`, Theorem G, Theorem F)
@@ -48,7 +50,7 @@ the same assembly, checked against the statement.
 Unused premises are consumed by `have _ := ...` with a comment, as in M1–M4b.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

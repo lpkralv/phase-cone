@@ -1,10 +1,12 @@
-import GoldbachBoundaries.PhiR.RealPoint
-import Mathlib.NumberTheory.Harmonic.ZetaAsymp
-import PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Gamma.CriticalLineDecay
+module
+
+public import GoldbachBoundaries.PhiR.RealPoint
+public import Mathlib.NumberTheory.Harmonic.ZetaAsymp
+public import PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Gamma.CriticalLineDecay
 
 /-! # The unsubtracted real-point limit -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Set Topology
 

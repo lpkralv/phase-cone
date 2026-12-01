@@ -1,4 +1,6 @@
-import GoldbachBoundaries.ThmA.Defs
+module
+
+public import GoldbachBoundaries.ThmA.Defs
 
 /-!
 # G14. Geometry of the catalogue and the slanted cuts (`lem:slant`, `lem:cuts`)
@@ -13,7 +15,7 @@ facts used (`Re ρ ∈ (0,1)`, zeros of `ζ` locally finite) hold unconditionall
 the definitions and real proofs that do not use them. `Assembly.lean` imports all of it.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric
 

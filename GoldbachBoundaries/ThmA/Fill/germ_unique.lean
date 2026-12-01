@@ -1,4 +1,6 @@
-import GoldbachBoundaries.ThmA.G13_Continuation
+module
+
+public import GoldbachBoundaries.ThmA.G13_Continuation
 
 /-!
 # Filler: `germ_unique` (G13a)
@@ -7,7 +9,7 @@ Proof: the set `A = {t | f t =ᶠ[𝓝 (γ t)] g t}` is open and has open comple
 space `[0,1]`, and contains `0`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric
 

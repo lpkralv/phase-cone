@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M5.Fill.F3Common
+module
+
+public import GoldbachBoundaries.Paper2.M5.Fill.F3Common
 
 /-!
 # Fill, group F3: `tendsto_eta_midTerm`
@@ -8,7 +10,7 @@ import GoldbachBoundaries.Paper2.M5.Fill.F3Common
 `1/2 + iτ₀ ∉ Σ_Q` (`poleSetQ_re_cases`, `hτ`) and it tends to `0`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

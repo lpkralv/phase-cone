@@ -1,7 +1,9 @@
-import GoldbachBoundaries.Phi2HInf.Fill.negative_line
+module
+
+public import GoldbachBoundaries.Phi2HInf.Fill.negative_line
 
 /-! Separated heights for the complete rectangle, including the negative strip. -/
-noncomputable section
+@[expose] public noncomputable section
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics ComplexConjugate
 namespace GoldbachBoundaries.Phi2HInf
 open GoldbachBoundaries Paper2 Phi2Proof

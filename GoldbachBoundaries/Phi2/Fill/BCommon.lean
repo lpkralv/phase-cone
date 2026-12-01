@@ -1,10 +1,12 @@
-import GoldbachBoundaries.Phi2.Fill.zetaMult_conj
-import GoldbachBoundaries.Paper2.M5.Fill.QCommon
-import GoldbachBoundaries.Paper2.M5.Fill.exists_sep_height
-import GoldbachBoundaries.Paper2.M5.Fill.summable_zeros_inv_sq
-import GoldbachBoundaries.Paper2.M5.Fill.«rectangleIntegral'_eq_sum_of_simplePoles_rect»
-import GoldbachBoundaries.Paper2.M2.Fill.zetaMult_le_log
-import GoldbachBoundaries.Paper2.M4b.Fill.isBigO_mul_sub_residue
+module
+
+public import GoldbachBoundaries.Phi2.Fill.zetaMult_conj
+public import GoldbachBoundaries.Paper2.M5.Fill.QCommon
+public import GoldbachBoundaries.Paper2.M5.Fill.exists_sep_height
+public import GoldbachBoundaries.Paper2.M5.Fill.summable_zeros_inv_sq
+public import GoldbachBoundaries.Paper2.M5.Fill.«rectangleIntegral'_eq_sum_of_simplePoles_rect»
+public import GoldbachBoundaries.Paper2.M2.Fill.zetaMult_le_log
+public import GoldbachBoundaries.Paper2.M4b.Fill.isBigO_mul_sub_residue
 
 /-!
 # Filler B: shared helpers for the `M2Explicit.lean` lemmas
@@ -18,7 +20,7 @@ import GoldbachBoundaries.Paper2.M4b.Fill.isBigO_mul_sub_residue
 * `fillB_integrable_kernelL_line`: `kernelL t` is integrable on such a line.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics ComplexConjugate
 

@@ -1,5 +1,7 @@
-import GoldbachBoundaries.ThmA.G18_LocalAccess
-import GoldbachBoundaries.ThmA.Fill.CCommon
+module
+
+public import GoldbachBoundaries.ThmA.G18_LocalAccess
+public import GoldbachBoundaries.ThmA.Fill.CCommon
 
 /-!
 # Fill: G19b `cauchyInt` (Cauchy-kernel interior point, continuation across)
@@ -9,7 +11,7 @@ For `Im δ > 0`, `∫_{w₁}^{w₂} f/(δ+u) = ∫ Q(δ,u) du + f(-δ)(Log(δ+w�
 `ball 0 ρ`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory
 open scoped Interval

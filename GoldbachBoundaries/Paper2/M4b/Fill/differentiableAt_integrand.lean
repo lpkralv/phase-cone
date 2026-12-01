@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M4b.Fill.BCommon
+module
+
+public import GoldbachBoundaries.Paper2.M4b.Fill.BCommon
 
 /-!
 # Fill: `differentiableAt_integrand`
@@ -7,7 +9,7 @@ import GoldbachBoundaries.Paper2.M4b.Fill.BCommon
 `z` and at `L(s) - z` (`TIdentity.analyticAt_Qcont_of_RH`), composed with the projection and the affine map.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 

@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M5.Fill.meromorphicOn_TkStep
+module
+
+public import GoldbachBoundaries.Paper2.M5.Fill.meromorphicOn_TkStep
 
 /-!
 # M5 filler T3: `TkStep_pole_facts`
@@ -8,7 +10,7 @@ On the open `σ > m + 1/2`, `TkStep = I⁺ + g(s)Qcont(s - m)` with `g(s) = r_m 
 is `g(m + 1)·R_1 = Γ(1)/Γ(m + 1) = 1/m!` (`hasResidue_Qcont_one` shifted, `FillT3.rK_mul_KerS`), and the order is `-1`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

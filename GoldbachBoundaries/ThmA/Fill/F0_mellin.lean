@@ -1,8 +1,10 @@
-import GoldbachBoundaries.ThmA.Fill.ECommonF0
+module
+
+public import GoldbachBoundaries.ThmA.Fill.ECommonF0
 
 /-! Mellin transforms and inversion, adapted from TIdentity/G9d_MellinInversion.lean. -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory
 open scoped Interval

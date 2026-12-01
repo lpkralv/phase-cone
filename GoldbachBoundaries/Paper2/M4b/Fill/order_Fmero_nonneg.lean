@@ -1,10 +1,12 @@
-import GoldbachBoundaries.Paper2.M4b.Rising
-import GoldbachBoundaries.Paper2.M4b.Fill.Fmero_strip_facts
-import GoldbachBoundaries.Paper2.M4b.Fill.Fmero_upper_facts
+module
+
+public import GoldbachBoundaries.Paper2.M4b.Rising
+public import GoldbachBoundaries.Paper2.M4b.Fill.Fmero_strip_facts
+public import GoldbachBoundaries.Paper2.M4b.Fill.Fmero_upper_facts
 
 /-! Filler for `order_Fmero_nonneg` (M4b, group C2). -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

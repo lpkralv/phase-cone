@@ -1,8 +1,10 @@
-import GoldbachBoundaries.Paper2.M4b.MB
-import GoldbachBoundaries.Paper2.M4b.Fill.rising_summable_eq
-import GoldbachBoundaries.Paper2.M4b.Fill.rising_differentiableOn
-import GoldbachBoundaries.Paper2.M4b.Fill.W0_k0_rising
-import GoldbachBoundaries.Paper2.M4b.Fill.kH_eq_krise
+module
+
+public import GoldbachBoundaries.Paper2.M4b.MB
+public import GoldbachBoundaries.Paper2.M4b.Fill.rising_summable_eq
+public import GoldbachBoundaries.Paper2.M4b.Fill.rising_differentiableOn
+public import GoldbachBoundaries.Paper2.M4b.Fill.W0_k0_rising
+public import GoldbachBoundaries.Paper2.M4b.Fill.kH_eq_krise
 
 /-!
 # M4b: (R) for the combinations `∑ c_{ij}(s) p^i q^j (p+q)^{-s-i-j}` (`L(s) = s`)
@@ -15,7 +17,7 @@ q^{-s} f(p/q)` with `f(t) = t^i(1+t)^{-(s+i+j)}`, whose kernel is `kMB 1 i (s+i+
 (`cWH h`, definitionally) are instances; their kernels `K_s`, `k₀`, `k_H` equal `krise` on the lines used.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M5.Qleft
+module
+
+public import GoldbachBoundaries.Paper2.M5.Qleft
 
 /-!
 # Fill, group T2: shared helpers for the line integrals `TkLine` of Theorem G
@@ -14,7 +16,7 @@ import GoldbachBoundaries.Paper2.M5.Qleft
   (as M4b's `Ilog_shift`).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 

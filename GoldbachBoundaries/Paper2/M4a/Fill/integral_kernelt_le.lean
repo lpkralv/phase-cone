@@ -1,6 +1,8 @@
-import GoldbachBoundaries.Paper2.M4a.Fill.DCommon
+module
 
-noncomputable section
+public import GoldbachBoundaries.Paper2.M4a.Fill.DCommon
+
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

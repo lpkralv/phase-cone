@@ -1,6 +1,8 @@
-import GoldbachBoundaries.Paper2.M4a.Fill.Rcoef_div_of_RH
+module
 
-noncomputable section
+public import GoldbachBoundaries.Paper2.M4a.Fill.Rcoef_div_of_RH
+
+public noncomputable section
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 namespace GoldbachBoundaries.Paper2.M4a
 open GoldbachBoundaries GoldbachBoundaries.Paper2 GoldbachBoundaries.Paper2.M1

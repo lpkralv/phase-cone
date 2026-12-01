@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Defs
+module
+
+public import GoldbachBoundaries.Defs
 
 /-!
 # Definitions for paper 2 (T without RH, and natural boundaries of a class of double prime series)
@@ -22,7 +24,7 @@ boundaries compare functions off a discrete set. A pointwise formula is asserted
 function in it is analytic.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

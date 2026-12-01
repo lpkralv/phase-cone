@@ -1,10 +1,12 @@
-import GoldbachBoundaries.ResidueClass.TwoDeletionRemainder
-import GoldbachBoundaries.PhiR.Statement
-import GoldbachBoundaries.Paper2.M3.Zeros
+module
+
+public import GoldbachBoundaries.ResidueClass.TwoDeletionRemainder
+public import GoldbachBoundaries.PhiR.Statement
+public import GoldbachBoundaries.Paper2.M3.Zeros
 
 /-! # The modulus-two boundary from the unrestricted Goldbach series -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Set
 
@@ -68,7 +70,7 @@ private theorem twoDifference_eq (hRH : RiemannHypothesis) {r : ℕ} (hr : 2 ≤
 
 /-- The odd-summand continuation obtained by deleting the Euler-factor
 contribution and the holomorphic Mellin remainder from the unrestricted continuation. -/
-def phiRTwoContinuation (r : ℕ) (s : ℂ) : ℂ :=
+@[no_expose] def phiRTwoContinuation (r : ℕ) (s : ℂ) : ℂ :=
   PhiRProof.PhiRc r s - twoDifference r s
 
 /-- The difference of the two continued series, after subtracting the explicit

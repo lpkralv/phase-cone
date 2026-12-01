@@ -1,9 +1,11 @@
-import GoldbachBoundaries.ThmA.Fill.ECommonF0
-import GoldbachBoundaries.ThmA.Fill.ECommonLf
-import GoldbachBoundaries.ThmA.Fill.F0_split
-import GoldbachBoundaries.ThmA.Fill.M0_identity
-import GoldbachBoundaries.ThmA.Fill.Pv_spec
-import GoldbachBoundaries.ThmA.Fill.differentiableOn_intervalIntegral_of_continuousOn
+module
+
+public import GoldbachBoundaries.ThmA.Fill.ECommonF0
+public import GoldbachBoundaries.ThmA.Fill.ECommonLf
+public import GoldbachBoundaries.ThmA.Fill.F0_split
+public import GoldbachBoundaries.ThmA.Fill.M0_identity
+public import GoldbachBoundaries.ThmA.Fill.Pv_spec
+public import GoldbachBoundaries.ThmA.Fill.differentiableOn_intervalIntegral_of_continuousOn
 
 /-!
 # Fill, Group E: `decomp_exists` (`prop:decomp`, G17b; owner: filler D)
@@ -20,7 +22,7 @@ expand `F₀ = L + h₀` on `(0, 1]` (`F0_split`), and evaluate `∫_0^1 L² t^{
 `M0_identity`, `Pv_spec`).
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory
 open scoped Interval

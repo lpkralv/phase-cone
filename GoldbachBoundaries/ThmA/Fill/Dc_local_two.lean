@@ -1,9 +1,11 @@
-import GoldbachBoundaries.ThmA.G18_LocalAccess
-import GoldbachBoundaries.ThmA.Fill.FCommon
-import GoldbachBoundaries.ThmA.Fill.Dc_eq_diag
-import GoldbachBoundaries.ThmA.Fill.cauchyEnd
+module
 
-noncomputable section
+public import GoldbachBoundaries.ThmA.G18_LocalAccess
+public import GoldbachBoundaries.ThmA.Fill.FCommon
+public import GoldbachBoundaries.ThmA.Fill.Dc_eq_diag
+public import GoldbachBoundaries.ThmA.Fill.cauchyEnd
+
+@[expose] public noncomputable section
 set_option pp.proofs false
 open Complex Filter Topology Set Metric MeasureTheory
 open scoped Interval

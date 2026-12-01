@@ -1,7 +1,9 @@
-import GoldbachBoundaries.Paper2.M5.Fill.evalH_root_bound
-import GoldbachBoundaries.Paper2.M5.Fill.exists_ordinate_in_interval
-import GoldbachBoundaries.Paper2.M5.Fill.CH_eq_two_terms
-import GoldbachBoundaries.Paper2.M1.Fill.BCommon
+module
+
+public import GoldbachBoundaries.Paper2.M5.Fill.evalH_root_bound
+public import GoldbachBoundaries.Paper2.M5.Fill.exists_ordinate_in_interval
+public import GoldbachBoundaries.Paper2.M5.Fill.CH_eq_two_terms
+public import GoldbachBoundaries.Paper2.M1.Fill.BCommon
 
 /-!
 # Filler F4: `exists_tau0_CH_ne_zero` (the claim of Theorem F(iii))
@@ -14,7 +16,7 @@ indices with `H(ρ₁, ρ̄'_i) = 0` (at most `d`), with `τ_i` an ordinate (at 
 one each) do not exhaust the `N` indices. For a remaining `i`, `CH_eq_two_terms` gives `C_H(τ_i) ≠ 0`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

@@ -1,5 +1,7 @@
-import GoldbachBoundaries.TIdentity.G7a_ZetaBound
-import GoldbachBoundaries.TIdentity.G7b_LogDerivBound
+module
+
+public import GoldbachBoundaries.TIdentity.G7a_ZetaBound
+public import GoldbachBoundaries.TIdentity.G7b_LogDerivBound
 
 /-!
 # G7c: under RH, `ζ'/ζ(x + iy) ≪_ε log |y|` on `x ≥ 1/2 + ε`, `|y| ≥ 4`
@@ -15,7 +17,7 @@ Proof. Put `ε' = min ε (1/2)`.
   `log M ≤ log(5/c₀ + 2) + log |y|`, and the bound is `16 log M R²/(R-r)³ ≤ 128 log M / ε'³`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Set Metric
 

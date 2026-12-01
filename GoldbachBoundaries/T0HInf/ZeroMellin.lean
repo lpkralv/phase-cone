@@ -1,7 +1,9 @@
-import GoldbachBoundaries.T0HInf.ZeroCoefficients
+module
+
+public import GoldbachBoundaries.T0HInf.ZeroCoefficients
 
 /-! Weighted instances of the already proved Mellin–Fubini theorem. -/
-noncomputable section
+public noncomputable section
 open Complex Filter Topology Set Metric MeasureTheory
 namespace GoldbachBoundaries.T0HInf
 open GoldbachBoundaries Paper2

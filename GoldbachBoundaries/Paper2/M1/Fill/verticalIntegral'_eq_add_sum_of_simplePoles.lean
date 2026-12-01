@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M1.Shift
+module
+
+public import GoldbachBoundaries.Paper2.M1.Shift
 
 /-!
 # Fill: `verticalIntegral'_eq_add_sum_of_simplePoles`
@@ -19,7 +21,7 @@ Two steps.
 Poles sharing a real part need no care: no line is ever placed between them.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

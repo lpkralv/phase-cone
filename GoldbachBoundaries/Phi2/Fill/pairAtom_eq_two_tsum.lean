@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Phi2.Proof.M3Radial
+module
+
+public import GoldbachBoundaries.Phi2.Proof.M3Radial
 
 /-! Filler D (zero side): `pairAtom_eq_two_tsum` (`M4NonCancel.lean`). Under RH every zero is `1/2 + iγ`, so a pair
 `(ρ, ρ')` with `ρ + ρ' = 1 + iτ` has `γ + γ' = τ`; with `|γ|, |γ'| > H ≥ Y ≥ τ > 0` the two ordinates have opposite
@@ -7,7 +9,7 @@ of the first ordinate separates `inl` from `inr`), and both images carry the ter
 (`zetaMult_conj`, `i + iτ = 1/2 + i(u+τ)`, `ī = 1/2 - iu`). Summability of each half comes from
 `summable_norm_pair` through the injective map into `NontrivialZeros × NontrivialZeros`. -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics ComplexConjugate
 

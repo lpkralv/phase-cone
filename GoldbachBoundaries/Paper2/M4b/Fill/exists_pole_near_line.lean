@@ -1,8 +1,10 @@
-import GoldbachBoundaries.Paper2.M4b.Mero
+module
+
+public import GoldbachBoundaries.Paper2.M4b.Mero
 
 /-! Filler for `exists_pole_near_line` (M4b, group C2). The argument of M4a's `thm_class_H3_of_bracket_proof`. -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Defs
+module
+
+public import GoldbachBoundaries.Defs
 
 /-!
 # Phi2HInf: the one new named premise for the `Φ₂`/`Φ_r` natural boundary under `(H_∞)`
@@ -9,7 +11,7 @@ was free as `Z1_of_RH` but is a genuine input here), `Z2` (Riemann–von Mangold
 `ζ'/ζ`), and `ZLittlewood` (the gap theorem). See the plan for the exact map.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric
 

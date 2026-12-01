@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M3.Zeros
+module
+
+public import GoldbachBoundaries.Paper2.M3.Zeros
 
 /-!
 # Fill: `eulerMascheroni_bounds` (`0.577215 ≤ γ_E ≤ 0.577216`)
@@ -10,6 +12,8 @@ LeanCert's `interval_decide`) is dropped, and its two uses (`LogTables.log_16`, 
 by `Real.log_pow` and Mathlib's `Real.log_two_lt_d9`. The helpers live in the namespace
 `GoldbachBoundaries.Paper2.M3.EMBounds` to avoid clashes.
 -/
+
+@[expose] public section
 
 namespace GoldbachBoundaries.Paper2.M3.EMBounds
 

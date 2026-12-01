@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M2.Single
+module
+
+public import GoldbachBoundaries.Paper2.M2.Single
 
 /-!
 # Filler (Group D): `exists_imagAxis_mem`
@@ -8,7 +10,7 @@ If `W` missed the imaginary axis it would lie in the union of the disjoint open 
 `halfPlane 0 ⊂ W`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

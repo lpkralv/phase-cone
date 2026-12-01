@@ -1,8 +1,10 @@
-import GoldbachBoundaries.Phi2.Fill.ACommon
+module
+
+public import GoldbachBoundaries.Phi2.Fill.ACommon
 
 /-! Filler A: `phi2_identity` (M1). Proof in `Phi2/Fill/ACommon.lean` (`FillA.phi2_identity'`, the algebra of `thm_T_identity_proof`). -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 

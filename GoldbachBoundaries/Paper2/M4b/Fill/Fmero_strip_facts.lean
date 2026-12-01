@@ -1,10 +1,12 @@
-import GoldbachBoundaries.Paper2.M4b.Fill.C2Common
-import GoldbachBoundaries.Paper2.M4b.Fill.differentiableOn_Iminus_Iplus
-import GoldbachBoundaries.Paper2.M4b.Fill.Fmero_eq_strip
+module
+
+public import GoldbachBoundaries.Paper2.M4b.Fill.C2Common
+public import GoldbachBoundaries.Paper2.M4b.Fill.differentiableOn_Iminus_Iplus
+public import GoldbachBoundaries.Paper2.M4b.Fill.Fmero_eq_strip
 
 /-! Filler for `Fmero_strip_facts` (M4b, group C2). -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

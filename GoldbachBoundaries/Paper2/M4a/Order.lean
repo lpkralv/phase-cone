@@ -1,9 +1,11 @@
-import GoldbachBoundaries.Paper2.M4a.H2log
-import GoldbachBoundaries.Paper2.M4a.Fill.isBigO_integral_param
-import GoldbachBoundaries.Paper2.M4a.Fill.isBigO_Jseg_kr_one_b
-import GoldbachBoundaries.Paper2.M4a.Fill.isBigO_Jseg_kr_b_one
-import GoldbachBoundaries.Paper2.M4a.Fill.isBigO_Jseg_k0_one_one
-import GoldbachBoundaries.Paper2.M4a.Fill.exists_ne_zero_of_isBigO_pow
+module
+
+public import GoldbachBoundaries.Paper2.M4a.H2log
+public import GoldbachBoundaries.Paper2.M4a.Fill.isBigO_integral_param
+public import GoldbachBoundaries.Paper2.M4a.Fill.isBigO_Jseg_kr_one_b
+public import GoldbachBoundaries.Paper2.M4a.Fill.isBigO_Jseg_kr_b_one
+public import GoldbachBoundaries.Paper2.M4a.Fill.isBigO_Jseg_k0_one_one
+public import GoldbachBoundaries.Paper2.M4a.Fill.exists_ne_zero_of_isBigO_pow
 
 /-!
 # M4a: the order of `X_α` for the kernels `k₀` and `k_r` (`cl:rem:order`, now `cl:prop:order`)
@@ -24,7 +26,7 @@ The constants used below are `J_{1b}/δ^{r+1}` and
 The targets `rem_order_kr_coeff_proof`, `rem_order_coeff_proof` are at the end of the file (`H3.lean` uses the second).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

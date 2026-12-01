@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M4b.Fill.BCommon
+module
+
+public import GoldbachBoundaries.Paper2.M4b.Fill.BCommon
 
 /-!
 # Fill: `norm_integrand_le_far`
@@ -10,7 +12,7 @@ import GoldbachBoundaries.Paper2.M4b.Fill.BCommon
 `≤ M₀ v^{-8} · C·4v · C(a + 4)v = M v^{-6} = M u^{-3/2}`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 

@@ -1,4 +1,6 @@
-import GoldbachBoundaries.PhiR.Fill.BCommon
+module
+
+public import GoldbachBoundaries.PhiR.Fill.BCommon
 
 /-!
 `PhiRc r s = f₄(s) Phi2c(s - r + 2) + (B Γ(s-r+1) ψ(s-r+1) + A/(s-r) + K(s)) Γ(s)⁻¹`. Residues, with the
@@ -12,7 +14,7 @@ import GoldbachBoundaries.PhiR.Fill.BCommon
   `-m(ρ) Γ(ρ) (2C + B)/Γ(s) = -r m(ρ) Γ(ρ)/Γ(s)`.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 

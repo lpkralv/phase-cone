@@ -1,9 +1,11 @@
-import GoldbachBoundaries.Paper2.M2.Far
-import GoldbachBoundaries.Paper2.M2.Fill.pairSum_conj
+module
+
+public import GoldbachBoundaries.Paper2.M2.Far
+public import GoldbachBoundaries.Paper2.M2.Fill.pairSum_conj
 
 /-! Filler group F: `prop_Lambda_of_core` (`Lambda.lean`). -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

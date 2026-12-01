@@ -1,8 +1,10 @@
-import GoldbachBoundaries.PhiR.Proof.Defs
-import GoldbachBoundaries.Phi2.Fill.ACommon
-import Mathlib.Data.Nat.Choose.Cast
+module
 
-noncomputable section
+public import GoldbachBoundaries.PhiR.Proof.Defs
+public import GoldbachBoundaries.Phi2.Fill.ACommon
+public import Mathlib.Data.Nat.Choose.Cast
+
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 

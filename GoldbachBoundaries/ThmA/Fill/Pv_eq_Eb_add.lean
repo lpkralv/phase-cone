@@ -1,4 +1,6 @@
-import GoldbachBoundaries.ThmA.G16_Decomp
+module
+
+public import GoldbachBoundaries.ThmA.G16_Decomp
 
 /-!
 # Fill, Group E: `Pv_eq_Eb_add` (owner: filler L)
@@ -6,7 +8,7 @@ import GoldbachBoundaries.ThmA.G16_Decomp
 `P_v = E_b + ∫_𝒮 dx/(z-x)` off the ray `1 - [0,∞)v`. Pure calculus, no RH.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory
 open scoped Interval

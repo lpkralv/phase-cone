@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M5.Skeleton
+module
+
+public import GoldbachBoundaries.Paper2.M5.Skeleton
 
 /-!
 # Paper 2, Milestone M6 (the principal sheet of `P`; Theorem D for `G`): definitions and small facts
@@ -19,7 +21,7 @@ Everything in this file has a real proof.
   `ThmA.UniformFamily` (`uniformFamily_PBranchFam`), which is what `cl:lem:P`(iii) needs.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

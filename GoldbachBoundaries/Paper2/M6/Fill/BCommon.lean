@@ -1,4 +1,7 @@
-import GoldbachBoundaries.Paper2.M6.Defs
+module
+
+public import GoldbachBoundaries.Paper2.M6.Defs
+import Mathlib.Analysis.Complex.HasPrimitives
 
 /-!
 # M6 group B: shared helpers (real proofs)
@@ -9,7 +12,7 @@ import GoldbachBoundaries.Paper2.M6.Defs
   `DifferentiableOn.isExactOn_ball`).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

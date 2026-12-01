@@ -1,9 +1,11 @@
-import GoldbachBoundaries.Phi2.Proof.M2Explicit
+module
+
+public import GoldbachBoundaries.Phi2.Proof.M2Explicit
 
 
 
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 

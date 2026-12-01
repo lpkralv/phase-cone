@@ -1,50 +1,52 @@
-import GoldbachBoundaries.ThmA.G20_Branches
-import GoldbachBoundaries.ThmA.Fill.Dc_access_two
-import GoldbachBoundaries.ThmA.Fill.Dc_eq_diag
-import GoldbachBoundaries.ThmA.Fill.Dc_local_two
-import GoldbachBoundaries.ThmA.Fill.F0_mellin
-import GoldbachBoundaries.ThmA.Fill.F0_split
-import GoldbachBoundaries.ThmA.Fill.Gb_spec
-import GoldbachBoundaries.ThmA.Fill.Gnat_access
-import GoldbachBoundaries.ThmA.Fill.Gnat_local
-import GoldbachBoundaries.ThmA.Fill.Gnat_spec
-import GoldbachBoundaries.ThmA.Fill.J_spec
-import GoldbachBoundaries.ThmA.Fill.M0_identity
-import GoldbachBoundaries.ThmA.Fill.N1A_access
-import GoldbachBoundaries.ThmA.Fill.N1A_local
-import GoldbachBoundaries.ThmA.Fill.PsegA_split
-import GoldbachBoundaries.ThmA.Fill.Pv_eq_Eb_add
-import GoldbachBoundaries.ThmA.Fill.Pv_spec
-import GoldbachBoundaries.ThmA.Fill.Qcont_pole_split
-import GoldbachBoundaries.ThmA.Fill.X_deriv_spec
-import GoldbachBoundaries.ThmA.Fill.analyticAt_N1A
-import GoldbachBoundaries.ThmA.Fill.analyticOn_Dc
-import GoldbachBoundaries.ThmA.Fill.catalogue_countable
-import GoldbachBoundaries.ThmA.Fill.catalogue_locallyFinite
-import GoldbachBoundaries.ThmA.Fill.cauchyEnd
-import GoldbachBoundaries.ThmA.Fill.cauchyInt
-import GoldbachBoundaries.ThmA.Fill.cutDisc_facts
-import GoldbachBoundaries.ThmA.Fill.cuts_locallyFinite
-import GoldbachBoundaries.ThmA.Fill.decomp_exists
-import GoldbachBoundaries.ThmA.Fill.differentiableOn_intervalIntegral_of_continuousOn
-import GoldbachBoundaries.ThmA.Fill.exists_Eaux
-import GoldbachBoundaries.ThmA.Fill.exists_component_reaching_line
-import GoldbachBoundaries.ThmA.Fill.exists_continuationAlong_of_uniform
-import GoldbachBoundaries.ThmA.Fill.exists_goodSlant_of_countable
-import GoldbachBoundaries.ThmA.Fill.exists_good_discs
-import GoldbachBoundaries.ThmA.Fill.exists_path_into
-import GoldbachBoundaries.ThmA.Fill.germ_unique
-import GoldbachBoundaries.ThmA.Fill.isBranch_uniform_cut
-import GoldbachBoundaries.ThmA.Fill.isContinuationAlong_concat
-import GoldbachBoundaries.ThmA.Fill.isPreconnected_Omega_inter
-import GoldbachBoundaries.ThmA.Fill.jump_of_access
-import GoldbachBoundaries.ThmA.Fill.logEnd
-import GoldbachBoundaries.ThmA.Fill.logInt
-import GoldbachBoundaries.ThmA.Fill.no_analytic_across_log
-import GoldbachBoundaries.ThmA.Fill.norm_Eaux_le
-import GoldbachBoundaries.ThmA.Fill.slitDisc_facts
-import GoldbachBoundaries.ThmA.Fill.verticalIntegral_CauchyS_shift
-import GoldbachBoundaries.ThmA.Fill.verticalIntegral_Eb_shift
+module
+
+public import GoldbachBoundaries.ThmA.G20_Branches
+public import GoldbachBoundaries.ThmA.Fill.Dc_access_two
+public import GoldbachBoundaries.ThmA.Fill.Dc_eq_diag
+public import GoldbachBoundaries.ThmA.Fill.Dc_local_two
+public import GoldbachBoundaries.ThmA.Fill.F0_mellin
+public import GoldbachBoundaries.ThmA.Fill.F0_split
+public import GoldbachBoundaries.ThmA.Fill.Gb_spec
+public import GoldbachBoundaries.ThmA.Fill.Gnat_access
+public import GoldbachBoundaries.ThmA.Fill.Gnat_local
+public import GoldbachBoundaries.ThmA.Fill.Gnat_spec
+public import GoldbachBoundaries.ThmA.Fill.J_spec
+public import GoldbachBoundaries.ThmA.Fill.M0_identity
+public import GoldbachBoundaries.ThmA.Fill.N1A_access
+public import GoldbachBoundaries.ThmA.Fill.N1A_local
+public import GoldbachBoundaries.ThmA.Fill.PsegA_split
+public import GoldbachBoundaries.ThmA.Fill.Pv_eq_Eb_add
+public import GoldbachBoundaries.ThmA.Fill.Pv_spec
+public import GoldbachBoundaries.ThmA.Fill.Qcont_pole_split
+public import GoldbachBoundaries.ThmA.Fill.X_deriv_spec
+public import GoldbachBoundaries.ThmA.Fill.analyticAt_N1A
+public import GoldbachBoundaries.ThmA.Fill.analyticOn_Dc
+public import GoldbachBoundaries.ThmA.Fill.catalogue_countable
+public import GoldbachBoundaries.ThmA.Fill.catalogue_locallyFinite
+public import GoldbachBoundaries.ThmA.Fill.cauchyEnd
+public import GoldbachBoundaries.ThmA.Fill.cauchyInt
+public import GoldbachBoundaries.ThmA.Fill.cutDisc_facts
+public import GoldbachBoundaries.ThmA.Fill.cuts_locallyFinite
+public import GoldbachBoundaries.ThmA.Fill.decomp_exists
+public import GoldbachBoundaries.ThmA.Fill.differentiableOn_intervalIntegral_of_continuousOn
+public import GoldbachBoundaries.ThmA.Fill.exists_Eaux
+public import GoldbachBoundaries.ThmA.Fill.exists_component_reaching_line
+public import GoldbachBoundaries.ThmA.Fill.exists_continuationAlong_of_uniform
+public import GoldbachBoundaries.ThmA.Fill.exists_goodSlant_of_countable
+public import GoldbachBoundaries.ThmA.Fill.exists_good_discs
+public import GoldbachBoundaries.ThmA.Fill.exists_path_into
+public import GoldbachBoundaries.ThmA.Fill.germ_unique
+public import GoldbachBoundaries.ThmA.Fill.isBranch_uniform_cut
+public import GoldbachBoundaries.ThmA.Fill.isContinuationAlong_concat
+public import GoldbachBoundaries.ThmA.Fill.isPreconnected_Omega_inter
+public import GoldbachBoundaries.ThmA.Fill.jump_of_access
+public import GoldbachBoundaries.ThmA.Fill.logEnd
+public import GoldbachBoundaries.ThmA.Fill.logInt
+public import GoldbachBoundaries.ThmA.Fill.no_analytic_across_log
+public import GoldbachBoundaries.ThmA.Fill.norm_Eaux_le
+public import GoldbachBoundaries.ThmA.Fill.slitDisc_facts
+public import GoldbachBoundaries.ThmA.Fill.verticalIntegral_CauchyS_shift
+public import GoldbachBoundaries.ThmA.Fill.verticalIntegral_Eb_shift
 
 /-!
 # Theorem A: the 46 lemmas, assembled
@@ -58,7 +60,7 @@ lemma they use: `Eaux_spec` in `Fill/exists_Eaux.lean`; `X_differentiableOn`, `M
 `MSpan_analyticOn` in `Fill/J_spec.lean`; `Htil_spec` in `Fill/decomp_exists.lean`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory
 open scoped Interval

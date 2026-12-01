@@ -1,8 +1,10 @@
-import GoldbachBoundaries.Phi2HInf.Fill.summable_norm_zeroCoef_hinf
-import GoldbachBoundaries.Phi2.Fill.CCommon
+module
+
+public import GoldbachBoundaries.Phi2HInf.Fill.summable_norm_zeroCoef_hinf
+public import GoldbachBoundaries.Phi2.Fill.CCommon
 
 /-! Absolute Mellin–Fubini in the half-plane to the right of every exponent. -/
-noncomputable section
+public noncomputable section
 open Complex Filter Topology Set Metric MeasureTheory
 namespace GoldbachBoundaries.Phi2HInf
 open GoldbachBoundaries Paper2 Phi2Proof

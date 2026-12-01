@@ -1,10 +1,12 @@
-import GoldbachBoundaries.Paper2.M6.Sheet
-import GoldbachBoundaries.Paper2.M6.Fill.Jseg_idL_kerG_eq_J
-import GoldbachBoundaries.Paper2.M6.Fill.J_swap_one
-import GoldbachBoundaries.Paper2.M6.Fill.Xcoef_idL_kerG_eq_X
-import GoldbachBoundaries.Paper2.M6.Fill.hasCatalogueValues_congr
-import GoldbachBoundaries.Paper2.M6.Fill.isAdmissibleGermOn_eventually
-import GoldbachBoundaries.Paper2.M6.Fill.local_form_slitDiscL_of_slitDisc
+module
+
+public import GoldbachBoundaries.Paper2.M6.Sheet
+public import GoldbachBoundaries.Paper2.M6.Fill.Jseg_idL_kerG_eq_J
+public import GoldbachBoundaries.Paper2.M6.Fill.J_swap_one
+public import GoldbachBoundaries.Paper2.M6.Fill.Xcoef_idL_kerG_eq_X
+public import GoldbachBoundaries.Paper2.M6.Fill.hasCatalogueValues_congr
+public import GoldbachBoundaries.Paper2.M6.Fill.isAdmissibleGermOn_eventually
+public import GoldbachBoundaries.Paper2.M6.Fill.local_form_slitDiscL_of_slitDisc
 
 /-!
 # M6: Theorem D for the Goldbach series (`cl:ex:G`, conclusions)
@@ -31,7 +33,7 @@ The natural boundary is paper 1's `ThmA.thm_G_boundary_proof` after translation 
 (Z6) (which the statement carries because the paper's route goes through `cl:thm:class`) are not.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

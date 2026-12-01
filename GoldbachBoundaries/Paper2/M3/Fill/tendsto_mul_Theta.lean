@@ -1,5 +1,7 @@
-import GoldbachBoundaries.Paper2.M3.Real
-import PrimeNumberTheoremAnd.Consequences
+module
+
+public import GoldbachBoundaries.Paper2.M3.Real
+public import PrimeNumberTheoremAnd.Consequences
 
 /-!
 `tΘ(t) → 1` as `t → 0⁺`, from the prime number theorem `θ(x) ~ x` (PNT+'s sorry-free `chebyshev_asymptotic`).
@@ -9,7 +11,7 @@ Discrete Abel summation with `q = e^{-t}`: `Θ(t) = ∑ aₙ qⁿ` (`aₙ = log 
 `t q/(1-q) = t/(eᵗ - 1) → 1`.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 namespace GoldbachBoundaries.Paper2.M3
 open GoldbachBoundaries GoldbachBoundaries.Paper2 GoldbachBoundaries.Paper2.M1

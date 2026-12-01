@@ -1,9 +1,11 @@
-import GoldbachBoundaries.Paper2.M4a.Defs
-import GoldbachBoundaries.Paper2.M4a.Fill.sub_one_mem_poleSetQ_of_mem_pinch
-import GoldbachBoundaries.Paper2.M4a.Fill.pinchPairs_one_add
-import GoldbachBoundaries.Paper2.M4a.Fill.catalogueL_locallyFinite
-import GoldbachBoundaries.Paper2.M4a.Fill.infinite_scaledZeros_near
-import GoldbachBoundaries.Paper2.M4a.Fill.infinite_pinches_of_infinite
+module
+
+public import GoldbachBoundaries.Paper2.M4a.Defs
+public import GoldbachBoundaries.Paper2.M4a.Fill.sub_one_mem_poleSetQ_of_mem_pinch
+public import GoldbachBoundaries.Paper2.M4a.Fill.pinchPairs_one_add
+public import GoldbachBoundaries.Paper2.M4a.Fill.catalogueL_locallyFinite
+public import GoldbachBoundaries.Paper2.M4a.Fill.infinite_scaledZeros_near
+public import GoldbachBoundaries.Paper2.M4a.Fill.infinite_pinches_of_infinite
 
 /-!
 # M4a: the catalogue `𝒞_L` (`cl:prop:catalogue`)
@@ -21,7 +23,7 @@ The targets `prop_catalogue_i_proof`, `prop_catalogue_ii_proof` are at the end o
 `H3.lean` use them).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

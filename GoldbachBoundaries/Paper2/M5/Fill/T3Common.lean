@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M5.TkLine
+module
+
+public import GoldbachBoundaries.Paper2.M5.TkLine
 
 /-!
 # M5 filler T3: shared helpers for the induction step of Theorem G
@@ -8,7 +10,7 @@ the same side of `σ - 1`), and the analyticity of `s ↦ r_m K_s(m)` and of `s 
 sub-namespace `FillT3`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

@@ -1,11 +1,13 @@
-import GoldbachBoundaries.ResidueClass.BinaryContinuation
-import GoldbachBoundaries.ResidueClass.BoundaryDensity
-import GoldbachBoundaries.ResidueClass.PoleWindows
-import GoldbachBoundaries.PhiR.Proof.M3Boundary
+module
+
+public import GoldbachBoundaries.ResidueClass.BinaryContinuation
+public import GoldbachBoundaries.ResidueClass.BoundaryDensity
+public import GoldbachBoundaries.ResidueClass.PoleWindows
+public import GoldbachBoundaries.PhiR.Proof.M3Boundary
 
 /-! # The natural boundary of the binary continuation -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Set Topology
 

@@ -1,5 +1,7 @@
-import GoldbachBoundaries.PhaseCone.SectorPoly
-import GoldbachBoundaries.Phi2.Proof.M5Boundary
+module
+
+public import GoldbachBoundaries.PhaseCone.SectorPoly
+public import GoldbachBoundaries.Phi2.Proof.M5Boundary
 
 #print axioms GoldbachBoundaries.PhaseCone.sum_bKer_ne_zero_hinf_of_sector
 #print axioms GoldbachBoundaries.PhaseCone.sum_bKer_ne_zero_sector

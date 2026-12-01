@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M1.Fill.norm_KerS_mul_pow_le
+module
+
+public import GoldbachBoundaries.Paper2.M1.Fill.norm_KerS_mul_pow_le
 
 /-!
 # Fill: helpers shared by the Group C (kernel) fills
@@ -6,7 +8,7 @@ import GoldbachBoundaries.Paper2.M1.Fill.norm_KerS_mul_pow_le
 Continuity and integrability of `y ↦ K_s(c + iy)` on a line `0 < c < Re s`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

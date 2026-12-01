@@ -1,9 +1,11 @@
-import GoldbachBoundaries.ResidueClass.HigherReduction
-import GoldbachBoundaries.ResidueClass.ExceptionalHigher
+module
+
+public import GoldbachBoundaries.ResidueClass.HigherReduction
+public import GoldbachBoundaries.ResidueClass.ExceptionalHigher
 
 /-! # Natural boundary theorems for Goldbach series in residue class one -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Set
 open scoped Topology

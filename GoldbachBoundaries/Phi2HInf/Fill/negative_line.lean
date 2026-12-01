@@ -1,7 +1,9 @@
-import GoldbachBoundaries.Phi2HInf.Fill.summable_norm_zeroCoef_hinf
+module
+
+public import GoldbachBoundaries.Phi2HInf.Fill.summable_norm_zeroCoef_hinf
 
 /-! Nonvanishing and absolute integrability on the negative Mellin line. -/
-noncomputable section
+public noncomputable section
 open Complex Filter Topology Set Metric MeasureTheory
 namespace GoldbachBoundaries.Phi2HInf
 open GoldbachBoundaries Paper2 Phi2Proof

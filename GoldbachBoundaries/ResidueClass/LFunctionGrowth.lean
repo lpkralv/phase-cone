@@ -1,10 +1,12 @@
-import GoldbachBoundaries.ResidueClass.Zeros
-import GoldbachBoundaries.ZetaRealNonvanishing
-import Mathlib.NumberTheory.LSeries.SumCoeff
+module
+
+public import GoldbachBoundaries.ResidueClass.Zeros
+public import GoldbachBoundaries.ZetaRealNonvanishing
+public import Mathlib.NumberTheory.LSeries.SumCoeff
 
 /-! # Partial summation for the Jensen estimate -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Finset Filter MeasureTheory Set Asymptotics
 open scoped Topology Fin.NatCast

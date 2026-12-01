@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M3.Classical
+module
+
+public import GoldbachBoundaries.Paper2.M3.Classical
 
 /-!
 # M3 skeleton: the targets of Milestone M3 (paper 2's Theorem C and its inputs)
@@ -36,7 +38,7 @@ filled, each of the 11 statements closes by `exact M3.X_proof ...`, and `intro_t
    `|Γ(s + 2)| ≤ Γ(Re s + 2)` instead of the Weierstrass product (same bound).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

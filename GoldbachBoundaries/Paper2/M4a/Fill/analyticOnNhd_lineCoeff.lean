@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M4a.Fill.ECommon
+module
+
+public import GoldbachBoundaries.Paper2.M4a.Fill.ECommon
 
 /-!
 # M4a filler E: `analyticOnNhd_lineCoeff`
@@ -7,7 +9,7 @@ On the open ball, `iteratedDeriv j (u(·, s))` at `w` equals `(∂_z)^j u (w, s)
 `(∂_z)^j u` is analytic on the ball (`FillE.analyticOnNhd_iterate_pz`). Compose with `s ↦ (c₀ + c₁s, s)`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric
 

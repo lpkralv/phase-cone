@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M3.Fill.Gamma_mul_Qcont_eq_of_mem
+module
+
+public import GoldbachBoundaries.Paper2.M3.Fill.Gamma_mul_Qcont_eq_of_mem
 
 /-!
 # Fill: `Rcoef_eq_zero_of_mem_mellinConvSet` (filler group F)
@@ -8,7 +10,7 @@ function analytic at `a`; so the order of `Qcont` at `a` is `≥ 0` and M1's `me
 `R_a = 0`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

@@ -1,7 +1,9 @@
-import GoldbachBoundaries.T0HInf.FilteredRemainder
+module
+
+public import GoldbachBoundaries.T0HInf.FilteredRemainder
 
 /-! The explicit remainder is bounded by the two absolute vertical integrals. -/
-noncomputable section
+public noncomputable section
 open Complex Filter Topology Set Metric MeasureTheory
 namespace GoldbachBoundaries.T0HInf
 open GoldbachBoundaries Paper2

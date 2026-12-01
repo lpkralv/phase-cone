@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M4b.ExG
+module
+
+public import GoldbachBoundaries.Paper2.M4b.ExG
 
 /-!
 # Fill, group E2: `im_DH_eq_zero`
@@ -10,7 +12,7 @@ import GoldbachBoundaries.Paper2.M4b.ExG
 No integrability is needed: if `g` is not integrable on the line both sides are `0`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

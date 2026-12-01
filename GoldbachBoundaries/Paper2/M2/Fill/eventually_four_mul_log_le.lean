@@ -1,8 +1,10 @@
-import GoldbachBoundaries.Paper2.M2.Fill.BCommon
+module
+
+public import GoldbachBoundaries.Paper2.M2.Fill.BCommon
 
 /-! Filler group B: `eventually_four_mul_log_le` (`Single.lean`). The proof is `eventually_four_mul_log_leB` in `Fill/BCommon.lean`. -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

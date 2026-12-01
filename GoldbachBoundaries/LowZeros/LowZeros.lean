@@ -1,7 +1,7 @@
+module
+
 /- Adapted from a pilot built on the zeta project by Mercuri and Mehta
    (Apache-2.0); uses its certified evaluation. -/
-
-module
 
 public import GoldbachBoundaries.LowZeros.Brackets
 public import GoldbachBoundaries.LowZeros.Endpoints

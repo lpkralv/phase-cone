@@ -1,9 +1,11 @@
-import GoldbachBoundaries.ResidueClass.GammaWeights
-import GoldbachBoundaries.PhiR.Proof.M2Continuation
+module
+
+public import GoldbachBoundaries.ResidueClass.GammaWeights
+public import GoldbachBoundaries.PhiR.Proof.M2Continuation
 
 /-! # The meromorphic correction in the binary Mellin identity -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Set
 

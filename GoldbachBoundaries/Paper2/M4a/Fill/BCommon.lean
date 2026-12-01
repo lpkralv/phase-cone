@@ -1,7 +1,9 @@
-import GoldbachBoundaries.Paper2.M4a.Fill.segment_subset_Str
-import GoldbachBoundaries.ThmA.Fill.CCommon
+module
 
-noncomputable section
+public import GoldbachBoundaries.Paper2.M4a.Fill.segment_subset_Str
+public import GoldbachBoundaries.ThmA.Fill.CCommon
+
+public noncomputable section
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 open scoped Interval
 namespace GoldbachBoundaries.Paper2.M4a

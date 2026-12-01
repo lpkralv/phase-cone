@@ -1,7 +1,9 @@
-import GoldbachBoundaries.T0HInf.ErrorContinuation
-import GoldbachBoundaries.T0HInf.RegularizationIdentity
+module
 
-noncomputable section
+public import GoldbachBoundaries.T0HInf.ErrorContinuation
+public import GoldbachBoundaries.T0HInf.RegularizationIdentity
+
+public noncomputable section
 open Complex Filter Topology Set Metric MeasureTheory
 namespace GoldbachBoundaries.T0HInf
 open GoldbachBoundaries Paper2

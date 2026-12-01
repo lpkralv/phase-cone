@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M1.Kernel
+module
+
+public import GoldbachBoundaries.Paper2.M1.Kernel
 
 /-!
 # Fill: `mellin_one_add_cpow_neg` (Group C)
@@ -8,7 +10,7 @@ The substitution `x = t/(1+t)` (`integral_image_eq_integral_abs_deriv_smul`) car
 `Complex.Gamma_mul_Gamma_eq_betaIntegral` evaluates it.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

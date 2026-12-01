@@ -1,7 +1,9 @@
-import GoldbachBoundaries.Phi2HInf.Fill.norm_bKer_asymp
+module
+
+public import GoldbachBoundaries.Phi2HInf.Fill.norm_bKer_asymp
 
 /-! The common phase cone (15), with a strict reserve before perturbing by the error in (14). -/
-noncomputable section
+public noncomputable section
 open Complex Filter Topology Set Metric
 namespace GoldbachBoundaries.Phi2HInf
 

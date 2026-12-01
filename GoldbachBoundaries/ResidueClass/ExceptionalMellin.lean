@@ -1,10 +1,12 @@
-import GoldbachBoundaries.ResidueClass.ExceptionalZeros
-import GoldbachBoundaries.ResidueClass.CauchySquare
-import GoldbachBoundaries.Phi2HInf.Fill.cauchy_meromorphic
+module
+
+public import GoldbachBoundaries.ResidueClass.ExceptionalZeros
+public import GoldbachBoundaries.ResidueClass.CauchySquare
+public import GoldbachBoundaries.Phi2HInf.Fill.cauchy_meromorphic
 
 /-! # Mellin transforms of the exceptional pair terms -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Set Metric MeasureTheory
 
@@ -53,7 +55,7 @@ private def mixedCauchy (q : ℕ) [NeZero q] (ρ s : ℂ) : ℂ :=
   ∑' t : Ordinates q, exceptionalWeight q ρ * gammaWeight q t / (s - (ρ + criticalPoint t))
 
 /-- Both orders of each mixed pair and each ordered exceptional pair. -/
-def exceptionalCauchy (q : ℕ) [NeZero q] (E : Finset ℂ) (s : ℂ) : ℂ :=
+@[no_expose] def exceptionalCauchy (q : ℕ) [NeZero q] (E : Finset ℂ) (s : ℂ) : ℂ :=
   2 * (∑ ρ ∈ E, mixedCauchy q ρ s) +
     ∑ ρ ∈ E, ∑ ξ ∈ E, exceptionalWeight q ρ * exceptionalWeight q ξ / (s - (ρ + ξ))
 

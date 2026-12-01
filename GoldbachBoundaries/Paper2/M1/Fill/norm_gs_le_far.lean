@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M1.Fill.E1Common
+module
+
+public import GoldbachBoundaries.Paper2.M1.Fill.E1Common
 
 /-!
 # Filler E1: `norm_gs_le_far`
@@ -8,7 +10,7 @@ The proof is `E1_norm_gs_le_far` in `E1Common.lean`: a good height `H` (`exists_
 (`norm_KerS_mul_pow_le`), and `log x ≤ x - 1`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

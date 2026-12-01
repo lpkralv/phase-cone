@@ -1,6 +1,8 @@
-import GoldbachBoundaries.T0HInf.Defs
+module
 
-noncomputable section
+public import GoldbachBoundaries.T0HInf.Defs
+
+public noncomputable section
 open Complex Filter Topology Set Metric MeasureTheory
 namespace GoldbachBoundaries.T0HInf
 open GoldbachBoundaries Paper2

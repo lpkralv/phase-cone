@@ -1,5 +1,7 @@
-import GoldbachBoundaries.ThmA.G16_Decomp
-import GoldbachBoundaries.ThmA.Fill.exists_Eaux
+module
+
+public import GoldbachBoundaries.ThmA.G16_Decomp
+public import GoldbachBoundaries.ThmA.Fill.exists_Eaux
 
 /-!
 # Fill, Group E: `norm_Eaux_le` (owner: filler L)
@@ -13,7 +15,7 @@ segment `[x+iy, σ₂+iy]` (`σ₂ = max σ₁ 2`) with `norm_Qcont_le_log`, plu
 and `|Log(σ₂ - 1 + iy)| ≤ log σ₂ + log|y| + π`. For `|y| ≤ 4`, compactness.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory
 open scoped Interval

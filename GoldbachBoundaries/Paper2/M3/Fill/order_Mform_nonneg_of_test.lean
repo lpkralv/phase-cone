@@ -1,5 +1,7 @@
-import GoldbachBoundaries.Paper2.M3.Mellin
-import GoldbachBoundaries.Paper2.M3.Fill.GCommon
+module
+
+public import GoldbachBoundaries.Paper2.M3.Mellin
+public import GoldbachBoundaries.Paper2.M3.Fill.GCommon
 
 /-!
 # Fill: `order_Mform_nonneg_of_test` (group G)
@@ -15,7 +17,7 @@ import GoldbachBoundaries.Paper2.M3.Fill.GCommon
   (else `x` would be a pole), so `Qcont` is analytic at `x - 1`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

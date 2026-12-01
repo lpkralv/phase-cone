@@ -1,25 +1,27 @@
-import Mathlib.Algebra.MvPolynomial.Funext
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import Mathlib.Analysis.Complex.BorelCaratheodory
-import Mathlib.Analysis.Complex.JensenFormula
-import Mathlib.Analysis.MellinInversion
-import Mathlib.Analysis.Meromorphic.Complex
-import Mathlib.Analysis.Normed.Group.Tannery
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Analysis.SpecialFunctions.Complex.Arctan
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
-import Mathlib.Data.Set.Card.Arithmetic
-import Mathlib.NumberTheory.Chebyshev
-import Mathlib.NumberTheory.LSeries.PrimesInAP
-import Mathlib.NumberTheory.LSeries.SumCoeff
-import Mathlib.NumberTheory.LSeries.ZetaZeros
-import Mathlib.Tactic
-import Mathlib.Topology.Algebra.Module.Equiv.Basic
-import Mathlib.Topology.Algebra.Module.Equiv.Pi
-import Mathlib.Topology.Algebra.Module.Equiv.Prod
-import Mathlib.Topology.Algebra.Module.Equiv.Submodule
-import Mathlib.Topology.Algebra.MvPolynomial
-import PrimeNumberTheoremAnd.ResidueCalcOnRectangles
+module
+
+public import Mathlib.Algebra.MvPolynomial.Funext
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.Analysis.Complex.BorelCaratheodory
+public import Mathlib.Analysis.Complex.JensenFormula
+public import Mathlib.Analysis.MellinInversion
+public import Mathlib.Analysis.Meromorphic.Complex
+public import Mathlib.Analysis.Normed.Group.Tannery
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Complex.Arctan
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+public import Mathlib.Data.Set.Card.Arithmetic
+public import Mathlib.NumberTheory.Chebyshev
+public import Mathlib.NumberTheory.LSeries.PrimesInAP
+public import Mathlib.NumberTheory.LSeries.SumCoeff
+public import Mathlib.NumberTheory.LSeries.ZetaZeros
+public import Mathlib.Tactic
+public import Mathlib.Topology.Algebra.Module.Equiv.Basic
+public import Mathlib.Topology.Algebra.Module.Equiv.Pi
+public import Mathlib.Topology.Algebra.Module.Equiv.Prod
+public import Mathlib.Topology.Algebra.Module.Equiv.Submodule
+public import Mathlib.Topology.Algebra.MvPolynomial
+public import PrimeNumberTheoremAnd.ResidueCalcOnRectangles
 
 /-!
 # Definitions for paper 1 (Natural boundaries of prime-only Goldbach Dirichlet series)
@@ -51,7 +53,7 @@ possible pole.
   neighbourhood), which is junk-free; `HasResidue.residue_eq` converts it to PNT+'s `residue`.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric
 

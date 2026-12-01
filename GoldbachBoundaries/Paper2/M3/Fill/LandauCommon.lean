@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M3.Hsq
+module
+
+public import GoldbachBoundaries.Paper2.M3.Hsq
 
 /-!
 # Group E shared helpers: the Laplace transform and its derivatives right of the abscissa
@@ -10,7 +12,7 @@ For `x ∈ laplaceConvSet φ` and `x < Re s`, `lapI φ n s` is integrable on `(0
 Measurability of `φ` on `(0, ∞)` is read off the integrability of `φ(u)e^{-xu}`.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory
 

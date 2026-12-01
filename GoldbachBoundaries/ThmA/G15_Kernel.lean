@@ -1,4 +1,6 @@
-import GoldbachBoundaries.ThmA.G14_Geometry
+module
+
+public import GoldbachBoundaries.ThmA.G14_Geometry
 
 /-!
 # G15. Parametric integrals, the kernel, `X_α`, the branch `P_v`, and `P` along `s - 𝒮`
@@ -15,7 +17,7 @@ moved to `Fill/J_spec.lean`, `MSpan_analyticOn` moved to `Fill/J_spec.lean`, `Ea
 `Fill/exists_Eaux.lean`. `Assembly.lean` imports all of it.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory
 open scoped Interval

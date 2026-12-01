@@ -1,9 +1,11 @@
-import GoldbachBoundaries.Paper2.M5.FilterI
-import GoldbachBoundaries.Paper2.M1.Fill.verticalIntegral'_eq_add_sum_of_simplePoles
+module
+
+public import GoldbachBoundaries.Paper2.M5.FilterI
+public import GoldbachBoundaries.Paper2.M1.Fill.verticalIntegral'_eq_add_sum_of_simplePoles
 
 /-! Adapted from M1's `Fill/verticalIntegral'_eq_add_sum_of_simplePoles.lean`:
 all differentiability assumptions are restricted to the closed rectangle. -/
-noncomputable section
+public noncomputable section
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 namespace GoldbachBoundaries.Paper2.M5
 open GoldbachBoundaries GoldbachBoundaries.Paper2 GoldbachBoundaries.Paper2.M1

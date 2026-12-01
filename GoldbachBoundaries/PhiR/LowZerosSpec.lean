@@ -1,5 +1,9 @@
-import GoldbachBoundaries.Defs
-import Mathlib.Data.Fin.VecNotation
+module
+
+public import GoldbachBoundaries.Defs
+public import Mathlib.Data.Fin.VecNotation
+
+@[expose] public section
 
 namespace GoldbachBoundaries.PhiRProof
 

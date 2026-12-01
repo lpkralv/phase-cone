@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M3.Fill.LandauCommon
+module
+
+public import GoldbachBoundaries.Paper2.M3.Fill.LandauCommon
 
 /-!
 Fill of `laplace_no_extension` (Paper2/M3/Landau.lean), the core of Landau's lemma.
@@ -10,7 +12,7 @@ convergence (`lintegral_tsum`) and the exponential series give `∫_0^∞ φ(u)e
 `s₁ < σ`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

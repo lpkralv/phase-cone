@@ -1,5 +1,7 @@
-import GoldbachBoundaries.Paper2.M5.Fill.TkStep_eq_strip
-import GoldbachBoundaries.Paper2.M5.Fill.differentiableOn_TkPlus_TkMin
+module
+
+public import GoldbachBoundaries.Paper2.M5.Fill.TkStep_eq_strip
+public import GoldbachBoundaries.Paper2.M5.Fill.differentiableOn_TkPlus_TkMin
 
 /-!
 # M5 filler T3: `meromorphicOn_TkStep`
@@ -8,7 +10,7 @@ import GoldbachBoundaries.Paper2.M5.Fill.differentiableOn_TkPlus_TkMin
 expression (`TkStep_eq_upper`, `TkStep_eq_strip`). As M4b's `meromorphicOn_Fmero`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

@@ -1,9 +1,11 @@
-import GoldbachBoundaries.Paper2.M4b.Defs
-import GoldbachBoundaries.Paper2.M4b.Fill.«verticalIntegral'_comp_affine»
-import GoldbachBoundaries.Paper2.M1.Fill.KernelCommon
-import GoldbachBoundaries.Paper2.M1.Fill.«one_add_cpow_neg_eq_verticalIntegral'»
+module
 
-noncomputable section
+public import GoldbachBoundaries.Paper2.M4b.Defs
+public import GoldbachBoundaries.Paper2.M4b.Fill.«verticalIntegral'_comp_affine»
+public import GoldbachBoundaries.Paper2.M1.Fill.KernelCommon
+public import GoldbachBoundaries.Paper2.M1.Fill.«one_add_cpow_neg_eq_verticalIntegral'»
+
+public noncomputable section
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 namespace GoldbachBoundaries.Paper2.M4b
 open GoldbachBoundaries GoldbachBoundaries.Paper2 GoldbachBoundaries.Paper2.M1

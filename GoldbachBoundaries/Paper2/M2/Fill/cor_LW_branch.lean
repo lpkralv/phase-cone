@@ -1,7 +1,9 @@
-import GoldbachBoundaries.Paper2.M2.Single
-import GoldbachBoundaries.Paper2.M2.Fill.eventuallyEq_codiscreteWithin_of_nhdsNE
-import GoldbachBoundaries.Paper2.M2.Fill.neg_deriv_eventuallyEq_Qcont_of_isPBranch
-import GoldbachBoundaries.Paper2.M2.Fill.singleRep_points_infinite
+module
+
+public import GoldbachBoundaries.Paper2.M2.Single
+public import GoldbachBoundaries.Paper2.M2.Fill.eventuallyEq_codiscreteWithin_of_nhdsNE
+public import GoldbachBoundaries.Paper2.M2.Fill.neg_deriv_eventuallyEq_Qcont_of_isPBranch
+public import GoldbachBoundaries.Paper2.M2.Fill.singleRep_points_infinite
 
 /-!
 # Filler (Group D): `cor_LW_branch` (part 3 of `nr:cor:LW`)
@@ -11,7 +13,7 @@ A meromorphic extension `f` of a branch `g` of `P` to `D = Δ(iy, r)` gives the 
 extension of `Qcont` across `iy`, which `noMeromorphicExtensionAt_Qcont` forbids.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

@@ -1,11 +1,13 @@
-import GoldbachBoundaries.ResidueClass.ExceptionalZeros
-import GoldbachBoundaries.ResidueClass.PrimitiveReflection
-import GoldbachBoundaries.ResidueClass.ZeroWindows
-import PrimeNumberTheoremAnd.StrongPNT
+module
+
+public import GoldbachBoundaries.ResidueClass.ExceptionalZeros
+public import GoldbachBoundaries.ResidueClass.PrimitiveReflection
+public import GoldbachBoundaries.ResidueClass.ZeroWindows
+public import PrimeNumberTheoremAnd.StrongPNT
 
 /-! # The unit-window expansion for primitive Dirichlet L-functions with eventually critical zeros -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Metric Set
 open scoped Topology

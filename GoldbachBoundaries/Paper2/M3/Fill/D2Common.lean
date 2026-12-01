@@ -1,6 +1,10 @@
-import GoldbachBoundaries.Paper2.M3.Landau
-import Mathlib.MeasureTheory.Function.JacobianOneDim
-import Mathlib.MeasureTheory.Function.L2Space
+module
+
+public import GoldbachBoundaries.Paper2.M3.Landau
+public import Mathlib.MeasureTheory.Function.JacobianOneDim
+public import Mathlib.MeasureTheory.Function.L2Space
+
+public section
 
 set_option backward.isDefEq.respectTransparency false
 

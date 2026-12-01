@@ -1,5 +1,7 @@
-import GoldbachBoundaries.ThmA.G18_LocalAccess
-import GoldbachBoundaries.ThmA.Fill.CCommon
+module
+
+public import GoldbachBoundaries.ThmA.G18_LocalAccess
+public import GoldbachBoundaries.ThmA.Fill.CCommon
 
 /-!
 # Fill: G18a `logEnd` (logarithmic endpoint singularity)
@@ -10,7 +12,7 @@ Integration by parts (`GroupC.log_IBP`) with the primitive `u ↦ ∫_{[-ε,u]} 
 `ball 0 ρ` (G15a, `GroupC.differentiableOn_int_segR`).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory
 open scoped Interval

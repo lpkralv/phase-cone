@@ -1,5 +1,7 @@
-import GoldbachBoundaries.Paper2.M1.Residue
-import GoldbachBoundaries.Paper2.M1.Fill.poleSetQ_re_le_Bsup
+module
+
+public import GoldbachBoundaries.Paper2.M1.Residue
+public import GoldbachBoundaries.Paper2.M1.Fill.poleSetQ_re_le_Bsup
 
 /-!
 # Fill: `pinchPairs_one_add_subset`
@@ -8,7 +10,7 @@ A pair `(a, b) ∈ Σ_Q²` with `a + b = 1 + u` and `a, b ≠ 1` has `Re a + Re 
 contradicts `2B < 1 + Re u`. So `a = 1` (then `b = u`) or `b = 1` (then `a = u`).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

@@ -1,8 +1,10 @@
-import GoldbachBoundaries.Paper2.M4a.Catalogue
-import GoldbachBoundaries.SigmaFinite
-import GoldbachBoundaries.Density
+module
 
-noncomputable section
+public import GoldbachBoundaries.Paper2.M4a.Catalogue
+public import GoldbachBoundaries.SigmaFinite
+public import GoldbachBoundaries.Density
+
+public noncomputable section
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 namespace GoldbachBoundaries.Paper2.M4a
 open GoldbachBoundaries GoldbachBoundaries.Paper2 GoldbachBoundaries.Paper2.M1

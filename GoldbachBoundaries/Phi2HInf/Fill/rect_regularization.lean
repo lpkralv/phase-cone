@@ -1,7 +1,9 @@
-import GoldbachBoundaries.Phi2HInf.Fill.negative_line
+module
+
+public import GoldbachBoundaries.Phi2HInf.Fill.negative_line
 
 /-! The complete residue catalogue on the regularizing rectangle. -/
-noncomputable section
+public noncomputable section
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 namespace GoldbachBoundaries.Phi2HInf
 open GoldbachBoundaries Paper2 Phi2Proof

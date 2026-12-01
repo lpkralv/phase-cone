@@ -1,6 +1,8 @@
-import GoldbachBoundaries.Paper2.M3.Fill.tendsto_mul_Theta
+module
 
-noncomputable section
+public import GoldbachBoundaries.Paper2.M3.Fill.tendsto_mul_Theta
+
+@[expose] public noncomputable section
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 namespace GoldbachBoundaries.Paper2.M3
 open GoldbachBoundaries GoldbachBoundaries.Paper2 GoldbachBoundaries.Paper2.M1

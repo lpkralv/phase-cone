@@ -1,8 +1,10 @@
-import GoldbachBoundaries.Paper2.M2.Lambda
+module
+
+public import GoldbachBoundaries.Paper2.M2.Lambda
 
 /-! Filler group F: `Binf_eq_half_of_Hinf` (`Boundary.lean`). -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

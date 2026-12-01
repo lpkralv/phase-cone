@@ -1,6 +1,8 @@
-import GoldbachBoundaries.Phi2HInf.Proof.M2Catalogue
+module
 
-noncomputable section
+public import GoldbachBoundaries.Phi2HInf.Proof.M2Catalogue
+
+public noncomputable section
 open Complex Filter Topology Set Metric
 namespace GoldbachBoundaries.Phi2HInf
 open GoldbachBoundaries Paper2

@@ -1,8 +1,10 @@
-import GoldbachBoundaries.Paper2.M4b.Fill.C2Common
+module
+
+public import GoldbachBoundaries.Paper2.M4b.Fill.C2Common
 
 /-! Filler for `mero_mul_Qcont_app` (M4b, group C2). -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

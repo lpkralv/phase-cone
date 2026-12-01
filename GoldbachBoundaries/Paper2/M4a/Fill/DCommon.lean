@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M4a.Order
+module
+
+public import GoldbachBoundaries.Paper2.M4a.Order
 
 /-!
 # M4a filler group D (kernel bounds): shared helpers
@@ -6,7 +8,7 @@ import GoldbachBoundaries.Paper2.M4a.Order
 Helpers for `norm_inv_Gamma_le`, `norm_KerS_le_kernelt`, `integral_kernelt_le` and `K2_kr` (`Kernel.lean`).
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

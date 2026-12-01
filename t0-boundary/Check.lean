@@ -1,4 +1,6 @@
-import GoldbachBoundaries.T0HInf.SectorBoundary
+module
+
+public import GoldbachBoundaries.T0HInf.SectorBoundary
 
 #print axioms GoldbachBoundaries.PhaseCone.sum_bKer_ne_zero_sector_poly
 #print axioms GoldbachBoundaries.T0HInf.hasResidue_C

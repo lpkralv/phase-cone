@@ -1,5 +1,8 @@
-import GoldbachBoundaries.ThmA.G20_Branches
-import GoldbachBoundaries.ThmA.Fill.slitDisc_facts
+module
+
+public import GoldbachBoundaries.ThmA.G20_Branches
+public import GoldbachBoundaries.ThmA.Fill.slitDisc_facts
+import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 
 /-!
 # Fill: G20d `no_analytic_across_log`
@@ -11,7 +14,7 @@ tends to `X₀(x)·Log(-t) + H(x)` resp. `X₀(x)·(log t - iπ) + H(x)`, whose 
 logarithms are `π` and `-π`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric
 

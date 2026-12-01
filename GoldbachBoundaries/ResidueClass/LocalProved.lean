@@ -1,11 +1,16 @@
-import GoldbachBoundaries.ResidueClass.PrimitiveLocalProof
-import GoldbachBoundaries.ResidueClass.RealPoint
-import GoldbachBoundaries.ResidueClass.Statement
-import Batteries.Tactic.OpenPrivate
+module
+
+public import GoldbachBoundaries.ResidueClass.PrimitiveLocalProof
+public import GoldbachBoundaries.ResidueClass.RealPoint
+public import GoldbachBoundaries.ResidueClass.Statement
+public import Batteries.Tactic.OpenPrivate
+import all GoldbachBoundaries.ResidueClass.ContourBounds
+import all GoldbachBoundaries.ResidueClass.HigherReduction
+import all GoldbachBoundaries.ResidueClass.RealPoint
 
 /-! # Residue-class theorems with the local Dirichlet expansion supplied by GRH -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter MeasureTheory Set
 open scoped Topology
@@ -16,8 +21,7 @@ variable {q : ℕ} [NeZero q]
 
 open private exists_norm_D_le_of_separated from GoldbachBoundaries.ResidueClass.ContourBounds
 open private norm_smoothedResidual_le higherTail_bound differentiableOn_higherRemainder
-  meromorphicOn_higherCorrection higherCorrection higherRemainder binaryFactor linearFactor
-  constantFactor from GoldbachBoundaries.ResidueClass.HigherReduction
+  meromorphicOn_higherCorrection from GoldbachBoundaries.ResidueClass.HigherReduction
 open private higherSmallMellin analyticAt_higherSmallMellin tendsto_sub_main_at_real
   from GoldbachBoundaries.ResidueClass.RealPoint
 

@@ -1,7 +1,9 @@
-import GoldbachBoundaries.T0HInf.ExplicitFormula
+module
+
+public import GoldbachBoundaries.T0HInf.ExplicitFormula
 
 /-! Cutoff bounds for the part of the error whose Mellin transform crosses Re s = 1. -/
-noncomputable section
+public noncomputable section
 open Complex Filter Topology Set Metric MeasureTheory
 namespace GoldbachBoundaries.T0HInf
 open GoldbachBoundaries Paper2

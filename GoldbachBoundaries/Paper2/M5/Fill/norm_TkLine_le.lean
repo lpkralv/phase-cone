@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M5.Fill.T2Common
+module
+
+public import GoldbachBoundaries.Paper2.M5.Fill.T2Common
 
 /-!
 # Fill: `norm_TkLine_le`
@@ -11,7 +13,7 @@ M4a's `lem_kernelt_proof` (`x₁ = x₂ = c`) bounds the kernel by `C(1+|y|)^A(1
 `lem_kernelt_proof`, whose integral is `≤ C₂(1+|t|)^{2B+1}`. So `|TkLine F c s| ≤ (2π)⁻¹K₀C₂(1+|t|)^{A⁺+2B+1}`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 

@@ -1,9 +1,11 @@
-import GoldbachBoundaries.PhiR.Proof.M2Continuation
-import GoldbachBoundaries.Phi2.Proof.M3Radial
+module
+
+public import GoldbachBoundaries.PhiR.Proof.M2Continuation
+public import GoldbachBoundaries.Phi2.Proof.M3Radial
 
 /-! # Radial limits after subtracting the main term -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex ComplexConjugate Filter Set Topology
 

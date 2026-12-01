@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M5.FilterI
+module
+
+public import GoldbachBoundaries.Paper2.M5.FilterI
 
 /-!
 # Fill, group F2: shared helpers
@@ -6,7 +8,7 @@ import GoldbachBoundaries.Paper2.M5.FilterI
 * `norm_evalH_le`: a polynomial `H ∈ ℂ[z, w]` grows at most polynomially, `|H(z, w)| ≤ C(1 + |z| + |w|)^d`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

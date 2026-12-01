@@ -1,8 +1,10 @@
-import GoldbachBoundaries.Paper2.M4b.ExG
-import GoldbachBoundaries.Paper2.M4b.Fill.hypR_k0
-import GoldbachBoundaries.Paper2.M4b.Fill.exists_T0_ne_zero
-import GoldbachBoundaries.Paper2.M4b.Fill.filter_series_aux
-import GoldbachBoundaries.Paper2.M4b.Fill.im_DH_eq_zero
+module
+
+public import GoldbachBoundaries.Paper2.M4b.ExG
+public import GoldbachBoundaries.Paper2.M4b.Fill.hypR_k0
+public import GoldbachBoundaries.Paper2.M4b.Fill.exists_T0_ne_zero
+public import GoldbachBoundaries.Paper2.M4b.Fill.filter_series_aux
+public import GoldbachBoundaries.Paper2.M4b.Fill.im_DH_eq_zero
 
 /-!
 # M4b: `T₀` (`cl:prop:T0`) and `D_H` as a double prime series (the first remark after `cl:thm:filter`)
@@ -15,7 +17,7 @@ the lines used (`W0_k0_rising`, `kH_eq_krise`). `T₀` is holomorphic on `ℍ` b
 `c = x/2` (`im_DH_eq_zero`), which avoids proving that the rising-factorial coefficients `h_{ij}` are real.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

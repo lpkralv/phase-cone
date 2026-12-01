@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M4b.ExG
+module
+
+public import GoldbachBoundaries.Paper2.M4b.ExG
 
 /-!
 # Fill, group E2: `exists_T0_ne_zero`
@@ -12,7 +14,7 @@ import GoldbachBoundaries.Paper2.M4b.ExG
 `T₀(x) = 0` would give `log²2 (5/4)^x ≤ 500 C`, false for a large integer `x`.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M4a.Kernel
+module
+
+public import GoldbachBoundaries.Paper2.M4a.Kernel
 
 /-!
 # M4a filler group E: shared helpers
@@ -9,7 +11,7 @@ Helpers for the group E targets (`Restrict.lean`: `analyticOnNhd_lineCoeff`, `eq
 clear of other fillers' helpers.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric
 

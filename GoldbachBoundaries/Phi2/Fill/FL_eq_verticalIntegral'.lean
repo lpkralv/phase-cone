@@ -1,8 +1,10 @@
-import GoldbachBoundaries.Phi2.Fill.ACommon
+module
+
+public import GoldbachBoundaries.Phi2.Fill.ACommon
 
 /-! Filler A: `FL_eq_verticalIntegral'` (M1). Proof in `Phi2/Fill/ACommon.lean` (`FillA.FL_eq_verticalIntegral'_aux`, a port of `TIdentity.Fw_eq_verticalIntegral'`). -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 

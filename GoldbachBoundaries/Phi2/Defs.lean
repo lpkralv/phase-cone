@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Defs
+module
+
+public import GoldbachBoundaries.Defs
 
 /-!
 Only the objects the statement mentions are here: the series `Φ₂`, its pole set `{2} ∪ {1 + ρ}` in `ℍ`, and the
@@ -13,7 +15,7 @@ off `σ > 2`: the continuation is a quantified function that agrees with it on `
 compares functions off a discrete set.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric
 

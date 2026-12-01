@@ -1,6 +1,8 @@
-import GoldbachBoundaries.Paper2.M4a.Fill.BCommon
+module
 
-noncomputable section
+public import GoldbachBoundaries.Paper2.M4a.Fill.BCommon
+
+public noncomputable section
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 open scoped Interval
 namespace GoldbachBoundaries.Paper2.M4a

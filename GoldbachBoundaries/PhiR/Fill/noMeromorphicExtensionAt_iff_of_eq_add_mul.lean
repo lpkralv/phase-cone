@@ -1,9 +1,11 @@
-import GoldbachBoundaries.PhiR.Proof.Defs
+module
+
+public import GoldbachBoundaries.PhiR.Proof.Defs
 
 /-! Filler C: `noMeromorphicExtensionAt_iff_of_eq_add_mul` (M3). `F = D + f·H` with `D` meromorphic and `f` analytic
 non-zero near `z₀` ⟹ `F` extends across `z₀` iff `H` does. -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric
 

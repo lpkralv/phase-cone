@@ -1,10 +1,12 @@
-import GoldbachBoundaries.T0HInf.SectorBridge
-import GoldbachBoundaries.T0HInf.Regularization
-import GoldbachBoundaries.T0HInf.CriticalCatalogue
+module
+
+public import GoldbachBoundaries.T0HInf.SectorBridge
+public import GoldbachBoundaries.T0HInf.Regularization
+public import GoldbachBoundaries.T0HInf.CriticalCatalogue
 
 /-! The T₀ natural-boundary proof with the sector cone supplying both nonzero atoms. -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory
 

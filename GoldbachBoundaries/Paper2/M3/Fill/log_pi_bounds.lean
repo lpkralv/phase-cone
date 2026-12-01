@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M3.Zeros
+module
+
+public import GoldbachBoundaries.Paper2.M3.Zeros
 
 /-!
 # Fill: `log_pi_bounds` (`1.144726 < log π < 1.144735`)
@@ -8,6 +10,8 @@ import GoldbachBoundaries.Paper2.M3.Zeros
 factor. Then `exp(1.144726) < 3.1415806 < 3.141592 < π` and `π < 3.141593 < 3.1416088 < exp(1.144735)`
 (`Real.pi_gt_d6`, `Real.pi_lt_d6`).
 -/
+
+public section
 
 namespace GoldbachBoundaries.Paper2.M3
 

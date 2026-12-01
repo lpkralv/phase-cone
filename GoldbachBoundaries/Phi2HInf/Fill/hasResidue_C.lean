@@ -1,8 +1,10 @@
-import GoldbachBoundaries.Phi2HInf.Fill.cauchy_meromorphic
-import GoldbachBoundaries.ResidueAPI
+module
+
+public import GoldbachBoundaries.Phi2HInf.Fill.cauchy_meromorphic
+public import GoldbachBoundaries.ResidueAPI
 
 /-! A local gap leaves finitely many polar terms. Their residues are exactly the collision atom. -/
-noncomputable section
+public noncomputable section
 open Complex Filter Topology Set Metric
 namespace GoldbachBoundaries.Phi2HInf
 open GoldbachBoundaries Paper2 Phi2Proof

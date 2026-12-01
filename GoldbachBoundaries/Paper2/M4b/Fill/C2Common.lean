@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M4b.Rising
+module
+
+public import GoldbachBoundaries.Paper2.M4b.Rising
 
 /-!
 # Filler group C2 (poles and the boundary): shared helpers
@@ -7,7 +9,7 @@ General facts about `HasResidue` and `meromorphicOrderAt` used by `mero_mul_Qcon
 `Fmero_upper_facts`, `order_Fmero_nonneg` and `exists_pole_near_line`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric
 

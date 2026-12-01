@@ -1,9 +1,11 @@
-import GoldbachBoundaries.Paper2.M1.Growth
-import GoldbachBoundaries.Paper2.M1.Fill.half_le_Binf
+module
+
+public import GoldbachBoundaries.Paper2.M1.Growth
+public import GoldbachBoundaries.Paper2.M1.Fill.half_le_Binf
 
 /-! Filler group B: `not_mem_poleSetQ_of_goodHeight` (`Growth.lean`). -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

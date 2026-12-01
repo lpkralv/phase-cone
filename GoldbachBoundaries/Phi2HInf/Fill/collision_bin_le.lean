@@ -1,9 +1,11 @@
-import GoldbachBoundaries.Phi2HInf.Proof.Defs
-import GoldbachBoundaries.Paper2.M1.Fill.sum_zetaMult_window_le
-import GoldbachBoundaries.Paper2.M2.Fill.zetaMult_le_log
+module
+
+public import GoldbachBoundaries.Phi2HInf.Proof.Defs
+public import GoldbachBoundaries.Paper2.M1.Fill.sum_zetaMult_window_le
+public import GoldbachBoundaries.Paper2.M2.Fill.zetaMult_le_log
 
 /-! Equation (17), with the full complex zero as the injective bin index. -/
-noncomputable section
+public noncomputable section
 open Complex Filter Topology Set Metric
 namespace GoldbachBoundaries.Phi2HInf
 open GoldbachBoundaries Paper2 Phi2Proof

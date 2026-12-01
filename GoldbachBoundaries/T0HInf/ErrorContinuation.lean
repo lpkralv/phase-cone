@@ -1,8 +1,10 @@
-import GoldbachBoundaries.T0HInf.ErrorBounds
-import GoldbachBoundaries.T0HInf.RemainderTransform
+module
+
+public import GoldbachBoundaries.T0HInf.ErrorBounds
+public import GoldbachBoundaries.T0HInf.RemainderTransform
 
 /-! The finite exceptional-zero shifts preserve meromorphy across the boundary. -/
-noncomputable section
+public noncomputable section
 open Complex Filter Topology Set Metric MeasureTheory
 namespace GoldbachBoundaries.T0HInf
 open GoldbachBoundaries Paper2

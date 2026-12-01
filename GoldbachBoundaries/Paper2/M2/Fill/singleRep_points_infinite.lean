@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M2.Single
+module
+
+public import GoldbachBoundaries.Paper2.M2.Single
 
 /-!
 # Filler (Group D): `singleRep_points_infinite`
@@ -9,7 +11,7 @@ import GoldbachBoundaries.Paper2.M2.Single
 `conj_mem_nontrivialZeros`, and single representation is preserved by conjugating representations).
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

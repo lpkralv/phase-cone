@@ -1,8 +1,10 @@
-import GoldbachBoundaries.Phi2HInf.Fill.critical_decomposition
-import Mathlib.Analysis.Complex.LocallyUniformLimit
+module
+
+public import GoldbachBoundaries.Phi2HInf.Fill.critical_decomposition
+public import Mathlib.Analysis.Complex.LocallyUniformLimit
 
 /-! A summable Cauchy series is meromorphic wherever its tail denominators have a local gap. -/
-noncomputable section
+public noncomputable section
 open Complex Filter Topology Set Metric
 namespace GoldbachBoundaries.Phi2HInf
 open GoldbachBoundaries Paper2 Phi2Proof

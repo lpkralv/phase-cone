@@ -1,5 +1,7 @@
-import GoldbachBoundaries.Paper2.M1.Residue
-import GoldbachBoundaries.Paper2.M1.Fill.Fdelta_spec
+module
+
+public import GoldbachBoundaries.Paper2.M1.Residue
+public import GoldbachBoundaries.Paper2.M1.Fill.Fdelta_spec
 
 /-!
 # Fill: `pinchPairs_finite`
@@ -8,7 +10,7 @@ With `δ = (Re s₀ - 2B_∞)/4 > 0`, every ordered pair `(a, b) ∈ Σ_Q²` wit
 `> B_∞ + δ`, i.e. in the finite `F_δ` (`Fdelta_spec`), and that member determines the pair.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

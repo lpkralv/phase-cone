@@ -1,7 +1,9 @@
-import GoldbachBoundaries.Paper2.M5.FilterI
-import GoldbachBoundaries.Paper2.M5.Fill.filter_rect
-import GoldbachBoundaries.Paper2.M5.Fill.filter_rect_limit
-import GoldbachBoundaries.Paper2.M5.Fill.norm_resTerm_le
+module
+
+public import GoldbachBoundaries.Paper2.M5.FilterI
+public import GoldbachBoundaries.Paper2.M5.Fill.filter_rect
+public import GoldbachBoundaries.Paper2.M5.Fill.filter_rect_limit
+public import GoldbachBoundaries.Paper2.M5.Fill.norm_resTerm_le
 
 /-!
 # Fill: `filter_shift`
@@ -13,7 +15,7 @@ zeros with `‖∑_v resTerm - ∑' resTerm‖ < ε` for every finite `v ⊇ u�
 `midTerm + ∑_{|γ| < Y'} resTerm`, and `{|γ| < Y'} ⊇ u₀`. So `‖(Fil - J) - (midTerm + ∑' resTerm)‖ < 2ε`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

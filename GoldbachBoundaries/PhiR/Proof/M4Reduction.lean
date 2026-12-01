@@ -1,13 +1,15 @@
-import GoldbachBoundaries.PhiR.Proof.M2Continuation
-import GoldbachBoundaries.PhiR.Fill.PhiR_eq_explicit
-import GoldbachBoundaries.PhiR.Fill.exists_RR
-import GoldbachBoundaries.PhiR.Fill.RR_bounded_halfStrip
+module
+
+public import GoldbachBoundaries.PhiR.Proof.M2Continuation
+public import GoldbachBoundaries.PhiR.Fill.PhiR_eq_explicit
+public import GoldbachBoundaries.PhiR.Fill.exists_RR
+public import GoldbachBoundaries.PhiR.Fill.RR_bounded_halfStrip
 
 /-!
 Lemmas proved in `Fill/`: `PhiR_eq_explicit`, `exists_RR`, `RR_bounded_halfStrip`. Real proof: `Gamma_sub_mul_polyP`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 

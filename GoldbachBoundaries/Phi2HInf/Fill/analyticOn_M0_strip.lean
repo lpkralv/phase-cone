@@ -1,9 +1,11 @@
-import GoldbachBoundaries.Phi2HInf.Fill.meromorphicOn_M0
-import GoldbachBoundaries.Paper2.Statements
+module
+
+public import GoldbachBoundaries.Phi2HInf.Fill.meromorphicOn_M0
+public import GoldbachBoundaries.Paper2.Statements
 
 /-! The single-zero Cauchy sum is analytic to the right of one. Reflection excludes
 the shifted zeros from the thin strip used for the collision residues. -/
-noncomputable section
+public noncomputable section
 open Complex Filter Topology Set Metric
 namespace GoldbachBoundaries.Phi2HInf
 open GoldbachBoundaries Paper2 Phi2Proof

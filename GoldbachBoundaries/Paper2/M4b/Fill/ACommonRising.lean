@@ -1,8 +1,10 @@
-import GoldbachBoundaries.Paper2.M4b.Fill.ACommon
-import GoldbachBoundaries.Paper2.M4b.Fill.mellinInv_kMB
-import GoldbachBoundaries.Paper2.M4b.Fill.«tsum_eq_verticalIntegral'_of_mellin»
+module
 
-noncomputable section
+public import GoldbachBoundaries.Paper2.M4b.Fill.ACommon
+public import GoldbachBoundaries.Paper2.M4b.Fill.mellinInv_kMB
+public import GoldbachBoundaries.Paper2.M4b.Fill.«tsum_eq_verticalIntegral'_of_mellin»
+
+public noncomputable section
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 namespace GoldbachBoundaries.Paper2.M4b
 open GoldbachBoundaries GoldbachBoundaries.Paper2 GoldbachBoundaries.Paper2.M1

@@ -1,7 +1,10 @@
-import GoldbachBoundaries.ThmA.G20_Branches
-import GoldbachBoundaries.ThmA.Fill.GCommon
-import GoldbachBoundaries.ThmA.Fill.J_spec
-import GoldbachBoundaries.ThmA.Fill.cutDisc_facts
+module
+
+public import GoldbachBoundaries.ThmA.G20_Branches
+public import GoldbachBoundaries.ThmA.Fill.GCommon
+public import GoldbachBoundaries.ThmA.Fill.J_spec
+public import GoldbachBoundaries.ThmA.Fill.cutDisc_facts
+import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 
 /-!
 # Fill: `jump_of_access` (`cor:jump`, one-sided form)
@@ -15,7 +18,7 @@ holds by the local form `Gn = X·Log_α + H` (the continuation of `Log` from `Im
 everywhere (`IsPreconnected.induction₂`).
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric
 

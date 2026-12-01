@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M5.Fill.T2Common
+module
+
+public import GoldbachBoundaries.Paper2.M5.Fill.T2Common
 
 /-!
 # Fill: `TkLine_step_pole`
@@ -9,7 +11,7 @@ import GoldbachBoundaries.Paper2.M5.Fill.T2Common
 `g(w) = K_s(w) Qcont(s - w)`, holomorphic on the open set `{0 < Re w, 1 < Re(s - w)}` containing `m`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 

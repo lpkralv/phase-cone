@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M4b.Fill.differentiableOn_Ilog
+module
+
+public import GoldbachBoundaries.Paper2.M4b.Fill.differentiableOn_Ilog
 
 /-!
 # Fill, group B: the common frame of the three line moves of `Ilog`
@@ -9,7 +11,7 @@ lines (`differentiableOn_Ilog`) already discharged; the caller supplies the pole
 pole conditions.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 

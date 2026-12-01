@@ -1,9 +1,11 @@
-import GoldbachBoundaries.Phi2HInf.Fill.sum_bKer_ne_zero_hinf
-import GoldbachBoundaries.Phi2HInf.Fill.collision_bin_le
+module
+
+public import GoldbachBoundaries.Phi2HInf.Fill.sum_bKer_ne_zero_hinf
+public import GoldbachBoundaries.Phi2HInf.Fill.collision_bin_le
 
 /-! Orient each pair in place. A Boolean tag retains injectivity, so the bin bound
 costs a factor of two and no infinite-sum reindexing is needed. -/
-noncomputable section
+@[expose] public noncomputable section
 open Complex Filter Topology Set Metric
 namespace GoldbachBoundaries.Phi2HInf
 open GoldbachBoundaries Paper2 Phi2Proof

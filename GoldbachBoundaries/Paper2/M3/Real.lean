@@ -1,7 +1,9 @@
-import GoldbachBoundaries.Paper2.M3.AConst
-import GoldbachBoundaries.Paper2.M3.Fill.pairSum_two_Bsup
-import GoldbachBoundaries.Paper2.M3.Fill.pinchPairs_two_Bsup
-import GoldbachBoundaries.Paper2.M3.Fill.real_mem_catalogue_iff
+module
+
+public import GoldbachBoundaries.Paper2.M3.AConst
+public import GoldbachBoundaries.Paper2.M3.Fill.pairSum_two_Bsup
+public import GoldbachBoundaries.Paper2.M3.Fill.pinchPairs_two_Bsup
+public import GoldbachBoundaries.Paper2.M3.Fill.real_mem_catalogue_iff
 
 /-!
 # M3: the real poles of `T` (`nr:thm:real`, `nr:cor:1+u` under RH, `nr:prop:dichotomy`(ii))
@@ -23,7 +25,7 @@ catalogue residue at every point of `𝒞`; any `F` as in the statements equals 
 The targets are at the end of the file (`Test.lean` uses `thm_real_a_proof`).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

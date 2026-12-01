@@ -1,4 +1,6 @@
-import GoldbachBoundaries.ThmA.G13_Continuation
+module
+
+public import GoldbachBoundaries.ThmA.G13_Continuation
 
 /-!
 # Filler: `isContinuationAlong_concat` (G13c)
@@ -7,7 +9,7 @@ Proof: reparametrise `f₁` by `t ↦ projIcc (2t)` and `f₂` by `t ↦ projIcc
 (`continuationAlong_comp`), glue at `t = 1/2`, and use `hlink` at the junction.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric
 

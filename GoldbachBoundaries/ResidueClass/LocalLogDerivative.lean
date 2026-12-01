@@ -1,8 +1,10 @@
-import GoldbachBoundaries.ResidueClass.JensenCount
+module
+
+public import GoldbachBoundaries.ResidueClass.JensenCount
 
 /-! # Local logarithmic derivatives with separated evaluation points -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Set
 

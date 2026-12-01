@@ -1,21 +1,23 @@
-import GoldbachBoundaries.Paper2.M4b.Rising
-import GoldbachBoundaries.Paper2.M4b.Fill.norm_integrand_le_far
-import GoldbachBoundaries.Paper2.M4b.Fill.differentiableAt_integrand
-import GoldbachBoundaries.Paper2.M4b.Fill.differentiableOn_Ilog
-import GoldbachBoundaries.Paper2.M4b.Fill.Ilog_eq_of_no_pole
-import GoldbachBoundaries.Paper2.M4b.Fill.isBigO_mul_sub_residue
-import GoldbachBoundaries.Paper2.M4b.Fill.Ilog_step_one
-import GoldbachBoundaries.Paper2.M4b.Fill.Ilog_step_sub_one
-import GoldbachBoundaries.Paper2.M4b.Fill.differentiableOn_Iminus_Iplus
-import GoldbachBoundaries.Paper2.M4b.Fill.Fmero_eq_upper
-import GoldbachBoundaries.Paper2.M4b.Fill.Fmero_eq_strip
-import GoldbachBoundaries.Paper2.M4b.Fill.meromorphicOn_Fmero
-import GoldbachBoundaries.Paper2.M4b.Fill.mero_mul_Qcont_app
-import GoldbachBoundaries.Paper2.M4b.Fill.Fmero_strip_facts
-import GoldbachBoundaries.Paper2.M4b.Fill.Fmero_upper_facts
-import GoldbachBoundaries.Paper2.M4b.Fill.eventuallyEq_Fmero
-import GoldbachBoundaries.Paper2.M4b.Fill.exists_differentiableOn_of_order_nonneg
-import GoldbachBoundaries.Paper2.M4b.Fill.order_Fmero_nonneg
+module
+
+public import GoldbachBoundaries.Paper2.M4b.Rising
+public import GoldbachBoundaries.Paper2.M4b.Fill.norm_integrand_le_far
+public import GoldbachBoundaries.Paper2.M4b.Fill.differentiableAt_integrand
+public import GoldbachBoundaries.Paper2.M4b.Fill.differentiableOn_Ilog
+public import GoldbachBoundaries.Paper2.M4b.Fill.Ilog_eq_of_no_pole
+public import GoldbachBoundaries.Paper2.M4b.Fill.isBigO_mul_sub_residue
+public import GoldbachBoundaries.Paper2.M4b.Fill.Ilog_step_one
+public import GoldbachBoundaries.Paper2.M4b.Fill.Ilog_step_sub_one
+public import GoldbachBoundaries.Paper2.M4b.Fill.differentiableOn_Iminus_Iplus
+public import GoldbachBoundaries.Paper2.M4b.Fill.Fmero_eq_upper
+public import GoldbachBoundaries.Paper2.M4b.Fill.Fmero_eq_strip
+public import GoldbachBoundaries.Paper2.M4b.Fill.meromorphicOn_Fmero
+public import GoldbachBoundaries.Paper2.M4b.Fill.mero_mul_Qcont_app
+public import GoldbachBoundaries.Paper2.M4b.Fill.Fmero_strip_facts
+public import GoldbachBoundaries.Paper2.M4b.Fill.Fmero_upper_facts
+public import GoldbachBoundaries.Paper2.M4b.Fill.eventuallyEq_Fmero
+public import GoldbachBoundaries.Paper2.M4b.Fill.exists_differentiableOn_of_order_nonneg
+public import GoldbachBoundaries.Paper2.M4b.Fill.order_Fmero_nonneg
 
 /-!
 # M4b: Theorem E (`cl:thm:mero`) (i), (ii)
@@ -43,7 +45,7 @@ limit).
 premise that is not needed only strengthens the statement).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

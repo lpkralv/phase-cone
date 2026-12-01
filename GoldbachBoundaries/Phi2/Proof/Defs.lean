@@ -1,6 +1,8 @@
-import GoldbachBoundaries.Phi2.Defs
-import GoldbachBoundaries.Paper2.Defs
-import GoldbachBoundaries.LogDerivZeta
+module
+
+public import GoldbachBoundaries.Phi2.Defs
+public import GoldbachBoundaries.Paper2.Defs
+public import GoldbachBoundaries.LogDerivZeta
 
 /-!
 * `ψ = negLogDerivZeta = -ζ'/ζ` (paper 1, `LogDerivZeta.lean`), `Λ = ArithmeticFunction.vonMangoldt`.
@@ -23,7 +25,7 @@ evaluates one of these at a point states (or its hypotheses imply) summability o
 `pairAtom` genuine sums.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory
 

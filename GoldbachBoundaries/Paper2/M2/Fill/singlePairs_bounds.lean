@@ -1,8 +1,10 @@
-import GoldbachBoundaries.Paper2.M2.Rigidity
+module
+
+public import GoldbachBoundaries.Paper2.M2.Rigidity
 
 /-! Filler C: `singlePairs_bounds` of `Paper2/M2/Single.lean`. -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

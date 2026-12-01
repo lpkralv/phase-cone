@@ -1,4 +1,6 @@
-import GoldbachBoundaries.PhiR.Proof.M1Mellin
+module
+
+public import GoldbachBoundaries.PhiR.Proof.M1Mellin
 
 /-!
 * `fillB_zeta_ne_zero_imI`: `ζ(iτ) ≠ 0` for real `τ ≠ 0` (functional equation at `1 - iτ`).
@@ -13,7 +15,7 @@ import GoldbachBoundaries.PhiR.Proof.M1Mellin
   import the filled lemmas without an import cycle.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 

@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M5.Fill.T2Common
+module
+
+public import GoldbachBoundaries.Paper2.M5.Fill.T2Common
 
 /-!
 # Fill: `TkLine_step_sub_one`
@@ -10,7 +12,7 @@ import GoldbachBoundaries.Paper2.M5.Fill.T2Common
 gives the pole condition with residue `-g(z_*)`. Finally `K_s(s - 1) = Γ(s-1)Γ(1)/Γ(s) = 1/(s - 1)`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 

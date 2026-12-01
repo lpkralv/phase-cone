@@ -1,7 +1,9 @@
-import GoldbachBoundaries.Paper2.M4a.Coeff
-import GoldbachBoundaries.Paper2.M4a.Fill.segment_subset_Str
-import GoldbachBoundaries.Paper2.M4a.Fill.differentiableOn_Jseg
-import GoldbachBoundaries.Paper2.M4a.Fill.hasDerivAt_Jseg_of_app_eq
+module
+
+public import GoldbachBoundaries.Paper2.M4a.Coeff
+public import GoldbachBoundaries.Paper2.M4a.Fill.segment_subset_Str
+public import GoldbachBoundaries.Paper2.M4a.Fill.differentiableOn_Jseg
+public import GoldbachBoundaries.Paper2.M4a.Fill.hasDerivAt_Jseg_of_app_eq
 
 /-!
 # M4a: the segment integrals `J_{ab}` and the coefficients `X_α` (`cl:lem:J`)
@@ -19,7 +21,7 @@ the two (or one) `J`'s at `α` give `X'_α(α) = ℓc₁c_b(k(1,α) + k(b,α)) =
 The targets `lem_J_i_proof`, `lem_J_ii_proof` are at the end of the file.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

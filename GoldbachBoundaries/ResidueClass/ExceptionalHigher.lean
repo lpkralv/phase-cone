@@ -1,9 +1,11 @@
-import GoldbachBoundaries.ResidueClass.ExceptionalBinary
-import GoldbachBoundaries.ResidueClass.HigherReduction
+module
+
+public import GoldbachBoundaries.ResidueClass.ExceptionalBinary
+public import GoldbachBoundaries.ResidueClass.HigherReduction
 
 /-! # Higher Mellin terms with finitely many exceptional zeros -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Set MeasureTheory Topology
 

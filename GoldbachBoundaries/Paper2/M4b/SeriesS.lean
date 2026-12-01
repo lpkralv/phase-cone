@@ -1,5 +1,7 @@
-import GoldbachBoundaries.Paper2.M4b.Squares
-import GoldbachBoundaries.Paper2.M4b.Fill.hypR_kerS
+module
+
+public import GoldbachBoundaries.Paper2.M4b.Squares
+public import GoldbachBoundaries.Paper2.M4b.Fill.hypR_kerS
 
 /-!
 # M4b: the hypotheses for `S(s) = ∑ p^{1-s}q^{2-s}(p²+q²)^{-2}` (`cl:ex:S`)
@@ -12,7 +14,7 @@ the values `𝔟(0)`, `𝔟(½) ≠ 0` are `kerS_basic`; (H3) is M4a's `thm_clas
 `𝔟(0)` is on the boundary line, not in `D_L`).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

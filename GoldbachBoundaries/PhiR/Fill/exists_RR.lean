@@ -1,4 +1,6 @@
-import GoldbachBoundaries.PhiR.Proof.M1Mellin
+module
+
+public import GoldbachBoundaries.PhiR.Proof.M1Mellin
 
 /-! Filler C: `exists_RR` (M4). The remainder `RRraw r` has a holomorphic version on `σ > r - 3/2` (RH).
 
@@ -7,7 +9,7 @@ is entire), and `dslope (1/Γ) r` (entire),
 `R(s) = K_r(s)/Γ(s) + A_r (dslope (1/Γ) r s - Z(s - r + 1)/(r-1)!)`,
 which equals `RRraw r s` for `s ≠ r` because `1/Γ(r) = 1/(r-1)!`. -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 

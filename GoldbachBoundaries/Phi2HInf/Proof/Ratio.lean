@@ -1,6 +1,8 @@
-import GoldbachBoundaries.Phi2HInf.Fill.norm_bKer_ratio_le
+module
 
-noncomputable section
+public import GoldbachBoundaries.Phi2HInf.Fill.norm_bKer_ratio_le
+
+public noncomputable section
 open Complex Filter Topology Set Metric
 namespace GoldbachBoundaries.Phi2HInf
 

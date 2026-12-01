@@ -1,4 +1,6 @@
-import GoldbachBoundaries.ThmA.Defs
+module
+
+public import GoldbachBoundaries.ThmA.Defs
 
 /-!
 # G13. Analytic continuation along paths (general; no RH)
@@ -16,7 +18,7 @@ the definitions and real proofs that do not use them; `continuationAlong_preserv
 `Assembly.lean`. `Assembly.lean` imports all of it.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric
 

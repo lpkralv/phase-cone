@@ -1,11 +1,13 @@
-import GoldbachBoundaries.Paper2.M2.LW
-import GoldbachBoundaries.Paper2.M2.Fill.far_tail
-import GoldbachBoundaries.Paper2.M2.Fill.far_tail_numeric
-import GoldbachBoundaries.Paper2.M2.Fill.ncard_far_shell_le
-import GoldbachBoundaries.Paper2.M2.Fill.norm_far_term_le
-import GoldbachBoundaries.Paper2.M2.Fill.pinchPairs_other_mem
-import GoldbachBoundaries.Paper2.M2.Fill.summable_pinchPairs_one_add
-import GoldbachBoundaries.Paper2.M2.Fill.summable_tsum_le_of_shells
+module
+
+public import GoldbachBoundaries.Paper2.M2.LW
+public import GoldbachBoundaries.Paper2.M2.Fill.far_tail
+public import GoldbachBoundaries.Paper2.M2.Fill.far_tail_numeric
+public import GoldbachBoundaries.Paper2.M2.Fill.ncard_far_shell_le
+public import GoldbachBoundaries.Paper2.M2.Fill.norm_far_term_le
+public import GoldbachBoundaries.Paper2.M2.Fill.pinchPairs_other_mem
+public import GoldbachBoundaries.Paper2.M2.Fill.summable_pinchPairs_one_add
+public import GoldbachBoundaries.Paper2.M2.Fill.summable_tsum_le_of_shells
 
 /-!
 # M2: far pairs (`nr:lem:far`)
@@ -23,7 +25,7 @@ proved in `Fill/<name>.lean`, statements unchanged, each with its sketch as docs
 (and each other where needed), and this file imports them.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

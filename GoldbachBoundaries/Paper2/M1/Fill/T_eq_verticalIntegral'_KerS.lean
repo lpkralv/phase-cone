@@ -1,5 +1,7 @@
-import GoldbachBoundaries.Paper2.M1.Fill.KernelCommon
-import GoldbachBoundaries.Paper2.M1.Fill.«one_add_cpow_neg_eq_verticalIntegral'»
+module
+
+public import GoldbachBoundaries.Paper2.M1.Fill.KernelCommon
+public import GoldbachBoundaries.Paper2.M1.Fill.«one_add_cpow_neg_eq_verticalIntegral'»
 
 /-!
 # Fill: `T_eq_verticalIntegral'_KerS` (Group C, `nr:lem:MB` without (Z6))
@@ -11,7 +13,7 @@ Sum over pairs and interchange (`integral_tsum_of_summable_integral_norm`): the 
 is `K_s(w) Q(w) Q(s-w)` (`tsum_mul_tsum_of_summable_norm`).
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

@@ -1,6 +1,8 @@
-import GoldbachBoundaries.Defs
-import GoldbachBoundaries.ResidueAPI
-import PrimeNumberTheoremAnd.RectangleArgumentPrinciple
+module
+
+public import GoldbachBoundaries.Defs
+public import GoldbachBoundaries.ResidueAPI
+public import PrimeNumberTheoremAnd.RectangleArgumentPrinciple
 
 /-!
 `A z := -(ζ'(z) / ζ(z))`. We prove:
@@ -35,7 +37,7 @@ analytic, so the junk values never enter.
   `riemannZeta_ne_zero_of_one_le_re`, `meromorphicOrderAt_mul`, `meromorphicOrderAt_eq_int_iff`.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Asymptotics
 

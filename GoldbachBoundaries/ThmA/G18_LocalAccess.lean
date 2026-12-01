@@ -1,4 +1,6 @@
-import GoldbachBoundaries.ThmA.G16_Decomp
+module
+
+public import GoldbachBoundaries.ThmA.G16_Decomp
 
 /-!
 # G18–G19. The local model (`thm:local`) and access across the cuts (`lem:access`)
@@ -21,7 +23,7 @@ docstring. This file keeps only the definitions and real proofs that do not use 
 `isPrincipalSheet_Gnat` moved to `Assembly.lean`. `Assembly.lean` imports all of it.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory
 open scoped Interval

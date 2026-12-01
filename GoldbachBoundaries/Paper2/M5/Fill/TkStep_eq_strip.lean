@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M5.Fill.TkStep_eq_upper
+module
+
+public import GoldbachBoundaries.Paper2.M5.Fill.TkStep_eq_upper
 
 /-!
 # M5 filler T3: `TkStep_eq_strip`
@@ -8,7 +10,7 @@ On `σ ≤ m + 1/2` it is the definition of `TkStep`. On `m + 1/2 < σ < m + 1`:
 (`TkLine_step_sub_one`).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

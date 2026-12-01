@@ -1,10 +1,12 @@
-import GoldbachBoundaries.Paper2.M3.Real
+module
+
+public import GoldbachBoundaries.Paper2.M3.Real
 
 /-!
 # Filler group C (limits and the residue at 2): shared helpers
 -/
 
-noncomputable section
+public noncomputable section
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 namespace GoldbachBoundaries.Paper2.M3
 open GoldbachBoundaries GoldbachBoundaries.Paper2 GoldbachBoundaries.Paper2.M1

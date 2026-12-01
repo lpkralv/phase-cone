@@ -1,13 +1,16 @@
-import GoldbachBoundaries.Phi2.Proof.M1Continuation
-import GoldbachBoundaries.Paper2.M5.Fill.noMeromorphicExtensionAt_of_line_blowup
-import GoldbachBoundaries.Paper2.M5.Fill.exists_ordinate_in_interval
-import GoldbachBoundaries.Density
+module
+
+public import GoldbachBoundaries.Phi2.Proof.M1Continuation
+public import GoldbachBoundaries.Paper2.M5.Fill.noMeromorphicExtensionAt_of_line_blowup
+public import GoldbachBoundaries.Paper2.M5.Fill.exists_ordinate_in_interval
+public import GoldbachBoundaries.Density
+import Mathlib.Analysis.Calculus.Deriv.Star
 
 /-! Filler B: `zetaMult_conj` (`M2Explicit.lean`). `ψ(s̄) = conj ψ(s)` (`riemannZeta_conj`, Mathlib's
 `deriv_conj_conj`), so `(s - ρ̄) ψ(s) = conj((s̄ - ρ)ψ(s̄))`, and the residue `-m(ρ)` of `ψ` at `ρ` is carried to
 `ρ̄`; `HasResidue.unique` against `hasResidue_negLogDerivZeta_of_mem_nontrivialZeros` at `ρ̄` gives `m(ρ̄) = m(ρ)`. -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics ComplexConjugate
 

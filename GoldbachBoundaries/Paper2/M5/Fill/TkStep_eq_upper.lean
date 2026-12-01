@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M5.Fill.T3Common
+module
+
+public import GoldbachBoundaries.Paper2.M5.Fill.T3Common
 
 /-!
 # M5 filler T3: `TkStep_eq_upper`
@@ -8,7 +10,7 @@ On `σ > m + 1`: `T_{m+1}(s)` is the line integral at `c = (m + σ - 1)/2` (`Tk_
 (`TkLine_step_pole`) gives region (b)'s formula. On `m + 1/2 < σ ≤ m + 1` it is the definition.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

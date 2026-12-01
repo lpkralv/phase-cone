@@ -1,9 +1,11 @@
-import GoldbachBoundaries.Paper2.M3.Fill.LandauCommon
+module
+
+public import GoldbachBoundaries.Paper2.M3.Fill.LandauCommon
 
 /-! Fill of `iteratedDeriv_laplace` (Paper2/M3/Landau.lean): `LandauFill.iteratedDeriv_laplace_eq` (induction on
 `n`, local agreement on the open set right of a point of `S`). -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

@@ -1,12 +1,14 @@
-import GoldbachBoundaries.Paper2.M5.Qleft
-import GoldbachBoundaries.Paper2.M5.Fill.«tsum_add_prime_eq_verticalIntegral'»
-import GoldbachBoundaries.Paper2.M5.Fill.«Tk_succ_eq_verticalIntegral'»
-import GoldbachBoundaries.Paper2.M5.Fill.norm_TkIntegrand_le_far
-import GoldbachBoundaries.Paper2.M5.Fill.TkLine_differentiableOn
-import GoldbachBoundaries.Paper2.M5.Fill.norm_TkLine_le
-import GoldbachBoundaries.Paper2.M5.Fill.TkLine_eq_of_no_pole
-import GoldbachBoundaries.Paper2.M5.Fill.TkLine_step_pole
-import GoldbachBoundaries.Paper2.M5.Fill.TkLine_step_sub_one
+module
+
+public import GoldbachBoundaries.Paper2.M5.Qleft
+public import GoldbachBoundaries.Paper2.M5.Fill.«tsum_add_prime_eq_verticalIntegral'»
+public import GoldbachBoundaries.Paper2.M5.Fill.«Tk_succ_eq_verticalIntegral'»
+public import GoldbachBoundaries.Paper2.M5.Fill.norm_TkIntegrand_le_far
+public import GoldbachBoundaries.Paper2.M5.Fill.TkLine_differentiableOn
+public import GoldbachBoundaries.Paper2.M5.Fill.norm_TkLine_le
+public import GoldbachBoundaries.Paper2.M5.Fill.TkLine_eq_of_no_pole
+public import GoldbachBoundaries.Paper2.M5.Fill.TkLine_step_pole
+public import GoldbachBoundaries.Paper2.M5.Fill.TkLine_step_sub_one
 
 /-!
 # M5: the line integrals of `cl:thm:Tk` (Theorem G)
@@ -23,7 +25,7 @@ M1's polynomial `Γ` decay (`norm_KerS_mul_pow_le`) when `s` stays in a compact 
 `lem_kernelt_proof`) when the height of `s` grows.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

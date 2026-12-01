@@ -1,5 +1,9 @@
-import GoldbachBoundaries.PhiR.Proof.Defs
-import GoldbachBoundaries.Phi2.Fill.ACommon
+module
+
+public import GoldbachBoundaries.PhiR.Proof.Defs
+public import GoldbachBoundaries.Phi2.Fill.ACommon
+
+@[expose] public section
 
 set_option maxHeartbeats 800000
 

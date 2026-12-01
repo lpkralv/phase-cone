@@ -1,10 +1,12 @@
-import GoldbachBoundaries.Phi2.Proof.M3Radial
+module
+
+public import GoldbachBoundaries.Phi2.Proof.M3Radial
 
 /-! Filler D: `norm_bKer` (`M4NonCancel.lean`). `Γ(1/2 - ix) = conj Γ(1/2 + ix)` (`Complex.Gamma_conj`) and the
 reflection formula `Γ(z)Γ(1-z) = π/sin πz` at `z = 1/2 + ix` (`sin(π/2 + iπx) = cosh πx`) give
 `|Γ(1/2 + ix)|² = π/cosh πx`. -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics ComplexConjugate
 

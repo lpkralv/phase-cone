@@ -1,14 +1,16 @@
-import GoldbachBoundaries.ResidueClass.ExceptionalZeros
-import GoldbachBoundaries.ResidueClass.ContourBounds
-import GoldbachBoundaries.ResidueClass.Smoothed
-import GoldbachBoundaries.T0HInf.InverseMellinDerivative
-import GoldbachBoundaries.ResidueClass.GammaWeights
-import GoldbachBoundaries.Paper2.M5.Fill.rectangleIntegral'_eq_sum_of_simplePoles_rect
-import GoldbachBoundaries.Paper2.M4b.Fill.isBigO_mul_sub_residue
+module
+
+public import GoldbachBoundaries.ResidueClass.ExceptionalZeros
+public import GoldbachBoundaries.ResidueClass.ContourBounds
+public import GoldbachBoundaries.ResidueClass.Smoothed
+public import GoldbachBoundaries.T0HInf.InverseMellinDerivative
+public import GoldbachBoundaries.ResidueClass.GammaWeights
+public import GoldbachBoundaries.Paper2.M5.Fill.rectangleIntegral'_eq_sum_of_simplePoles_rect
+public import GoldbachBoundaries.Paper2.M4b.Fill.isBigO_mul_sub_residue
 
 /-! # Positive-line contour shift and the restricted explicit formula -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set MeasureTheory Asymptotics
 open scoped Interval

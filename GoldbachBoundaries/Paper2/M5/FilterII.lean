@@ -1,16 +1,18 @@
-import GoldbachBoundaries.Paper2.M5.FilterI
-import GoldbachBoundaries.Paper2.M5.Fill.«rectangleIntegral'_eq_sum_of_simplePoles_rect»
-import GoldbachBoundaries.Paper2.M5.Fill.filter_rect
-import GoldbachBoundaries.Paper2.M5.Fill.filter_rect_limit
-import GoldbachBoundaries.Paper2.M5.Fill.summable_zeros_inv_sq
-import GoldbachBoundaries.Paper2.M5.Fill.norm_resTerm_le
-import GoldbachBoundaries.Paper2.M5.Fill.filter_shift
-import GoldbachBoundaries.Paper2.M5.Fill.differentiableOn_Jfil
-import GoldbachBoundaries.Paper2.M5.Fill.tendsto_eta_resTerm
-import GoldbachBoundaries.Paper2.M5.Fill.tendsto_eta_midTerm
-import GoldbachBoundaries.Paper2.M5.Fill.tendsto_eta_Fil
-import GoldbachBoundaries.Paper2.M5.Fill.CH_eq_tsum_limTerm
-import GoldbachBoundaries.Paper2.M5.Fill.eqOn_DH_H0f_of_T0
+module
+
+public import GoldbachBoundaries.Paper2.M5.FilterI
+public import GoldbachBoundaries.Paper2.M5.Fill.«rectangleIntegral'_eq_sum_of_simplePoles_rect»
+public import GoldbachBoundaries.Paper2.M5.Fill.filter_rect
+public import GoldbachBoundaries.Paper2.M5.Fill.filter_rect_limit
+public import GoldbachBoundaries.Paper2.M5.Fill.summable_zeros_inv_sq
+public import GoldbachBoundaries.Paper2.M5.Fill.norm_resTerm_le
+public import GoldbachBoundaries.Paper2.M5.Fill.filter_shift
+public import GoldbachBoundaries.Paper2.M5.Fill.differentiableOn_Jfil
+public import GoldbachBoundaries.Paper2.M5.Fill.tendsto_eta_resTerm
+public import GoldbachBoundaries.Paper2.M5.Fill.tendsto_eta_midTerm
+public import GoldbachBoundaries.Paper2.M5.Fill.tendsto_eta_Fil
+public import GoldbachBoundaries.Paper2.M5.Fill.CH_eq_tsum_limTerm
+public import GoldbachBoundaries.Paper2.M5.Fill.eqOn_DH_H0f_of_T0
 
 /-!
 # M5: Theorem F (ii) (`cl:thm:filter`(ii)): the blow-up `η D_H(s₀ + η) → C_H(τ₀)` on the line
@@ -33,7 +35,7 @@ The paper's Steps 1-3, made explicit, for `s = s₀ + η`, `s₀ = 1 + iτ₀`, 
 `η ↦ ...` is a function of real `η`, and `𝓝[>] 0` is the paper's `η ↓ 0`. No (Z6): every kernel bound is M1's.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

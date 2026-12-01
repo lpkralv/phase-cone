@@ -1,8 +1,10 @@
-import GoldbachBoundaries.ResidueClass.Series
+module
+
+public import GoldbachBoundaries.ResidueClass.Series
 
 /-! # Change of level and its contribution to the logarithmic derivative -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Set
 open scoped Topology

@@ -1,6 +1,8 @@
-import GoldbachBoundaries.Paper2.M6.Ptil
-import GoldbachBoundaries.Paper2.M6.Fill.isOpen_halfPlane_diff_poleSetQ
-import GoldbachBoundaries.Paper2.M6.Fill.uniformFamily_PBranchFam
+module
+
+public import GoldbachBoundaries.Paper2.M6.Ptil
+public import GoldbachBoundaries.Paper2.M6.Fill.isOpen_halfPlane_diff_poleSetQ
+public import GoldbachBoundaries.Paper2.M6.Fill.uniformFamily_PBranchFam
 
 /-!
 # M6: branches of `P` (`cl:lem:P`(iii))
@@ -13,7 +15,7 @@ continues every member along every path in `U`. Germs of branches of `P` are mem
 from M2's `neg_deriv_eventuallyEq_Qcont_of_isPBranch`), which is also the derivative clause. No RH.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

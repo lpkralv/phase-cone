@@ -1,6 +1,8 @@
-import GoldbachBoundaries.ThmA.G15_Kernel
+module
 
-noncomputable section
+public import GoldbachBoundaries.ThmA.G15_Kernel
+
+public noncomputable section
 open Complex Filter Topology Set Metric MeasureTheory
 open scoped Interval
 namespace GoldbachBoundaries.ThmA

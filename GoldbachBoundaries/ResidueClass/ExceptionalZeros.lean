@@ -1,8 +1,10 @@
-import GoldbachBoundaries.ResidueClass.Zeros
+module
+
+public import GoldbachBoundaries.ResidueClass.Zeros
 
 /-! # Off-line zeros of the inducing primitive family -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Set
 

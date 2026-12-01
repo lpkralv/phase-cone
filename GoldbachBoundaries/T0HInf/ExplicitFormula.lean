@@ -1,9 +1,11 @@
-import GoldbachBoundaries.T0HInf.Cutoff
-import GoldbachBoundaries.T0HInf.PrimeMellin
-import GoldbachBoundaries.T0HInf.ZeroCoefficients
-import GoldbachBoundaries.T0HInf.RemainderBoundProof
+module
 
-noncomputable section
+public import GoldbachBoundaries.T0HInf.Cutoff
+public import GoldbachBoundaries.T0HInf.PrimeMellin
+public import GoldbachBoundaries.T0HInf.ZeroCoefficients
+public import GoldbachBoundaries.T0HInf.RemainderBoundProof
+
+public noncomputable section
 open Complex Filter Topology Set Metric MeasureTheory
 namespace GoldbachBoundaries.T0HInf
 open GoldbachBoundaries Paper2

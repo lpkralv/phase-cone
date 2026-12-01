@@ -1,4 +1,6 @@
-import GoldbachBoundaries.ThmA.G20_Branches
+module
+
+public import GoldbachBoundaries.ThmA.G20_Branches
 
 /-!
 # Filler: `exists_component_reaching_line` (G20c)
@@ -9,7 +11,7 @@ outside `U`; `x ∉ ℍ` (else a ball about `x` inside `W ∩ ℍ` meets `U`, so
 `Re x ≥ 1`, so `x = 1 + iy`. A ball `Δ(x, r) ⊆ W` has `Δ ∩ ℍ` convex and meeting `U`, so inside `U`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric
 

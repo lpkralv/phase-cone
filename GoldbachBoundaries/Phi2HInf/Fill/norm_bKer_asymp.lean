@@ -1,8 +1,10 @@
-import GoldbachBoundaries.Phi2HInf.Fill.stirling_log
+module
+
+public import GoldbachBoundaries.Phi2HInf.Fill.stirling_log
 
 /-! The complex relative-error estimate (14). The uniform principal-log expansion
 is proved in `stirlingPair_asymp`, then combined with the StirlingStrip premise. -/
-noncomputable section
+@[expose] public noncomputable section
 open Complex Filter Topology Set Metric
 namespace GoldbachBoundaries.Phi2HInf
 

@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M5.Fill.F3Common
+module
+
+public import GoldbachBoundaries.Paper2.M5.Fill.F3Common
 
 /-!
 # Fill, group F3: `tendsto_eta_resTerm`
@@ -8,7 +10,7 @@ import GoldbachBoundaries.Paper2.M5.Fill.F3Common
 and the second factor tends to `R_{w₀}`; otherwise `w₀ ∉ Σ_Q` (`w₀ ≠ 1/2` as `γ ≠ τ₀`) and it tends to `0`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

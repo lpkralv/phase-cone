@@ -1,8 +1,10 @@
-import GoldbachBoundaries.Phi2HInf.Fill.sum_bKer_ne_zero_hinf
+module
+
+public import GoldbachBoundaries.Phi2HInf.Fill.sum_bKer_ne_zero_hinf
 
 /-! The sector form of the phase cone. -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Set Topology
 

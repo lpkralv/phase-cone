@@ -1,5 +1,7 @@
-import GoldbachBoundaries.Paper2.M5.Fill.TkStep_eq_strip
-import GoldbachBoundaries.Paper2.M5.Fill.differentiableOn_TkPlus_TkMin
+module
+
+public import GoldbachBoundaries.Paper2.M5.Fill.TkStep_eq_strip
+public import GoldbachBoundaries.Paper2.M5.Fill.differentiableOn_TkPlus_TkMin
 
 /-!
 # M5 filler T3: `TkStep_strip_formula`
@@ -9,7 +11,7 @@ field 4 of the package at `s - 1`, `(s - 1)Γ(s - 1) = Γ(s)` and `r_m K_s(m) = 
 `m + 1`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

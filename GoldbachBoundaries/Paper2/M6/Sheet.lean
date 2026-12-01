@@ -1,9 +1,11 @@
-import GoldbachBoundaries.Paper2.M6.Local
-import GoldbachBoundaries.Paper2.M6.Fill.OmegaP_inter_halfPlane_half
-import GoldbachBoundaries.Paper2.M6.Fill.isOpen_isPreconnected_slitHalf
-import GoldbachBoundaries.Paper2.M6.Fill.eqOn_neg_log_add_Eaux
-import GoldbachBoundaries.Paper2.M6.Fill.norm_neg_log_add_Eaux_le
-import GoldbachBoundaries.Paper2.M6.Fill.norm_P_le
+module
+
+public import GoldbachBoundaries.Paper2.M6.Local
+public import GoldbachBoundaries.Paper2.M6.Fill.OmegaP_inter_halfPlane_half
+public import GoldbachBoundaries.Paper2.M6.Fill.isOpen_isPreconnected_slitHalf
+public import GoldbachBoundaries.Paper2.M6.Fill.eqOn_neg_log_add_Eaux
+public import GoldbachBoundaries.Paper2.M6.Fill.norm_neg_log_add_Eaux_le
+public import GoldbachBoundaries.Paper2.M6.Fill.norm_P_le
 
 /-!
 # M6: `P̃` on `Re z > 1/2` and its growth (`cl:lem:P`(v), (vi))
@@ -20,7 +22,7 @@ from (v) and paper 1's `ThmA.norm_Eaux_le` (RH only: `|E(z)| ≤ C(1 + log |Im z
 bounds on `Q`"). The second bound is termwise.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

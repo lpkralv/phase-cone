@@ -1,11 +1,13 @@
-import GoldbachBoundaries.Paper2.M1.Cont
-import GoldbachBoundaries.TIdentity.G8d_ContourShift
-import GoldbachBoundaries.Paper2.M1.Fill.exists_goodHeight
-import GoldbachBoundaries.Paper2.M1.Fill.half_le_Binf
-import GoldbachBoundaries.Paper2.M1.Fill.hasResidue_Qcont_Rcoef
-import GoldbachBoundaries.Paper2.M1.Fill.norm_KerS_mul_pow_le
-import GoldbachBoundaries.Paper2.M1.Fill.norm_Qcont_le_growth
-import GoldbachBoundaries.Paper2.M1.Fill.«verticalIntegral'_eq_add_sum_of_simplePoles»
+module
+
+public import GoldbachBoundaries.Paper2.M1.Cont
+public import GoldbachBoundaries.TIdentity.G8d_ContourShift
+public import GoldbachBoundaries.Paper2.M1.Fill.exists_goodHeight
+public import GoldbachBoundaries.Paper2.M1.Fill.half_le_Binf
+public import GoldbachBoundaries.Paper2.M1.Fill.hasResidue_Qcont_Rcoef
+public import GoldbachBoundaries.Paper2.M1.Fill.norm_KerS_mul_pow_le
+public import GoldbachBoundaries.Paper2.M1.Fill.norm_Qcont_le_growth
+public import GoldbachBoundaries.Paper2.M1.Fill.«verticalIntegral'_eq_add_sum_of_simplePoles»
 
 /-!
 # Filler group E1: shared helpers for the contour shifts of `Cont.lean`
@@ -16,7 +18,7 @@ Real proofs of the bound `norm_gs_le_far`, the generic shift of the integrand
 are thin wrappers around these.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

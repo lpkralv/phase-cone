@@ -1,10 +1,12 @@
-import GoldbachBoundaries.ThmA.Fill.verticalIntegral_CauchyS_shift
-import GoldbachBoundaries.ThmA.Fill.ECommonLines
-import GoldbachBoundaries.ThmA.Fill.ECommonCauchy
-import GoldbachBoundaries.ThmA.Fill.F0_mellin
-import GoldbachBoundaries.ThmA.Fill.Pv_eq_Eb_add
-import GoldbachBoundaries.ThmA.Fill.Pv_spec
-import GoldbachBoundaries.ThmA.Fill.verticalIntegral_Eb_shift
+module
+
+public import GoldbachBoundaries.ThmA.Fill.verticalIntegral_CauchyS_shift
+public import GoldbachBoundaries.ThmA.Fill.ECommonLines
+public import GoldbachBoundaries.ThmA.Fill.ECommonCauchy
+public import GoldbachBoundaries.ThmA.Fill.F0_mellin
+public import GoldbachBoundaries.ThmA.Fill.Pv_eq_Eb_add
+public import GoldbachBoundaries.ThmA.Fill.Pv_spec
+public import GoldbachBoundaries.ThmA.Fill.verticalIntegral_Eb_shift
 
 /-!
 # Fill, Group E: `F0_split` (G16e, `lem:F0split`)
@@ -19,7 +21,7 @@ The bound is the trivial estimate `|h₀(t)| ≤ (2π)⁻¹ t^{-b} ∫ |Γ P_v(b
 `TIdentity.norm_verticalIntegral'_kernelQ_le`; it needs no integrability).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory
 open scoped Interval

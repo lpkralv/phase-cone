@@ -1,8 +1,10 @@
-import GoldbachBoundaries.Paper2.M5.Fill.F1Common
+module
+
+public import GoldbachBoundaries.Paper2.M5.Fill.F1Common
 
 /-! # Filler F1: `analyticAt_Afun` (statement verbatim from `Paper2/M5/FilterI.lean`; proof in `F1Common.lean`) -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

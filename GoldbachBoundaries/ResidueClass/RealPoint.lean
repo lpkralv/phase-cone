@@ -1,9 +1,13 @@
-import GoldbachBoundaries.ResidueClass.HigherReduction
-import Batteries.Tactic.OpenPrivate
+module
+
+public import GoldbachBoundaries.ResidueClass.HigherReduction
+public import Batteries.Tactic.OpenPrivate
+import all GoldbachBoundaries.ResidueClass.HigherReduction
+import Mathlib.Analysis.Calculus.Deriv.Star
 
 /-! # The regularized real limit for the class-one series -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex ComplexConjugate Filter Set MeasureTheory Topology
 
@@ -24,8 +28,7 @@ def phiRMain (q r : ℕ) [NeZero q] (s : ℂ) : ℂ :=
     ((r : ℂ) - 1) * principalWeight q ^ r / (s - r) + phiRMainTail q r s) / Gamma s
 
 -- Reuse the reduction's internal Mellin estimate without changing its source module.
-open private higherRemainder higherCoefficient higherCorrection binaryFactor linearFactor
-  constantFactor differentiableOn_higherRemainder from GoldbachBoundaries.ResidueClass.HigherReduction
+open private differentiableOn_higherRemainder from GoldbachBoundaries.ResidueClass.HigherReduction
 
 private def higherSmallMellin (q r : ℕ) (s : ℂ) : ℂ :=
   ∫ x in Ioc (0 : ℝ) 1, higherTail q r x * (x : ℂ) ^ (s - 1)

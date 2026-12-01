@@ -1,7 +1,9 @@
-import GoldbachBoundaries.T0HInf.Defs
+module
+
+public import GoldbachBoundaries.T0HInf.Defs
 
 /-! The filter contributes two powers of height and a vanishing relative phase error. -/
-noncomputable section
+@[expose] public noncomputable section
 open Complex Filter Topology Set Metric
 namespace GoldbachBoundaries.T0HInf
 open GoldbachBoundaries

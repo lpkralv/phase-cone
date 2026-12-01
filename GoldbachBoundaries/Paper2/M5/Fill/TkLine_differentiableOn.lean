@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M5.Fill.T2Common
+module
+
+public import GoldbachBoundaries.Paper2.M5.Fill.T2Common
 
 /-!
 # Fill: `TkLine_differentiableOn`
@@ -9,7 +11,7 @@ analytic off `1` under RH, `Γ` on positive real parts) and domination by `T2.no
 `K × [-Y, Y]`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 

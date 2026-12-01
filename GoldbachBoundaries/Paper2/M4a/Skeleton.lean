@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M4a.H3
+module
+
+public import GoldbachBoundaries.Paper2.M4a.H3
 
 /-!
 # M4a skeleton: the targets of Milestone M4a (the kernel class of Section 4: basics)

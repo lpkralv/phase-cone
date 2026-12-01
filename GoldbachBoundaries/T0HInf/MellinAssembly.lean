@@ -1,7 +1,9 @@
-import GoldbachBoundaries.T0HInf.MomentMellin
+module
+
+public import GoldbachBoundaries.T0HInf.MomentMellin
 
 /-! The filtered prime sum and its square have the required Mellin transforms. -/
-noncomputable section
+public noncomputable section
 open Complex Filter Topology Set Metric MeasureTheory
 namespace GoldbachBoundaries.T0HInf
 open GoldbachBoundaries Paper2

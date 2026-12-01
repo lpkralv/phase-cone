@@ -1,8 +1,10 @@
-import GoldbachBoundaries.Paper2.M4a.Order
-import GoldbachBoundaries.Paper2.M4a.Fill.norm_inv_Gamma_le
-import GoldbachBoundaries.Paper2.M4a.Fill.norm_KerS_le_kernelt
-import GoldbachBoundaries.Paper2.M4a.Fill.integral_kernelt_le
-import GoldbachBoundaries.Paper2.M4a.Fill.K2_kr
+module
+
+public import GoldbachBoundaries.Paper2.M4a.Order
+public import GoldbachBoundaries.Paper2.M4a.Fill.norm_inv_Gamma_le
+public import GoldbachBoundaries.Paper2.M4a.Fill.norm_KerS_le_kernelt
+public import GoldbachBoundaries.Paper2.M4a.Fill.integral_kernelt_le
+public import GoldbachBoundaries.Paper2.M4a.Fill.K2_kr
 
 /-!
 # M4a: kernel bounds (`cl:lem:kernelt`, (K2) for `k_r`)
@@ -16,7 +18,7 @@ the segment between `0` and `t` and the two outer rays). (K2) for `k_r` on compa
 Both targets carry RH by review choice 1; neither proof uses it.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

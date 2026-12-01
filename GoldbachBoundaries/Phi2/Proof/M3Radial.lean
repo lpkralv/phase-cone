@@ -1,9 +1,11 @@
-import GoldbachBoundaries.Phi2.Proof.M3Base
-import GoldbachBoundaries.Phi2.Fill.norm_zeroSum_le
-import GoldbachBoundaries.Phi2.Fill.integral_zeroSum_sq
-import GoldbachBoundaries.Phi2.Fill.RrL_eq_cauchyT_add_Kc
-import GoldbachBoundaries.Phi2.Fill.norm_Kc_le
-import GoldbachBoundaries.Phi2.Fill.tendsto_eta_cauchyT
+module
+
+public import GoldbachBoundaries.Phi2.Proof.M3Base
+public import GoldbachBoundaries.Phi2.Fill.norm_zeroSum_le
+public import GoldbachBoundaries.Phi2.Fill.integral_zeroSum_sq
+public import GoldbachBoundaries.Phi2.Fill.RrL_eq_cauchyT_add_Kc
+public import GoldbachBoundaries.Phi2.Fill.norm_Kc_le
+public import GoldbachBoundaries.Phi2.Fill.tendsto_eta_cauchyT
 
 /-!
 Route (Sol's §1, with the remainder of M2):
@@ -19,7 +21,7 @@ At `τ = 0` the limit for `H` is `μ{0}/Γ(1)`; the `-2 log(2π)` of Sol's `C(0)
 The boundary argument never uses `τ = 0`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 

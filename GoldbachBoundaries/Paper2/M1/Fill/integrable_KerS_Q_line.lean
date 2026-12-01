@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M1.Fill.KernelCommon
+module
+
+public import GoldbachBoundaries.Paper2.M1.Fill.KernelCommon
 
 /-!
 # Fill: `integrable_KerS_Q_line` (Group C)
@@ -7,7 +9,7 @@ On `Re w = c` the two `Q` factors are bounded by the absolutely convergent sums 
 `∑ log p p^{-(σ - c)}`, and `y ↦ K_s(c + iy)` is integrable (`integrable_KerS_line`).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

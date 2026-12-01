@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M5.FilterII
+module
+
+public import GoldbachBoundaries.Paper2.M5.FilterII
 
 /-!
 # Filler F4: `exists_ordinate_in_interval`
@@ -7,7 +9,7 @@ Littlewood's theorem (`ZLittlewood`) puts an ordinate in every interval of lengt
 eventually `a / log log log t < ℓ/2`, and the theorem applied at the centre `t + ℓ/2` of `(t, t + ℓ)` gives the ordinate.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

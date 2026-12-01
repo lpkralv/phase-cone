@@ -1,5 +1,7 @@
-import GoldbachBoundaries.TIdentity.Basic
-import Mathlib.Analysis.MellinTransform
+module
+
+public import GoldbachBoundaries.TIdentity.Basic
+public import Mathlib.Analysis.MellinTransform
 
 /-!
 # G9g: holomorphy of a Mellin integral over `(0, 1]`
@@ -7,7 +9,7 @@ import Mathlib.Analysis.MellinTransform
 Via `mellin_differentiableAt_of_isBigO_rpow` applied to the indicator of `(0, 1]`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 open scoped Interval

@@ -1,11 +1,13 @@
-import GoldbachBoundaries.Paper2.M5.General
+module
+
+public import GoldbachBoundaries.Paper2.M5.General
 
 /-! Filler group Q: `exists_sep_height` (`Qleft.lean`). The measure argument: for `n ≤ 3` only ordinates in
 `[nY - 1, nY + 4]` can come within `1` of `nY'`, `Y' ∈ [Y, Y + 1]`; M2's `ncard_zeros_im_Icc_le` (`L = 5`) counts them
 by `5 C₂ log(nY + 7) ≤ 15 C₂ log Y`. The bad set `⋃_n ⋃_γ ((γ - δ)/n, (γ + δ)/n)` has volume `≤ 90 C₂ δ log Y < 1`
 for `δ = 1/(1 + (90 C₂ + 1) log Y)`, so it does not cover `[Y, Y + 1]`. -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

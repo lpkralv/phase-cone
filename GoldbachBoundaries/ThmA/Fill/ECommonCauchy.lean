@@ -1,4 +1,6 @@
-import GoldbachBoundaries.ThmA.G16_Decomp
+module
+
+public import GoldbachBoundaries.ThmA.G16_Decomp
 
 /-!
 # Fill, Group E: `∫_𝒮 dx/(z-x)` on vertical lines (owner: Cauchy-shift filler)
@@ -17,7 +19,7 @@ Throughout `v = slantDir κ`, `x_u = 1 - u v`, and `cauchy_g κ t u z = Γ(z) t^
   product `|Γ(b+iy)| t^{-b} √(1+|κ|) |η|^{-1/2} · s^{-1/2}` of two integrable functions.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory
 open scoped Interval

@@ -1,7 +1,9 @@
-import GoldbachBoundaries.Paper2.M1.QnoRH
-import GoldbachBoundaries.Paper2.M1.Fill.ACommon
+module
 
-noncomputable section
+public import GoldbachBoundaries.Paper2.M1.QnoRH
+public import GoldbachBoundaries.Paper2.M1.Fill.ACommon
+
+public noncomputable section
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 namespace GoldbachBoundaries.Paper2.M1
 open GoldbachBoundaries GoldbachBoundaries.Paper2

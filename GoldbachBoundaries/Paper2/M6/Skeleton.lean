@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M6.ExG
+module
+
+public import GoldbachBoundaries.Paper2.M6.ExG
 
 /-!
 # M6 skeleton: the targets of Milestone M6 (`cl:lem:P`, `cl:ex:G`)

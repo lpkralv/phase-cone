@@ -1,11 +1,13 @@
-import GoldbachBoundaries.Phi2.Fill.BCommon
+module
+
+public import GoldbachBoundaries.Phi2.Fill.BCommon
 
 /-! Filler B: `summable_norm_zeroCoef` (`M2Explicit.lean`). `‖a_ρ‖ = m(ρ)|Γ(1/2 + iγ)|`, with
 `m(ρ) ≤ C log(|γ| + 3) ≤ 2C(1 + |γ|)` (`M2.zetaMult_le_log`) and `|Γ(1/2 + iγ)|(1 + |γ|)³ ≤ K`
 (`TIdentity.norm_Gamma_mul_one_add_abs_im_pow_le`), so `‖a_ρ‖ ≤ 2CK(1 + |γ|)^{-2}`, summable by
 `M5.summable_zeros_inv_sq`. -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics ComplexConjugate
 

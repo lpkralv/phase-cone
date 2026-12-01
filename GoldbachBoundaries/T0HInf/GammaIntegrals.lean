@@ -1,8 +1,10 @@
-import GoldbachBoundaries.T0HInf.PrimeCorrectionBounds
-import GoldbachBoundaries.T0HInf.InverseMellinDerivative
+module
+
+public import GoldbachBoundaries.T0HInf.PrimeCorrectionBounds
+public import GoldbachBoundaries.T0HInf.InverseMellinDerivative
 
 /-! Absolute integrability, including one extra Mellin variable for real differentiation. -/
-noncomputable section
+public noncomputable section
 open Complex Filter Topology Set Metric MeasureTheory
 namespace GoldbachBoundaries.T0HInf
 open GoldbachBoundaries Paper2

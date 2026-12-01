@@ -1,5 +1,7 @@
-import GoldbachBoundaries.Phi2.Proof.Defs
-import GoldbachBoundaries.TIdentity.Assembly
+module
+
+public import GoldbachBoundaries.Phi2.Proof.Defs
+public import GoldbachBoundaries.TIdentity.Assembly
 
 /-!
 # Filler A, shared helpers for M1 (`Phi2/Proof/M1Continuation.lean`)
@@ -15,7 +17,7 @@ Index sets. `Λ(0) = 0`, so the sums over `ℕ` (and `ℕ × ℕ`) are sums over
 `hasSum_subtype_iff_of_support_subset` / `tsum_subtype_eq_of_support_subset`.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 open scoped Interval

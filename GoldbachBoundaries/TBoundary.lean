@@ -1,5 +1,7 @@
-import GoldbachBoundaries.BoundaryLemma
-import GoldbachBoundaries.TIdentity.Assembly
+module
+
+public import GoldbachBoundaries.BoundaryLemma
+public import GoldbachBoundaries.TIdentity.Assembly
 
 /-!
 Paper 1, `thm:T-boundary`: under RH, the line `σ = 1` is a natural boundary of `T`. The proof
@@ -20,7 +22,7 @@ Route:
 RH enters only through `cor_T_poles_proof`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric
 

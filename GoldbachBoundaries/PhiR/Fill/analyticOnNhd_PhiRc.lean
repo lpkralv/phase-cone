@@ -1,4 +1,6 @@
-import GoldbachBoundaries.PhiR.Fill.BCommon
+module
+
+public import GoldbachBoundaries.PhiR.Fill.BCommon
 
 /-!
 `PhiRc r = f₄ · Phi2c(· - r + 2) + rest` is analytic at every `s` with `Re s > r - 1`, `s ∉ phiRPoles r` (RH):
@@ -8,7 +10,7 @@ import GoldbachBoundaries.PhiR.Fill.BCommon
 `σ > r - 3/2` (`differentiableOn_KR`); `1/Γ` is entire.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 

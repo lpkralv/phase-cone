@@ -1,4 +1,6 @@
-import GoldbachBoundaries.ThmA.Assembly
+module
+
+public import GoldbachBoundaries.ThmA.Assembly
 
 /-!
 # Theorem A: the seven signed-off statements
@@ -14,7 +16,7 @@ all seven.
 `Statements.lean` imports this file and closes each of the seven statements with `exact`.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric
 

@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M4b.Rising
+module
+
+public import GoldbachBoundaries.Paper2.M4b.Rising
 
 /-!
 # M4b filler C1: `exists_differentiableOn_of_order_nonneg`
@@ -7,7 +9,7 @@ Removable singularities: `toMeromorphicNFOn f U` is in normal form on `U` with t
 every point of `U` where the order is `≥ 0`; where `f` is already analytic it agrees with `f`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

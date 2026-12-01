@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M1.BNumbers
+module
+
+public import GoldbachBoundaries.Paper2.M1.BNumbers
 
 /-!
 # M1: the Mellin–Barnes kernel and `nr:lem:MB`
@@ -19,7 +21,7 @@ docstring; `Assembly.lean` imports them. This file keeps the statements' context
 them.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

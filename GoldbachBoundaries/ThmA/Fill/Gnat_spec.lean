@@ -1,9 +1,11 @@
-import GoldbachBoundaries.ThmA.G16_Decomp
-import GoldbachBoundaries.ThmA.Fill.Gb_spec
-import GoldbachBoundaries.ThmA.Fill.cuts_locallyFinite
-import GoldbachBoundaries.ThmA.Fill.isPreconnected_Omega_inter
+module
 
-noncomputable section
+public import GoldbachBoundaries.ThmA.G16_Decomp
+public import GoldbachBoundaries.ThmA.Fill.Gb_spec
+public import GoldbachBoundaries.ThmA.Fill.cuts_locallyFinite
+public import GoldbachBoundaries.ThmA.Fill.isPreconnected_Omega_inter
+
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory
 

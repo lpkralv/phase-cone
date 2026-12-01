@@ -1,6 +1,8 @@
-import GoldbachBoundaries.Phi2.Fill.summable_norm_zeroCoef
-import GoldbachBoundaries.Phi2.Fill.negLogDerivZeta_good_height
-import GoldbachBoundaries.Phi2.Fill.rect_kernelL
+module
+
+public import GoldbachBoundaries.Phi2.Fill.summable_norm_zeroCoef
+public import GoldbachBoundaries.Phi2.Fill.negLogDerivZeta_good_height
+public import GoldbachBoundaries.Phi2.Fill.rect_kernelL
 
 /-!
 # Filler B: `verticalIntegral'_kernelL_zero_shift` (`M2Explicit.lean`)
@@ -19,7 +21,7 @@ The pattern of paper 2's `M5.filter_shift` and `M5.filter_rect_limit`. Fix `ε >
 So `‖(2πi)⁻¹∫_{(3/4)} - (2πi)⁻¹∫_{(2/5)} + zeroSum t‖ < 2ε` for every `ε`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics ComplexConjugate
 open scoped Interval

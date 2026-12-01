@@ -1,10 +1,12 @@
-import GoldbachBoundaries.Phi2HInf.Fill.meromorphicOn_M0
-import GoldbachBoundaries.Paper2.Statements
-import GoldbachBoundaries.Phi2HInf.Fill.hasResidue_C
-import GoldbachBoundaries.Phi2HInf.Fill.analyticOn_M0_strip
+module
+
+public import GoldbachBoundaries.Phi2HInf.Fill.meromorphicOn_M0
+public import GoldbachBoundaries.Paper2.Statements
+public import GoldbachBoundaries.Phi2HInf.Fill.hasResidue_C
+public import GoldbachBoundaries.Phi2HInf.Fill.analyticOn_M0_strip
 
 /-! Route B §4.3. Local finiteness is strictly inside `HH`, never on its boundary. -/
-noncomputable section
+public noncomputable section
 open Complex Filter Topology Set Metric
 namespace GoldbachBoundaries.Phi2HInf
 open GoldbachBoundaries Paper2 Phi2Proof

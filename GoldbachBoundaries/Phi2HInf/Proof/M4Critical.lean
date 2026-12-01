@@ -1,13 +1,15 @@
-import GoldbachBoundaries.Phi2HInf.Fill.phi2_hinf_continuation
-import GoldbachBoundaries.Phi2HInf.Proof.M3Cone
-import GoldbachBoundaries.Phi2HInf.Fill.tendsto_eta_criticalC
-import GoldbachBoundaries.Phi2HInf.Fill.exists_large_critical_pair
-import GoldbachBoundaries.Phi2HInf.Fill.differentiableOn_criticalC
-import GoldbachBoundaries.Phi2HInf.Fill.critical_decomposition
-import GoldbachBoundaries.Phi2HInf.Fill.meromorphicOn_exceptionalC
+module
+
+public import GoldbachBoundaries.Phi2HInf.Fill.phi2_hinf_continuation
+public import GoldbachBoundaries.Phi2HInf.Proof.M3Cone
+public import GoldbachBoundaries.Phi2HInf.Fill.tendsto_eta_criticalC
+public import GoldbachBoundaries.Phi2HInf.Fill.exists_large_critical_pair
+public import GoldbachBoundaries.Phi2HInf.Fill.differentiableOn_criticalC
+public import GoldbachBoundaries.Phi2HInf.Fill.critical_decomposition
+public import GoldbachBoundaries.Phi2HInf.Fill.meromorphicOn_exceptionalC
 
 /-! Route B §6.2. Restricted-family replacements for the RH-only M3–M5 lemmas. -/
-noncomputable section
+public noncomputable section
 open Complex Filter Topology Set Metric
 namespace GoldbachBoundaries.Phi2HInf
 open GoldbachBoundaries Paper2 Phi2Proof

@@ -1,5 +1,7 @@
-import GoldbachBoundaries.Paper2.M5.Fill.F2Common
-import GoldbachBoundaries.Paper2.M5.Fill.summable_zeros_inv_sq
+module
+
+public import GoldbachBoundaries.Paper2.M5.Fill.F2Common
+public import GoldbachBoundaries.Paper2.M5.Fill.summable_zeros_inv_sq
 
 /-!
 # Fill: `norm_resTerm_le`
@@ -11,7 +13,7 @@ import GoldbachBoundaries.Paper2.M5.Fill.summable_zeros_inv_sq
 product is `≤ B(1 + |γ|)^{-2}`, summable by `summable_zeros_inv_sq`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

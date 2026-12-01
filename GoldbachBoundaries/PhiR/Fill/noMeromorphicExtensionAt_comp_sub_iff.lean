@@ -1,8 +1,10 @@
-import GoldbachBoundaries.PhiR.Proof.Defs
+module
+
+public import GoldbachBoundaries.PhiR.Proof.Defs
 
 /-! Filler C: `noMeromorphicExtensionAt_comp_sub_iff` (M3). Translation invariance of `NoMeromorphicExtensionAt`. -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric
 

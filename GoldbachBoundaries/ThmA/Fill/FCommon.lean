@@ -1,10 +1,12 @@
-import GoldbachBoundaries.ThmA.G18_LocalAccess
-import Mathlib.MeasureTheory.Group.Prod
-import GoldbachBoundaries.TIdentity.Basic
-import GoldbachBoundaries.ThmA.Fill.Pv_spec
-import GoldbachBoundaries.ThmA.Fill.differentiableOn_intervalIntegral_of_continuousOn
+module
 
-noncomputable section
+public import GoldbachBoundaries.ThmA.G18_LocalAccess
+public import Mathlib.MeasureTheory.Group.Prod
+public import GoldbachBoundaries.TIdentity.Basic
+public import GoldbachBoundaries.ThmA.Fill.Pv_spec
+public import GoldbachBoundaries.ThmA.Fill.differentiableOn_intervalIntegral_of_continuousOn
+
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory
 open scoped Interval

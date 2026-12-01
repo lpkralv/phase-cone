@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M5.Fill.T3Common
+module
+
+public import GoldbachBoundaries.Paper2.M5.Fill.T3Common
 
 /-!
 # M5 filler T3: `differentiableOn_TkPlus_TkMin`
@@ -8,7 +10,7 @@ pole (`TkLine_eq_of_no_pole`, through `FillT3.TkLine_eq_of_lines`), and the fixe
 (`TkLine_differentiableOn`). As M4b's `differentiableOn_Iminus_Iplus`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

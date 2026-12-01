@@ -1,7 +1,9 @@
-import GoldbachBoundaries.Paper2.M5.General
-import GoldbachBoundaries.Paper2.M5.Fill.QCommon
-import GoldbachBoundaries.Paper2.M5.Fill.norm_sigmaTail_four_le
-import GoldbachBoundaries.Paper2.M5.Fill.exists_sep_height
+module
+
+public import GoldbachBoundaries.Paper2.M5.General
+public import GoldbachBoundaries.Paper2.M5.Fill.QCommon
+public import GoldbachBoundaries.Paper2.M5.Fill.norm_sigmaTail_four_le
+public import GoldbachBoundaries.Paper2.M5.Fill.exists_sep_height
 
 /-! Filler group Q: `Qleft_ii` (`Qleft.lean`). `Y'` from `exists_sep_height`, `δ = 1/(1 + C log Y)`. For `w` with
 `Re w ∈ [1/3, 1]`, `|Im w| = Y'` and `δ ≤ |n Im w - γ|` for all zeros and `n ≤ 3`: `w ∉ Σ_Q` (a point of `Σ_Q` is real,
@@ -9,7 +11,7 @@ a zero, or has real part `≤ 1/4`), and each `‖A(nw)‖` is `≤ ∑ Λ(m) m^
 `≤ K δ⁻¹ log(3Y' + 3)` (`norm_negLogDerivZeta_le_of_sep`, the window zeros at distance `≥ |nY' - γ| ≥ δ`). The point
 `x - iY'` uses `ρ̄` (`conj_mem_nontrivialZeros`). -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

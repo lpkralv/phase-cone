@@ -1,11 +1,13 @@
-import GoldbachBoundaries.Paper2.M5.TkStep
+module
+
+public import GoldbachBoundaries.Paper2.M5.TkStep
 
 /-! Filler for `Tk_strip_facts` (M5, group T1). On the strip `k - 1 < σ < k`, field 4 of the package writes `F` as
 `H + g · Qcont(L(·) - 1)` off the locally finite set `Σ_Q + (k - 1)`, with `L(s) = s - k + 2` and
 `g(s) = kΓ(s - k + 1)/Γ(s)` analytic and non-zero; M4b's `FillC2.add_mul_Qcont_app_facts` (the argument of M4b's
 `Fmero_strip_facts`) gives the residues, and `R_b ≠ 0` under RH (M4a's `cP_ne_zero_of_RH`). -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

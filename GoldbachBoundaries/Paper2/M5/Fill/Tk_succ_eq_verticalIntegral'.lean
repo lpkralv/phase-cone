@@ -1,10 +1,12 @@
-import GoldbachBoundaries.Paper2.M5.Qleft
-import GoldbachBoundaries.Paper2.M5.Fill.«tsum_add_prime_eq_verticalIntegral'»
+module
+
+public import GoldbachBoundaries.Paper2.M5.Qleft
+public import GoldbachBoundaries.Paper2.M5.Fill.«tsum_add_prime_eq_verticalIntegral'»
 
 /-! Filler for `Tk_succ_eq_verticalIntegral'` (M5, group T1): split the last prime off a `(k+1)`-tuple
 (`Fin.cons`) and apply `tsum_add_prime_eq_verticalIntegral'` with `a = ∏ log p_i`, `n = ∑ p_i`. -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

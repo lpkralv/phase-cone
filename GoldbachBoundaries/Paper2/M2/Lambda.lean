@@ -1,11 +1,13 @@
-import GoldbachBoundaries.Paper2.M2.Far
-import GoldbachBoundaries.Paper2.M2.Fill.SH_finite_ncard_le
-import GoldbachBoundaries.Paper2.M2.Fill.eventually_nearBad_small
-import GoldbachBoundaries.Paper2.M2.Fill.nearBad_finite_ncard_le
-import GoldbachBoundaries.Paper2.M2.Fill.pairSum_conj
-import GoldbachBoundaries.Paper2.M2.Fill.pairSum_ne_zero_of_not_nearBad
-import GoldbachBoundaries.Paper2.M2.Fill.prop_Lambda_core
-import GoldbachBoundaries.Paper2.M2.Fill.prop_Lambda_of_core
+module
+
+public import GoldbachBoundaries.Paper2.M2.Far
+public import GoldbachBoundaries.Paper2.M2.Fill.SH_finite_ncard_le
+public import GoldbachBoundaries.Paper2.M2.Fill.eventually_nearBad_small
+public import GoldbachBoundaries.Paper2.M2.Fill.nearBad_finite_ncard_le
+public import GoldbachBoundaries.Paper2.M2.Fill.pairSum_conj
+public import GoldbachBoundaries.Paper2.M2.Fill.pairSum_ne_zero_of_not_nearBad
+public import GoldbachBoundaries.Paper2.M2.Fill.prop_Lambda_core
+public import GoldbachBoundaries.Paper2.M2.Fill.prop_Lambda_of_core
 
 /-!
 # M2: non-vanishing pair sums at the points `1 + ρ/q` (`nr:prop:Lambda`)
@@ -26,7 +28,7 @@ For `y > 0`, `0 < ε < min(y, 1)`, `Y = y + 1`, `X` large, `H = 2 log X`: every 
 fill files import `Far.lean` (and each other where needed), and this file imports them.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

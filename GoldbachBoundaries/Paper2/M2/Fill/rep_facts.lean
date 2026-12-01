@@ -1,6 +1,8 @@
-import GoldbachBoundaries.Paper2.M2.QCount
+module
 
-noncomputable section
+public import GoldbachBoundaries.Paper2.M2.QCount
+
+public noncomputable section
 open Complex
 namespace GoldbachBoundaries.Paper2.M2
 open GoldbachBoundaries GoldbachBoundaries.Paper2

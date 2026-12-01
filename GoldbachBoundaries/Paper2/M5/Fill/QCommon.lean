@@ -1,5 +1,7 @@
-import GoldbachBoundaries.Paper2.M5.General
-import GoldbachBoundaries.Paper2.M5.Fill.norm_negLogDerivZeta_le_of_sep
+module
+
+public import GoldbachBoundaries.Paper2.M5.General
+public import GoldbachBoundaries.Paper2.M5.Fill.norm_negLogDerivZeta_le_of_sep
 
 /-!
 # Filler group Q: shared helpers for `Qleft_i`, `Qleft_ii`, `Qleft_iii`
@@ -14,7 +16,7 @@ import GoldbachBoundaries.Paper2.M5.Fill.norm_negLogDerivZeta_le_of_sep
   have real part `a` or are regular points of `A`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

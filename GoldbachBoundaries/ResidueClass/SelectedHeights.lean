@@ -1,8 +1,10 @@
-import GoldbachBoundaries.ResidueClass.JensenCount
+module
+
+public import GoldbachBoundaries.ResidueClass.JensenCount
 
 /-! # Simultaneous separation of the two horizontal contour heights -/
 
-noncomputable section
+public noncomputable section
 
 open Set MeasureTheory
 

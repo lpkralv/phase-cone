@@ -1,7 +1,9 @@
-import GoldbachBoundaries.T0HInf.GammaIntegrals
+module
+
+public import GoldbachBoundaries.T0HInf.GammaIntegrals
 
 /-! Shift the prime/Lambda correction past its unique prime-square pole. -/
-noncomputable section
+@[expose] public noncomputable section
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 open scoped Interval
 namespace GoldbachBoundaries.T0HInf

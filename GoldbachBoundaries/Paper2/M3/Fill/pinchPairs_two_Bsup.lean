@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M3.AConst
+module
+
+public import GoldbachBoundaries.Paper2.M3.AConst
 
 /-!
 # Fill: `pinchPairs_two_Bsup`
@@ -9,7 +11,7 @@ import GoldbachBoundaries.Paper2.M3.AConst
 `Re a, Re b ≤ B` force `Re a = Re b = B > 1/2`, so both are zeros, and `Im b = -Im a` gives `b = ā`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

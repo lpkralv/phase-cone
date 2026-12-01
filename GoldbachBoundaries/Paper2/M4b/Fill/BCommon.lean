@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M4b.Rising
+module
+
+public import GoldbachBoundaries.Paper2.M4b.Rising
 
 /-!
 # Fill, group B: shared helpers for the log integral `Ilog` and its contour shifts
@@ -10,7 +12,7 @@ import GoldbachBoundaries.Paper2.M4b.Rising
 * `tendsto_hInt_of_bound`: a horizontal segment integral of a function `O((1+|y|)^{-3/2})` tends to `0`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 

@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M2.Single
+module
+
+public import GoldbachBoundaries.Paper2.M2.Single
 
 /-!
 # Filler (Group D): `eventuallyEq_codiscreteWithin_of_nhdsNE`
@@ -8,7 +10,7 @@ Meromorphic identity theorem applied to `f - g`: order `⊤` at `z₁` propagate
 of `U`, which is agreement off a discrete subset of `U` (`mem_codiscreteWithin`).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

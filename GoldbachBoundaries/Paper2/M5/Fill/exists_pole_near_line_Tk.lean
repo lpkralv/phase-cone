@@ -1,12 +1,14 @@
-import GoldbachBoundaries.Paper2.M5.TkStep
-import GoldbachBoundaries.Paper2.M5.Fill.Tk_strip_facts
+module
+
+public import GoldbachBoundaries.Paper2.M5.TkStep
+public import GoldbachBoundaries.Paper2.M5.Fill.Tk_strip_facts
 
 /-! Filler for `exists_pole_near_line_Tk` (M5, group T1). The argument of M4b's `exists_pole_near_line`: with
 `L(s) = s - k + 2`, M4a's `prop_catalogue_ii_proof` puts a scaled-zero pinch `α = k - 1 + ρ/n` (`n` prime) in every
 ball about a point of `σ = k - 1`; under RH `0 < Re(ρ/n) ≤ 1/2`, so `α` lies in the strip, and `Tk_strip_facts` gives a
 pole there. -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

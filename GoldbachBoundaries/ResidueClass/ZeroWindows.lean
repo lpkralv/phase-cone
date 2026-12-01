@@ -1,10 +1,12 @@
-import GoldbachBoundaries.ResidueClass.Zeros
-import Mathlib.Analysis.Complex.JensenFormula
-import Mathlib.NumberTheory.LSeries.ZetaZeros
+module
+
+public import GoldbachBoundaries.ResidueClass.Zeros
+public import Mathlib.Analysis.Complex.JensenFormula
+public import Mathlib.NumberTheory.LSeries.ZetaZeros
 
 /-! # Finiteness of bounded windows and the Jensen reduction -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Metric Set
 open scoped Topology

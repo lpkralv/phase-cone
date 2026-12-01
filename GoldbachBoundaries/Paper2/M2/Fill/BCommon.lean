@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M2.Rigidity
+module
+
+public import GoldbachBoundaries.Paper2.M2.Rigidity
 
 /-! Filler group B (zero and prime counts) of `Single.lean`: shared helpers.
 
@@ -11,7 +13,7 @@ content without going through the `sorry` skeleton lemmas:
 * `ncard_lineZeros_window_geB`, `ncard_primes_window_geB`: the zero and prime counts.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

@@ -1,6 +1,8 @@
-import GoldbachBoundaries.Phi2.Proof.M3Radial
-import GoldbachBoundaries.Paper2.M1.Fill.sum_zetaMult_window_le
-import GoldbachBoundaries.Paper2.M2.Fill.zetaMult_le_log
+module
+
+public import GoldbachBoundaries.Phi2.Proof.M3Radial
+public import GoldbachBoundaries.Paper2.M1.Fill.sum_zetaMult_window_le
+public import GoldbachBoundaries.Paper2.M2.Fill.zetaMult_le_log
 
 /-! Filler D (zero side): `Aidx_bin_le` (`M4NonCancel.lean`). The map `i ↦ (i : ℂ)` is injective from `A_τ` into the
 zeros, and sends the fibre `Im i ∈ [v, v+1)` into the window `|Im ρ - v| ≤ 1`, which is finite with
@@ -9,7 +11,7 @@ zeros, and sends the fibre `Im i ∈ [v, v+1)` into the window `|Im ρ - v| ≤ 
 ≤ (1 + log(Y+2)/log 3) log(v+3)` for `v ≥ 0`. So the total weight is `≤ K log²(v+3)` (the log² route of the falsity
 reviewers, not the plan's `ncard` route, which gives log³). -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics ComplexConjugate
 

@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Phi2.Defs
+module
+
+public import GoldbachBoundaries.Phi2.Defs
 
 /-!
 ## Junk values (as for `Phi2`)
@@ -7,7 +9,7 @@ import GoldbachBoundaries.Phi2.Defs
 off `σ > r`: continuations are quantified functions that agree with it on `σ > r`.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric
 

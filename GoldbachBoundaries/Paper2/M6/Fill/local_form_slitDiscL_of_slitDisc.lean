@@ -1,6 +1,9 @@
-import GoldbachBoundaries.Paper2.M6.Defs
+module
 
-noncomputable section
+public import GoldbachBoundaries.Paper2.M6.Defs
+import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
+
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

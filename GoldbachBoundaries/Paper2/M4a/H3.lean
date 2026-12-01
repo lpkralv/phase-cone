@@ -1,8 +1,10 @@
-import GoldbachBoundaries.Paper2.M4a.Restrict
-import GoldbachBoundaries.Paper2.M4a.Fill.scaledPinch_facts
-import GoldbachBoundaries.Paper2.M4a.Fill.analyticOnNhd_bracket
-import GoldbachBoundaries.Paper2.M4a.Fill.bracket_meromorphic_of_K4
-import GoldbachBoundaries.Paper2.M4a.Fill.not_eventually_zero_of_eqOn_bracket
+module
+
+public import GoldbachBoundaries.Paper2.M4a.Restrict
+public import GoldbachBoundaries.Paper2.M4a.Fill.scaledPinch_facts
+public import GoldbachBoundaries.Paper2.M4a.Fill.analyticOnNhd_bracket
+public import GoldbachBoundaries.Paper2.M4a.Fill.bracket_meromorphic_of_K4
+public import GoldbachBoundaries.Paper2.M4a.Fill.not_eventually_zero_of_eqOn_bracket
 
 /-!
 # M4a: hypothesis (H3) (`cl:thm:class`, its sufficient conditions; `cl:rem:order` for `k₀`)
@@ -20,7 +22,7 @@ disc (`prop_catalogue_ii_proof`).
   coefficient (`rem_order_coeff_proof`).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

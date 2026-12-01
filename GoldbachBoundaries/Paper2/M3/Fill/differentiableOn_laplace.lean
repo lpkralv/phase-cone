@@ -1,9 +1,11 @@
-import GoldbachBoundaries.Paper2.M3.Fill.LandauCommon
+module
+
+public import GoldbachBoundaries.Paper2.M3.Fill.LandauCommon
 
 /-! Fill of `differentiableOn_laplace` (Paper2/M3/Landau.lean): `LandauFill.hasDerivAt_lapN` with `n = 0`
 (differentiation under the integral, dominated on a ball). -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

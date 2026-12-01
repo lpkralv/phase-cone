@@ -1,8 +1,10 @@
-import GoldbachBoundaries.Paper2.M3.Numerics
-import GoldbachBoundaries.Paper2.M3.Fill.Aconst_terms_le
-import GoldbachBoundaries.Paper2.M3.Fill.exp_neg_one_le_Gamma
-import GoldbachBoundaries.Paper2.M3.Fill.norm_Gamma_sq_le
-import GoldbachBoundaries.Paper2.M3.Fill.sum_weight_le
+module
+
+public import GoldbachBoundaries.Paper2.M3.Numerics
+public import GoldbachBoundaries.Paper2.M3.Fill.Aconst_terms_le
+public import GoldbachBoundaries.Paper2.M3.Fill.exp_neg_one_le_Gamma
+public import GoldbachBoundaries.Paper2.M3.Fill.norm_Gamma_sq_le
+public import GoldbachBoundaries.Paper2.M3.Fill.sum_weight_le
 
 /-!
 # M3: the constant `A` (`nr:lem:A`)
@@ -20,7 +22,7 @@ Then `A ≤ 16πeC₀²`, and `Numerics.lean` gives `0.0728 < 16πeC₀² < 0.07
 `≤` is all the statement needs. The target `lem_A_proof` is at the end of this file (`Real.lean` uses it).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

@@ -1,10 +1,12 @@
-import GoldbachBoundaries.Paper2.M1.Growth
-import GoldbachBoundaries.Paper2.M1.Fill.BCommon
+module
+
+public import GoldbachBoundaries.Paper2.M1.Growth
+public import GoldbachBoundaries.Paper2.M1.Fill.BCommon
 
 /-! Filler group B: `norm_sigmaTail_two_le` (`Growth.lean`). Terms `k ≥ 4` by `norm_sigmaTerm_le` with `d = 1/2`
 (geometric); terms `k = 2, 3` by `‖A(s)‖ ≤ ∑ Λ(m) m^{-(1+4δ)}` on `Re s ≥ 1 + 4δ`. -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

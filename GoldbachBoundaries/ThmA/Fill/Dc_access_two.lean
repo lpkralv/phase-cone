@@ -1,7 +1,9 @@
-import GoldbachBoundaries.ThmA.G18_LocalAccess
-import GoldbachBoundaries.ThmA.Fill.Dc_eq_diag
-import GoldbachBoundaries.ThmA.Fill.cauchyInt
-import GoldbachBoundaries.ThmA.Fill.differentiableOn_intervalIntegral_of_continuousOn
+module
+
+public import GoldbachBoundaries.ThmA.G18_LocalAccess
+public import GoldbachBoundaries.ThmA.Fill.Dc_eq_diag
+public import GoldbachBoundaries.ThmA.Fill.cauchyInt
+public import GoldbachBoundaries.ThmA.Fill.differentiableOn_intervalIntegral_of_continuousOn
 
 /-!
 # Fill: `Dc_access_two` (G19d, `lem:access` (ii),(iii) for `𝒟`)
@@ -16,7 +18,7 @@ that `[t₀ - η, t₀ + η]` lies inside the open interval on the side of `1-b`
 `cauchyInt`.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory
 open scoped Interval

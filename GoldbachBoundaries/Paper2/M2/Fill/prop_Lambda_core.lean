@@ -1,12 +1,14 @@
-import GoldbachBoundaries.Paper2.M2.Far
-import GoldbachBoundaries.Paper2.M2.Fill.SH_finite_ncard_le
-import GoldbachBoundaries.Paper2.M2.Fill.nearBad_finite_ncard_le
-import GoldbachBoundaries.Paper2.M2.Fill.pairSum_ne_zero_of_not_nearBad
-import GoldbachBoundaries.Paper2.M2.Fill.eventually_nearBad_small
+module
+
+public import GoldbachBoundaries.Paper2.M2.Far
+public import GoldbachBoundaries.Paper2.M2.Fill.SH_finite_ncard_le
+public import GoldbachBoundaries.Paper2.M2.Fill.nearBad_finite_ncard_le
+public import GoldbachBoundaries.Paper2.M2.Fill.pairSum_ne_zero_of_not_nearBad
+public import GoldbachBoundaries.Paper2.M2.Fill.eventually_nearBad_small
 
 /-! Filler group F: `prop_Lambda_core` (`Lambda.lean`). -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

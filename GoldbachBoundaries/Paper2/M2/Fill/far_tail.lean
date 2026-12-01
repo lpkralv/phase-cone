@@ -1,10 +1,12 @@
-import GoldbachBoundaries.Paper2.M2.LW
-import GoldbachBoundaries.Paper2.M2.Fill.norm_far_term_le
-import GoldbachBoundaries.Paper2.M2.Fill.ncard_far_shell_le
-import GoldbachBoundaries.Paper2.M2.Fill.summable_tsum_le_of_shells
-import GoldbachBoundaries.Paper2.M2.Fill.far_tail_numeric
+module
 
-noncomputable section
+public import GoldbachBoundaries.Paper2.M2.LW
+public import GoldbachBoundaries.Paper2.M2.Fill.norm_far_term_le
+public import GoldbachBoundaries.Paper2.M2.Fill.ncard_far_shell_le
+public import GoldbachBoundaries.Paper2.M2.Fill.summable_tsum_le_of_shells
+public import GoldbachBoundaries.Paper2.M2.Fill.far_tail_numeric
+
+public noncomputable section
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 namespace GoldbachBoundaries.Paper2.M2
 open GoldbachBoundaries GoldbachBoundaries.Paper2 GoldbachBoundaries.Paper2.M1

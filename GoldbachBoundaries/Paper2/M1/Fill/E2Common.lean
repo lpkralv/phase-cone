@@ -1,8 +1,10 @@
-import GoldbachBoundaries.Paper2.M1.Cont
-import GoldbachBoundaries.Paper2.M1.Fill.half_le_Binf
-import GoldbachBoundaries.Paper2.M1.Fill.poleSetQ_re_bounds
+module
 
-noncomputable section
+public import GoldbachBoundaries.Paper2.M1.Cont
+public import GoldbachBoundaries.Paper2.M1.Fill.half_le_Binf
+public import GoldbachBoundaries.Paper2.M1.Fill.poleSetQ_re_bounds
+
+public noncomputable section
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 namespace GoldbachBoundaries.Paper2.M1
 open GoldbachBoundaries GoldbachBoundaries.Paper2

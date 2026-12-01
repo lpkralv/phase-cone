@@ -1,5 +1,7 @@
-import GoldbachBoundaries.ThmA.G18_LocalAccess
-import GoldbachBoundaries.ThmA.Fill.CCommon
+module
+
+public import GoldbachBoundaries.ThmA.G18_LocalAccess
+public import GoldbachBoundaries.ThmA.Fill.CCommon
 
 /-!
 # Fill: G18b `cauchyEnd` (Cauchy-kernel endpoint singularity)
@@ -9,7 +11,7 @@ import GoldbachBoundaries.ThmA.Fill.CCommon
 `ε` (G15a, `GroupC.differentiableOn_int_segR` with `φ(ε,w) = f'(w)`).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory
 open scoped Interval

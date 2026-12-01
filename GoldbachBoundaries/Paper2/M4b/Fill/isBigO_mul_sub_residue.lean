@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M4b.Fill.BCommon
+module
+
+public import GoldbachBoundaries.Paper2.M4b.Fill.BCommon
 
 /-!
 # Fill: `isBigO_mul_sub_residue`
@@ -9,7 +11,7 @@ import GoldbachBoundaries.Paper2.M4b.Fill.BCommon
 (`isBigO_mul_sub_of_numerator`).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 

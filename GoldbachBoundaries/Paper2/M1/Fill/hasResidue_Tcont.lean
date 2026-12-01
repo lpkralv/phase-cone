@@ -1,12 +1,14 @@
-import GoldbachBoundaries.Paper2.M1.Residue
-import GoldbachBoundaries.Paper2.M1.Fill.T_differentiableOn
-import GoldbachBoundaries.Paper2.M1.Fill.Tc_indep
-import GoldbachBoundaries.Paper2.M1.Fill.exists_adm_reg
-import GoldbachBoundaries.Paper2.M1.Fill.finsum_nu_eq_pairSum
-import GoldbachBoundaries.Paper2.M1.Fill.hasResidue_Tc
-import GoldbachBoundaries.Paper2.M1.Fill.isOpen_RegC
-import GoldbachBoundaries.Paper2.M1.Fill.pinch_locallyFinite
-import GoldbachBoundaries.Paper2.M1.Fill.poleSetQ_re_bounds
+module
+
+public import GoldbachBoundaries.Paper2.M1.Residue
+public import GoldbachBoundaries.Paper2.M1.Fill.T_differentiableOn
+public import GoldbachBoundaries.Paper2.M1.Fill.Tc_indep
+public import GoldbachBoundaries.Paper2.M1.Fill.exists_adm_reg
+public import GoldbachBoundaries.Paper2.M1.Fill.finsum_nu_eq_pairSum
+public import GoldbachBoundaries.Paper2.M1.Fill.hasResidue_Tc
+public import GoldbachBoundaries.Paper2.M1.Fill.isOpen_RegC
+public import GoldbachBoundaries.Paper2.M1.Fill.pinch_locallyFinite
+public import GoldbachBoundaries.Paper2.M1.Fill.poleSetQ_re_bounds
 
 /-!
 # Fill: `hasResidue_Tcont`
@@ -18,7 +20,7 @@ holomorphic at `s₀` (`Re s₀ > 2`, `T_differentiableOn`), and there is no pai
 are `0`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

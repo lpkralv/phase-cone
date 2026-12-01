@@ -1,7 +1,9 @@
-import GoldbachBoundaries.Phi2HInf.Proof.M1Regularization
-import GoldbachBoundaries.Phi2.Fill.finite_exceptional
+module
 
-noncomputable section
+public import GoldbachBoundaries.Phi2HInf.Proof.M1Regularization
+public import GoldbachBoundaries.Phi2.Fill.finite_exceptional
+
+public noncomputable section
 open Complex Filter Topology Set Metric ComplexConjugate
 namespace GoldbachBoundaries.Phi2HInf
 open GoldbachBoundaries Paper2 Phi2Proof

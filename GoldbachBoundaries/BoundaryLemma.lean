@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Defs
+module
+
+public import GoldbachBoundaries.Defs
 
 /-!
 # The abstract natural-boundary lemma (GAP-ANALYSIS G12)
@@ -19,6 +21,8 @@ Only `IsOpen U` and the accumulation hypothesis are used. Meromorphy of `F` on `
 The variant `noMeromorphicExtensionAt_of_poles_accumulate'` carries those hypotheses anyway, in the
 form the paper states the lemma.
 -/
+
+public section
 
 open Complex Filter Topology Set Metric
 

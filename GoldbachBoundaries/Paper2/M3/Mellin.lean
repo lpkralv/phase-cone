@@ -1,12 +1,14 @@
-import GoldbachBoundaries.Paper2.M3.Landau
-import GoldbachBoundaries.Paper2.M3.Fill.Gamma_mul_Qcont_eq_of_mem
-import GoldbachBoundaries.Paper2.M3.Fill.Rcoef_eq_zero_of_mem_mellinConvSet
-import GoldbachBoundaries.Paper2.M3.Fill.exists_differentiableOn_balls
-import GoldbachBoundaries.Paper2.M3.Fill.integrableOn_hErr_mul_cpow_of_mem
-import GoldbachBoundaries.Paper2.M3.Fill.laplaceConvSet_phiH
-import GoldbachBoundaries.Paper2.M3.Fill.laplace_phiH_eq_Mcal
-import GoldbachBoundaries.Paper2.M3.Fill.measurable_phiH
-import GoldbachBoundaries.Paper2.M3.Fill.mem_mellinConvSet_of_differentiableOn_balls
+module
+
+public import GoldbachBoundaries.Paper2.M3.Landau
+public import GoldbachBoundaries.Paper2.M3.Fill.Gamma_mul_Qcont_eq_of_mem
+public import GoldbachBoundaries.Paper2.M3.Fill.Rcoef_eq_zero_of_mem_mellinConvSet
+public import GoldbachBoundaries.Paper2.M3.Fill.exists_differentiableOn_balls
+public import GoldbachBoundaries.Paper2.M3.Fill.integrableOn_hErr_mul_cpow_of_mem
+public import GoldbachBoundaries.Paper2.M3.Fill.laplaceConvSet_phiH
+public import GoldbachBoundaries.Paper2.M3.Fill.laplace_phiH_eq_Mcal
+public import GoldbachBoundaries.Paper2.M3.Fill.measurable_phiH
+public import GoldbachBoundaries.Paper2.M3.Fill.mem_mellinConvSet_of_differentiableOn_balls
 
 /-!
 # M3: the abscissa of `𝓜` (Steps 2-4 of `nr:thm:test`, `nr:rem:classical`(ii))
@@ -29,7 +31,7 @@ The general lemma `exists_differentiableOn_balls` (removable singularities on di
 first result in both `Test.lean` and `Classical.lean`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

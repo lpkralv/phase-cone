@@ -1,10 +1,12 @@
-import GoldbachBoundaries.Phi2.Proof.M3Radial
+module
+
+public import GoldbachBoundaries.Phi2.Proof.M3Radial
 
 /-! Filler D (zero side): `pairAtom_neg` (`M4NonCancel.lean`). Conjugation `(ρ, ρ') ↦ (ρ̄, ρ̄')` is a bijection
 `pairIdx τ ≃ pairIdx (-τ)` (`conj (1 + iτ) = 1 - iτ`), and `zeroCoef ρ̄ = conj (zeroCoef ρ)` at a zero
 (`zetaMult_conj`, `Complex.Gamma_conj`). Then `Equiv.tsum_eq` and `Complex.conj_tsum`. -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics ComplexConjugate
 

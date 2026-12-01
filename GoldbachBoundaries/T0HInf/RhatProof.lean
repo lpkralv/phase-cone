@@ -1,9 +1,11 @@
-import GoldbachBoundaries.T0HInf.PrimeMellin
-import GoldbachBoundaries.T0HInf.ZeroMellin
-import GoldbachBoundaries.T0HInf.Catalogue
+module
+
+public import GoldbachBoundaries.T0HInf.PrimeMellin
+public import GoldbachBoundaries.T0HInf.ZeroMellin
+public import GoldbachBoundaries.T0HInf.Catalogue
 
 /-! The finite-interval remainder has a meromorphic transform on Re z > 0. -/
-noncomputable section
+public noncomputable section
 open Complex Filter Topology Set Metric MeasureTheory
 namespace GoldbachBoundaries.T0HInf
 open GoldbachBoundaries Paper2

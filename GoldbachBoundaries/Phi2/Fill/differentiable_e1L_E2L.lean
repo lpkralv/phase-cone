@@ -1,8 +1,10 @@
-import GoldbachBoundaries.Phi2.Fill.ACommon
+module
+
+public import GoldbachBoundaries.Phi2.Fill.ACommon
 
 /-! Filler A: `differentiable_e1L_E2L` (M1). Proof in `Phi2/Fill/ACommon.lean` (`FillA.differentiable_e1L'`, `differentiable_E2L'`, ports of `TIdentity.differentiable_e1`, `differentiable_E2`). -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 

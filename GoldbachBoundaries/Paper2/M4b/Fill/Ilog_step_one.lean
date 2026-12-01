@@ -1,5 +1,7 @@
-import GoldbachBoundaries.Paper2.M4b.Fill.BShiftCommon
-import GoldbachBoundaries.Paper2.M4b.Fill.isBigO_mul_sub_residue
+module
+
+public import GoldbachBoundaries.Paper2.M4b.Fill.BShiftCommon
+public import GoldbachBoundaries.Paper2.M4b.Fill.isBigO_mul_sub_residue
 
 /-!
 # Fill: `Ilog_step_one`
@@ -10,7 +12,7 @@ residue `Rcoef 1 = 1` at `1`, M1) and `g z = k(z,s)Q(L(s)-z)`, holomorphic on th
 `{0 < Re z, 1 < Re(L(s) - z)}` containing `1`, hence analytic at `1`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 

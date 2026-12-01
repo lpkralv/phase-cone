@@ -1,8 +1,10 @@
-import GoldbachBoundaries.Paper2.M2.LW
-import GoldbachBoundaries.Paper2.M2.Fill.ncard_far_shell_le
-import GoldbachBoundaries.Paper2.M2.Fill.far_tail
+module
 
-noncomputable section
+public import GoldbachBoundaries.Paper2.M2.LW
+public import GoldbachBoundaries.Paper2.M2.Fill.ncard_far_shell_le
+public import GoldbachBoundaries.Paper2.M2.Fill.far_tail
+
+public noncomputable section
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 namespace GoldbachBoundaries.Paper2.M2
 open GoldbachBoundaries GoldbachBoundaries.Paper2 GoldbachBoundaries.Paper2.M1

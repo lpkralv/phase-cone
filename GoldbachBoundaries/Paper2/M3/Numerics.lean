@@ -1,6 +1,8 @@
-import GoldbachBoundaries.Paper2.M3.Zeros
-import GoldbachBoundaries.Paper2.M3.Fill.eulerMascheroni_bounds
-import GoldbachBoundaries.Paper2.M3.Fill.log_pi_bounds
+module
+
+public import GoldbachBoundaries.Paper2.M3.Zeros
+public import GoldbachBoundaries.Paper2.M3.Fill.eulerMascheroni_bounds
+public import GoldbachBoundaries.Paper2.M3.Fill.log_pi_bounds
 
 /-!
 # M3: the constant `16πeC₀²` of `nr:lem:A`
@@ -19,7 +21,7 @@ imports LeanCert's `interval_decide` (whose certificate checks may use `native_d
 filler copies its argument instead (it needs only Mathlib's `log 2` bounds).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

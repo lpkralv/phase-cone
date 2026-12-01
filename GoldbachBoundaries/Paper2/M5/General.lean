@@ -1,8 +1,10 @@
-import GoldbachBoundaries.Paper2.M5.Defs
-import GoldbachBoundaries.Paper2.M5.Fill.poleSetQ_re_cases
-import GoldbachBoundaries.Paper2.M5.Fill.eqOn_HH_of_eqOn_open
-import GoldbachBoundaries.Paper2.M5.Fill.order_residue_add_analyticAt
-import GoldbachBoundaries.Paper2.M5.Fill.order_residue_of_codiscrete_line
+module
+
+public import GoldbachBoundaries.Paper2.M5.Defs
+public import GoldbachBoundaries.Paper2.M5.Fill.poleSetQ_re_cases
+public import GoldbachBoundaries.Paper2.M5.Fill.eqOn_HH_of_eqOn_open
+public import GoldbachBoundaries.Paper2.M5.Fill.order_residue_add_analyticAt
+public import GoldbachBoundaries.Paper2.M5.Fill.order_residue_of_codiscrete_line
 
 /-!
 # M5: general lemmas shared by Theorems G and F
@@ -22,7 +24,7 @@ Four lemmas used by both halves of M5:
   sentence of (iv)).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

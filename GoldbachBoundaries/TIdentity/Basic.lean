@@ -1,10 +1,12 @@
-import GoldbachBoundaries.Defs
-import GoldbachBoundaries.ResidueAPI
-import GoldbachBoundaries.LogDerivZeta
-import GoldbachBoundaries.SigmaMeromorphic
-import GoldbachBoundaries.SigmaFinite
-import PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Gamma.IntegralBounds
-import PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Gamma.GammaStirlingAux
+module
+
+public import GoldbachBoundaries.Defs
+public import GoldbachBoundaries.ResidueAPI
+public import GoldbachBoundaries.LogDerivZeta
+public import GoldbachBoundaries.SigmaMeromorphic
+public import GoldbachBoundaries.SigmaFinite
+public import PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Gamma.IntegralBounds
+public import PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Gamma.GammaStirlingAux
 
 /-!
 * `Basic.lean` (this file): the definitions, G6, G8a, and helpers shared by several lemma files.
@@ -46,7 +48,7 @@ it). `Qcont` (`SigmaMeromorphic.lean`) is a plain `tsum`, junk at its poles; no 
 evaluates it at a pole except inside an integral over a line that avoids `Σ`.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 open scoped Interval

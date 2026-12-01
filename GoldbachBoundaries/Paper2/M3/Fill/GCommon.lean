@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M3.Defs
+module
+
+public import GoldbachBoundaries.Paper2.M3.Defs
 
 /-!
 # M3 fill, group G (residue cancellations): shared helpers
@@ -13,7 +15,7 @@ import GoldbachBoundaries.Paper2.M3.Defs
   its residue is `0`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

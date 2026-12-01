@@ -1,8 +1,10 @@
-import GoldbachBoundaries.ResidueClass.BinaryBoundary
+module
+
+public import GoldbachBoundaries.ResidueClass.BinaryBoundary
 
 /-! # Reduction of the higher residue-class series to the binary continuation -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Set MeasureTheory Topology
 
@@ -77,9 +79,9 @@ private theorem higherTail_bound (hGRH : GRH q) (hZ3 : Paper2.Z3)
         have hj : (3 : ℝ) ≤ j := by exact_mod_cast hj₃
         linarith)) (by dsimp [M]; positivity)
 
-private def binaryFactor (q r : ℕ) : ℂ := (r.choose 2 : ℂ) * principalWeight q ^ (r - 2)
-private def linearFactor (q r : ℕ) : ℂ := ((r : ℂ) - 2 * (r.choose 2 : ℂ)) * principalWeight q ^ (r - 1)
-private def constantFactor (q r : ℕ) : ℂ := (1 - (r : ℂ) + (r.choose 2 : ℂ)) * principalWeight q ^ r
+def binaryFactor (q r : ℕ) : ℂ := (r.choose 2 : ℂ) * principalWeight q ^ (r - 2)
+def linearFactor (q r : ℕ) : ℂ := ((r : ℂ) - 2 * (r.choose 2 : ℂ)) * principalWeight q ^ (r - 1)
+def constantFactor (q r : ℕ) : ℂ := (1 - (r : ℂ) + (r.choose 2 : ℂ)) * principalWeight q ^ r
 
 omit [NeZero q] in
 private theorem higherTail_split {r : ℕ} (hr : 2 ≤ r) (x : ℝ) :
@@ -114,7 +116,7 @@ private def higherRemainderWith (q r : ℕ) (M : ℂ → ℂ) (s : ℂ) : ℂ :=
   M s + tailMellin q r s - binaryFactor q r * tailMellin q 2 (s - r + 2) -
     linearFactor q r * tailMellin q 1 (s - r + 1)
 
-private def higherRemainder (q r : ℕ) (s : ℂ) : ℂ :=
+def higherRemainder (q r : ℕ) (s : ℂ) : ℂ :=
   (∫ x in Ioc (0 : ℝ) 1, higherTail q r x * (x : ℂ) ^ (s - 1)) +
     tailMellin q r s - binaryFactor q r * tailMellin q 2 (s - r + 2) -
       linearFactor q r * tailMellin q 1 (s - r + 1)
@@ -215,14 +217,14 @@ theorem Gamma_mul_PhiR_eq (hGRH : GRH q) (hZ3 : Paper2.Z3) (hLocal : LogDerivPri
   exact Gamma_mul_PhiR_eq_of_integrable_tail hr hs
     (Phi2Proof.C_integrableOn_mellin (higherTail_meas q r) hC (s := s) (by linarith))
 
-private def higherCoefficient (q r : ℕ) (s : ℂ) : ℂ :=
+def higherCoefficient (q r : ℕ) (s : ℂ) : ℂ :=
   (Gamma s)⁻¹ * (binaryFactor q r * Gamma (s - r + 2))
 
 private def higherCorrectionWith (q r : ℕ) [NeZero q] (M : ℂ → ℂ) (s : ℂ) : ℂ :=
   (Gamma s)⁻¹ * (linearFactor q r * (Gamma (s - r + 1) * D q (s - r + 1)) +
     constantFactor q r / (s - r) + higherRemainderWith q r M s)
 
-private def higherCorrection (q r : ℕ) [NeZero q] (s : ℂ) : ℂ :=
+def higherCorrection (q r : ℕ) [NeZero q] (s : ℂ) : ℂ :=
   (Gamma s)⁻¹ * (linearFactor q r * (Gamma (s - r + 1) * D q (s - r + 1)) +
     constantFactor q r / (s - r) + higherRemainder q r s)
 

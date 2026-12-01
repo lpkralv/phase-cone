@@ -1,14 +1,16 @@
-import GoldbachBoundaries.Paper2.M1.Growth
-import GoldbachBoundaries.Paper2.M1.Fill.BCommon
-import GoldbachBoundaries.Paper2.M1.Fill.half_le_Binf
-import GoldbachBoundaries.Paper2.M1.Fill.norm_negLogDerivZeta_le_strip
-import GoldbachBoundaries.Paper2.M1.Fill.norm_sigmaTail_two_le
-import GoldbachBoundaries.Paper2.M1.Fill.not_mem_poleSetQ_of_goodHeight
+module
+
+public import GoldbachBoundaries.Paper2.M1.Growth
+public import GoldbachBoundaries.Paper2.M1.Fill.BCommon
+public import GoldbachBoundaries.Paper2.M1.Fill.half_le_Binf
+public import GoldbachBoundaries.Paper2.M1.Fill.norm_negLogDerivZeta_le_strip
+public import GoldbachBoundaries.Paper2.M1.Fill.norm_sigmaTail_two_le
+public import GoldbachBoundaries.Paper2.M1.Fill.not_mem_poleSetQ_of_goodHeight
 
 /-! Filler group B: `norm_Qcont_le_growth` (`Growth.lean`). `Qcont = A + ∑_{k ≥ 2} μ(k) A(k ·)`; the strip bound
 for `A` on `Re w ≤ 2`, `‖A(w)‖ ≤ vmConst` on `Re w ≥ 2`, the bounded tail, and `log |Im w| ≥ log 2 > 0`. -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

@@ -1,5 +1,7 @@
-import GoldbachBoundaries.PhiR.Defs
-import GoldbachBoundaries.Phi2.Proof.Defs
+module
+
+public import GoldbachBoundaries.PhiR.Defs
+public import GoldbachBoundaries.Phi2.Proof.Defs
 
 /-!
 Junk values: Bochner integrals are `0` when not integrable, `x/0 = 0`, `Γ` is junk at its poles. Every lemma that
@@ -7,7 +9,7 @@ evaluates these at a point states (or its hypotheses imply) integrability there;
 `s = r-1, r-2, …`) and of `1/(s-r)` are where `PhiRc` is a meromorphic, not a pointwise, object.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory
 

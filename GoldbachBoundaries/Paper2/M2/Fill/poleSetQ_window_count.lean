@@ -1,8 +1,10 @@
-import GoldbachBoundaries.Paper2.M2.Defs
-import GoldbachBoundaries.Paper2.M2.Fill.ncard_zeros_im_Icc_le
-import GoldbachBoundaries.Paper2.M2.Fill.ACommon
+module
 
-noncomputable section
+public import GoldbachBoundaries.Paper2.M2.Defs
+public import GoldbachBoundaries.Paper2.M2.Fill.ncard_zeros_im_Icc_le
+public import GoldbachBoundaries.Paper2.M2.Fill.ACommon
+
+public noncomputable section
 open Complex Set
 namespace GoldbachBoundaries.Paper2.M2
 open GoldbachBoundaries GoldbachBoundaries.Paper2 GoldbachBoundaries.Paper2.M1

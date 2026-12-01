@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M5.Fill.F3Common
+module
+
+public import GoldbachBoundaries.Paper2.M5.Fill.F3Common
 
 /-!
 # Fill, group F3: `CH_eq_tsum_limTerm`
@@ -9,7 +11,7 @@ index type of `CHterm` to the zeros is injective (`ρ' = s₀ - ρ`), and `limTe
 (`Function.Injective.tsum_eq`, `Function.Injective.summable_iff`).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

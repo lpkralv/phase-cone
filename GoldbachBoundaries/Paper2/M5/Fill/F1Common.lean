@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M5.Tk
+module
+
+public import GoldbachBoundaries.Paper2.M5.Tk
 
 /-!
 # Filler F1: shared lemmas for Theorem F(i) (`FilterI.lean`) and `T₀ = D_{H₀}`
@@ -17,7 +19,7 @@ Real proofs of the six F1 targets (`analyticAt_Afun`, `norm_gA_le`, `differentia
   compactness near the real axis).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

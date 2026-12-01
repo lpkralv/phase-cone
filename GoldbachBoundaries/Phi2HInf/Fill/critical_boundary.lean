@@ -1,8 +1,10 @@
-import GoldbachBoundaries.Phi2HInf.Proof.M4Critical
-import GoldbachBoundaries.Phi2.Proof.M5Boundary
+module
+
+public import GoldbachBoundaries.Phi2HInf.Proof.M4Critical
+public import GoldbachBoundaries.Phi2.Proof.M5Boundary
 
 /-! Restricted-family versions of the RH-free density assembly and line-blowup argument. -/
-noncomputable section
+public noncomputable section
 open Complex Filter Topology Set Metric
 namespace GoldbachBoundaries.Phi2HInf
 open GoldbachBoundaries Paper2 Phi2Proof

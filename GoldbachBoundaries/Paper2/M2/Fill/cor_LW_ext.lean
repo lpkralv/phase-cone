@@ -1,7 +1,9 @@
-import GoldbachBoundaries.Paper2.M2.Single
-import GoldbachBoundaries.Paper2.M2.Fill.eventuallyEq_codiscreteWithin_of_nhdsNE
-import GoldbachBoundaries.Paper2.M2.Fill.exists_imagAxis_mem
-import GoldbachBoundaries.Paper2.M2.Fill.singleRep_points_infinite
+module
+
+public import GoldbachBoundaries.Paper2.M2.Single
+public import GoldbachBoundaries.Paper2.M2.Fill.eventuallyEq_codiscreteWithin_of_nhdsNE
+public import GoldbachBoundaries.Paper2.M2.Fill.exists_imagAxis_mem
+public import GoldbachBoundaries.Paper2.M2.Fill.singleRep_points_infinite
 
 /-!
 # Filler (Group D): `cor_LW_ext` (part 2 of `nr:cor:LW`)
@@ -11,7 +13,7 @@ near `2`, hence off a discrete subset of `{Re z > 0}` (identity theorem), and `W
 a meromorphic extension of `Qcont` across `iy`, which `noMeromorphicExtensionAt_Qcont` forbids.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

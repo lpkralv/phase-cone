@@ -1,11 +1,13 @@
-import GoldbachBoundaries.PhiR.UnsubtractedRealLimit
-import GoldbachBoundaries.Paper2.M1.Fill.sum_zetaMult_window_le
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Analysis.Complex.ExponentialBounds
+module
+
+public import GoldbachBoundaries.PhiR.UnsubtractedRealLimit
+public import GoldbachBoundaries.Paper2.M1.Fill.sum_zetaMult_window_le
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.Complex.ExponentialBounds
 
 /-! # The sign of the unsubtracted real-point limit -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Filter Set Topology ComplexConjugate
 

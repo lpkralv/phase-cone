@@ -1,6 +1,8 @@
-import GoldbachBoundaries.Paper2.M2.Defs
+module
 
-noncomputable section
+public import GoldbachBoundaries.Paper2.M2.Defs
+
+public noncomputable section
 open Complex Set
 namespace GoldbachBoundaries.Paper2.M2
 open GoldbachBoundaries GoldbachBoundaries.Paper2 GoldbachBoundaries.Paper2.M1

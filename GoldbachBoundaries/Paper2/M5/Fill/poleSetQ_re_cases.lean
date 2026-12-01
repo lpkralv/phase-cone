@@ -1,8 +1,10 @@
-import GoldbachBoundaries.Paper2.M5.Defs
+module
+
+public import GoldbachBoundaries.Paper2.M5.Defs
 
 /-! Filler group Q: `poleSetQ_re_cases` (`General.lean`). -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

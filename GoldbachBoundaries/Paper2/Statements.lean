@@ -1,12 +1,14 @@
-import GoldbachBoundaries.Paper2.Defs
-import GoldbachBoundaries.Statements
-import GoldbachBoundaries.Paper2.M1.Skeleton
-import GoldbachBoundaries.Paper2.M2.Skeleton
-import GoldbachBoundaries.Paper2.M3.Skeleton
-import GoldbachBoundaries.Paper2.M4a.Skeleton
-import GoldbachBoundaries.Paper2.M4b.Skeleton
-import GoldbachBoundaries.Paper2.M5.Skeleton
-import GoldbachBoundaries.Paper2.M6.Skeleton
+module
+
+public import GoldbachBoundaries.Paper2.Defs
+public import GoldbachBoundaries.Statements
+public import GoldbachBoundaries.Paper2.M1.Skeleton
+public import GoldbachBoundaries.Paper2.M2.Skeleton
+public import GoldbachBoundaries.Paper2.M3.Skeleton
+public import GoldbachBoundaries.Paper2.M4a.Skeleton
+public import GoldbachBoundaries.Paper2.M4b.Skeleton
+public import GoldbachBoundaries.Paper2.M5.Skeleton
+public import GoldbachBoundaries.Paper2.M6.Skeleton
 
 /-!
 Reading guide:
@@ -29,7 +31,7 @@ Statements proved from sorried parts (their own proofs are real): `intro_thm_A`,
 `rem_order_kr_model`.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

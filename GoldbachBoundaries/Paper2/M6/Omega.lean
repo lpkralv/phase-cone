@@ -1,12 +1,14 @@
-import GoldbachBoundaries.Paper2.M6.Defs
-import GoldbachBoundaries.Paper2.M6.Fill.OmegaP_subset
-import GoldbachBoundaries.Paper2.M6.Fill.halfPlane_one_subset_OmegaP
-import GoldbachBoundaries.Paper2.M6.Fill.add_real_mem_OmegaP
-import GoldbachBoundaries.Paper2.M6.Fill.conj_mem_OmegaP
-import GoldbachBoundaries.Paper2.M6.Fill.isOpen_OmegaP
-import GoldbachBoundaries.Paper2.M6.Fill.isPathConnected_OmegaP
-import GoldbachBoundaries.Paper2.M6.Fill.contractibleSpace_OmegaP
-import GoldbachBoundaries.Paper2.M6.Fill.eqOn_OmegaP_of_eqOn_halfPlane_one
+module
+
+public import GoldbachBoundaries.Paper2.M6.Defs
+public import GoldbachBoundaries.Paper2.M6.Fill.OmegaP_subset
+public import GoldbachBoundaries.Paper2.M6.Fill.halfPlane_one_subset_OmegaP
+public import GoldbachBoundaries.Paper2.M6.Fill.add_real_mem_OmegaP
+public import GoldbachBoundaries.Paper2.M6.Fill.conj_mem_OmegaP
+public import GoldbachBoundaries.Paper2.M6.Fill.isOpen_OmegaP
+public import GoldbachBoundaries.Paper2.M6.Fill.isPathConnected_OmegaP
+public import GoldbachBoundaries.Paper2.M6.Fill.contractibleSpace_OmegaP
+public import GoldbachBoundaries.Paper2.M6.Fill.eqOn_OmegaP_of_eqOn_halfPlane_one
 
 /-!
 # M6: the region `Ω` (`cl:lem:P`(i))
@@ -26,7 +28,7 @@ None of this uses RH: the statement carries it by choice 1 (RH throughout Sectio
 (`eqOn_OmegaP_of_eqOn_halfPlane_one`) and the conjugation symmetry of `Ω` are used by `cl:lem:P`(ii).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

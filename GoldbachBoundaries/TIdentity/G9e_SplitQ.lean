@@ -1,10 +1,12 @@
-import GoldbachBoundaries.TIdentity.G9b_MellinFw
+module
+
+public import GoldbachBoundaries.TIdentity.G9b_MellinFw
 
 /-!
 Uses `mellin_Fw` (G9b).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 open scoped Interval

@@ -1,6 +1,8 @@
-import GoldbachBoundaries.Paper2.M3.Test
-import GoldbachBoundaries.Paper2.M3.Fill.hasResidue_Mform_Tcont_two_Bsup
-import GoldbachBoundaries.Paper2.M3.Fill.order_Mform_Tcont_nonneg
+module
+
+public import GoldbachBoundaries.Paper2.M3.Test
+public import GoldbachBoundaries.Paper2.M3.Fill.hasResidue_Mform_Tcont_two_Bsup
+public import GoldbachBoundaries.Paper2.M3.Fill.order_Mform_Tcont_nonneg
 
 /-!
 # M3: the abscissa of `𝓜` (`nr:rem:classical` (ii), (iii))
@@ -16,7 +18,7 @@ bracket). Landau (`mem_mellinConvSet_of_differentiableOn_balls` with `a = 2B`) g
 `rem_classical_iii_proof` is in `Skeleton.lean`; `rem_classical_ii_proof` is at the end of this file.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

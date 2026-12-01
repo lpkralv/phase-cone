@@ -1,5 +1,7 @@
-import GoldbachBoundaries.Paper2.M2.Lambda
-import GoldbachBoundaries.Paper2.M2.Fill.Binf_eq_half_of_Hinf
+module
+
+public import GoldbachBoundaries.Paper2.M2.Lambda
+public import GoldbachBoundaries.Paper2.M2.Fill.Binf_eq_half_of_Hinf
 
 /-!
 # M2: `(H_∞)` and the number `B_∞` (input of `nr:thm:boundary`)
@@ -14,7 +16,7 @@ suprema) it needs `B_∞ ≥ 1/2`, i.e. (Z1) (`half_le_Binf`).
 file imports it.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

@@ -1,6 +1,11 @@
-import GoldbachBoundaries.ThmA.G15_Kernel
-import GoldbachBoundaries.ThmA.Fill.Qcont_pole_split
-import GoldbachBoundaries.ThmA.Fill.exists_Eaux
+module
+
+public import GoldbachBoundaries.ThmA.G15_Kernel
+public import GoldbachBoundaries.ThmA.Fill.Qcont_pole_split
+public import GoldbachBoundaries.ThmA.Fill.exists_Eaux
+import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
+
+public section
 
 set_option maxHeartbeats 1000000
 noncomputable section

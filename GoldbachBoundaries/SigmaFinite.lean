@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Defs
+module
+
+public import GoldbachBoundaries.Defs
 
 /-!
 Under RH:
@@ -15,7 +17,7 @@ Under RH:
 under another name.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric
 

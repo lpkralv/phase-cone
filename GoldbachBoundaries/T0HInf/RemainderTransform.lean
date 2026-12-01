@@ -1,8 +1,10 @@
-import GoldbachBoundaries.T0HInf.ExplicitFormula
-import GoldbachBoundaries.T0HInf.Catalogue
-import GoldbachBoundaries.T0HInf.RhatProof
+module
 
-noncomputable section
+public import GoldbachBoundaries.T0HInf.ExplicitFormula
+public import GoldbachBoundaries.T0HInf.Catalogue
+public import GoldbachBoundaries.T0HInf.RhatProof
+
+public noncomputable section
 open Complex Filter Topology Set Metric MeasureTheory
 namespace GoldbachBoundaries.T0HInf
 open GoldbachBoundaries Paper2

@@ -1,5 +1,7 @@
-import GoldbachBoundaries.Paper2.M3.Landau
-import GoldbachBoundaries.Paper2.M3.Fill.integrableOn_hErr_mul_cpow_of_mem
+module
+
+public import GoldbachBoundaries.Paper2.M3.Landau
+public import GoldbachBoundaries.Paper2.M3.Fill.integrableOn_hErr_mul_cpow_of_mem
 
 /-!
 # Fill: shared helpers for filler group F
@@ -9,7 +11,7 @@ import GoldbachBoundaries.Paper2.M3.Fill.integrableOn_hErr_mul_cpow_of_mem
 * `differentiableOn_m1_of_mem`: for `x ∈ mellinConvSet`, paper 1's `m₁` is holomorphic on `Re z > x/2`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

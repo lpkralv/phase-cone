@@ -1,11 +1,13 @@
-import GoldbachBoundaries.Defs
-import GoldbachBoundaries.ZetaRealNonvanishing
-import GoldbachBoundaries.SigmaFinite
-import GoldbachBoundaries.SigmaMeromorphic
-import GoldbachBoundaries.TIdentity.Assembly
-import GoldbachBoundaries.Density
-import GoldbachBoundaries.TBoundary
-import GoldbachBoundaries.ThmA.Skeleton
+module
+
+public import GoldbachBoundaries.Defs
+public import GoldbachBoundaries.ZetaRealNonvanishing
+public import GoldbachBoundaries.SigmaFinite
+public import GoldbachBoundaries.SigmaMeromorphic
+public import GoldbachBoundaries.TIdentity.Assembly
+public import GoldbachBoundaries.Density
+public import GoldbachBoundaries.TBoundary
+public import GoldbachBoundaries.ThmA.Skeleton
 
 /-!
 Each main result of the paper is stated here as a Lean `theorem`, under the
@@ -28,7 +30,7 @@ Reading guide for the reviewer:
   (one-line) proof.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric
 

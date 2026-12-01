@@ -1,8 +1,10 @@
-import GoldbachBoundaries.Paper2.M2.Fill.BCommon
+module
+
+public import GoldbachBoundaries.Paper2.M2.Fill.BCommon
 
 /-! Filler group B: `Nzero_le_mul_log` (`Single.lean`). The proof is `Nzero_le_mul_logB` in `Fill/BCommon.lean`. -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

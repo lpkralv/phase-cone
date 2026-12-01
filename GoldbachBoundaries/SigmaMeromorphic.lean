@@ -1,8 +1,10 @@
-import GoldbachBoundaries.Defs
-import GoldbachBoundaries.Series
-import GoldbachBoundaries.LogDerivZeta
-import GoldbachBoundaries.ResidueAPI
-import GoldbachBoundaries.ZetaRealNonvanishing
+module
+
+public import GoldbachBoundaries.Defs
+public import GoldbachBoundaries.Series
+public import GoldbachBoundaries.LogDerivZeta
+public import GoldbachBoundaries.ResidueAPI
+public import GoldbachBoundaries.ZetaRealNonvanishing
 
 /-!
 Paper 1, `lem:Sigma` (i), (ii). We continue `Q` by the Möbius series
@@ -32,7 +34,7 @@ punctured neighbourhood (`HasResidue`, `meromorphicOrderAt`), so the junk value 
 irrelevant.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric ArithmeticFunction LSeries
 open scoped LSeries.notation

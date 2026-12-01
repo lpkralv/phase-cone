@@ -1,8 +1,10 @@
-import GoldbachBoundaries.ResidueClass.MellinSquare
+module
+
+public import GoldbachBoundaries.ResidueClass.MellinSquare
 
 /-! # Deleting the powers of two from the von Mangoldt heat sum -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Set
 

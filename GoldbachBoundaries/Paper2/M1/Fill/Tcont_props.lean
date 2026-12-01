@@ -1,14 +1,16 @@
-import GoldbachBoundaries.Paper2.M1.Fill.Binf_le_Bsup_le_one
-import GoldbachBoundaries.Paper2.M1.Fill.E2Common
-import GoldbachBoundaries.Paper2.M1.Fill.T_differentiableOn
-import GoldbachBoundaries.Paper2.M1.Fill.Tc_analyticAt
-import GoldbachBoundaries.Paper2.M1.Fill.Tc_indep
-import GoldbachBoundaries.Paper2.M1.Fill.Tc_meromorphicAt
-import GoldbachBoundaries.Paper2.M1.Fill.exists_adm_reg
-import GoldbachBoundaries.Paper2.M1.Fill.isOpen_RegC
-import GoldbachBoundaries.Paper2.M1.Fill.pinch_locallyFinite
+module
 
-noncomputable section
+public import GoldbachBoundaries.Paper2.M1.Fill.Binf_le_Bsup_le_one
+public import GoldbachBoundaries.Paper2.M1.Fill.E2Common
+public import GoldbachBoundaries.Paper2.M1.Fill.T_differentiableOn
+public import GoldbachBoundaries.Paper2.M1.Fill.Tc_analyticAt
+public import GoldbachBoundaries.Paper2.M1.Fill.Tc_indep
+public import GoldbachBoundaries.Paper2.M1.Fill.Tc_meromorphicAt
+public import GoldbachBoundaries.Paper2.M1.Fill.exists_adm_reg
+public import GoldbachBoundaries.Paper2.M1.Fill.isOpen_RegC
+public import GoldbachBoundaries.Paper2.M1.Fill.pinch_locallyFinite
+
+public noncomputable section
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 namespace GoldbachBoundaries.Paper2.M1
 open GoldbachBoundaries GoldbachBoundaries.Paper2

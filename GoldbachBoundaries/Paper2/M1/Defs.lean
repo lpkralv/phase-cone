@@ -1,5 +1,7 @@
-import GoldbachBoundaries.Paper2.Defs
-import GoldbachBoundaries.Statements
+module
+
+public import GoldbachBoundaries.Paper2.Defs
+public import GoldbachBoundaries.Statements
 
 /-!
 # Paper 2, Milestone M1 (Theorem A of paper 2): definitions
@@ -27,7 +29,7 @@ We use paper 1's concrete continuation `Qcont z = ∑ μ(n) (-ζ'/ζ)(nz)` (`Sig
 throughout; a statement about an arbitrary `Qc` with `IsQCont Qc` is reduced to `Qcont` by `isQCont_eventuallyEq`.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

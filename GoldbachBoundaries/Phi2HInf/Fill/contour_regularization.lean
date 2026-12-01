@@ -1,8 +1,10 @@
-import GoldbachBoundaries.Phi2HInf.Fill.rect_regularization
-import GoldbachBoundaries.Phi2HInf.Fill.good_height
+module
+
+public import GoldbachBoundaries.Phi2HInf.Fill.rect_regularization
+public import GoldbachBoundaries.Phi2HInf.Fill.good_height
 
 /-! Absolute passage from regularizing rectangles to the two vertical lines. -/
-noncomputable section
+public noncomputable section
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics ComplexConjugate
 open scoped Interval
 namespace GoldbachBoundaries.Phi2HInf

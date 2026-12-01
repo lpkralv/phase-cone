@@ -1,4 +1,6 @@
-import GoldbachBoundaries.ThmA.G15_Kernel
+module
+
+public import GoldbachBoundaries.ThmA.G15_Kernel
 
 /-!
 # G16–G17. `lem:F0split`, `prop:decomp`, `prop:principal`
@@ -19,7 +21,7 @@ the definitions and real proofs that do not use them; `Htil_spec` moved to
 `Fill/decomp_exists.lean`. `Assembly.lean` imports all of it.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory
 open scoped Interval

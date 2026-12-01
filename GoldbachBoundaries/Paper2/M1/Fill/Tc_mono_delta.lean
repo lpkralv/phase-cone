@@ -1,5 +1,7 @@
-import GoldbachBoundaries.Paper2.M1.Cont
-import GoldbachBoundaries.Paper2.M1.Fill.Fdelta_spec
+module
+
+public import GoldbachBoundaries.Paper2.M1.Cont
+public import GoldbachBoundaries.Paper2.M1.Fill.Fdelta_spec
 
 /-!
 # Filler E1: `Tc_mono_delta`
@@ -8,7 +10,7 @@ Shrinking `δ` to `δ' ≤ δ` adds to `F_δ` only points `a` with `Re a ≤ B_�
 both indicators of `ν` vanish.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

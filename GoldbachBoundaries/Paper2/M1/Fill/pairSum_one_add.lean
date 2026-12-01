@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M1.Residue
+module
+
+public import GoldbachBoundaries.Paper2.M1.Residue
 
 /-!
 # Fill: `pairSum_one_add`
@@ -8,7 +10,7 @@ sum over this set. For `u = 1` it is `R_1² Γ(1)²/Γ(2) = 1`; for `u ≠ 1` it
 (`Γ(1 + u) = uΓ(u)`, `Γ(u) ≠ 0` as `Re u > 0`).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

@@ -1,5 +1,7 @@
-import GoldbachBoundaries.ThmA.G18_LocalAccess
-import GoldbachBoundaries.ThmA.Fill.CCommon
+module
+
+public import GoldbachBoundaries.ThmA.G18_LocalAccess
+public import GoldbachBoundaries.ThmA.Fill.CCommon
 
 /-!
 # Fill: G19a `logInt` (logarithmic interior point, continuation across)
@@ -10,7 +12,7 @@ Integration by parts over the whole interval (`GroupC.log_IBP`): for `Im δ > 0`
 `ball 0 ρ`. Every term is then holomorphic on the whole ball.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory
 open scoped Interval

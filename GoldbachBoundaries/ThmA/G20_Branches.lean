@@ -1,5 +1,7 @@
-import GoldbachBoundaries.ThmA.G18_LocalAccess
-import GoldbachBoundaries.ThmA.G13_Continuation
+module
+
+public import GoldbachBoundaries.ThmA.G18_LocalAccess
+public import GoldbachBoundaries.ThmA.G13_Continuation
 
 /-!
 # G19–G20. The jump identity, every branch, and tools for the boundary
@@ -16,7 +18,7 @@ sketch as docstring. This file keeps only the definitions and real proofs that d
 `isBranch_of_admissible` moved to `Assembly.lean`. `Assembly.lean` imports all of it.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric
 

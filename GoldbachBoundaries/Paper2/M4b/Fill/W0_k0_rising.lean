@@ -1,6 +1,8 @@
-import GoldbachBoundaries.Paper2.M4b.MB
+module
 
-noncomputable section
+public import GoldbachBoundaries.Paper2.M4b.MB
+
+public noncomputable section
 open Complex
 namespace GoldbachBoundaries.Paper2.M4b
 open GoldbachBoundaries GoldbachBoundaries.Paper2

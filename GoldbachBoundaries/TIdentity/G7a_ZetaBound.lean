@@ -1,5 +1,7 @@
-import GoldbachBoundaries.TIdentity.Basic
-import PrimeNumberTheoremAnd.Mathlib.NumberTheory.LSeries.RiemannZetaAbelContinuation
+module
+
+public import GoldbachBoundaries.TIdentity.Basic
+public import PrimeNumberTheoremAnd.Mathlib.NumberTheory.LSeries.RiemannZetaAbelContinuation
 
 /-!
 # G7a: `ζ(σ + it) = O(|t|)` on `σ ≥ 1/2`, `|t| ≥ 2`
@@ -12,7 +14,7 @@ Uses PNT+'s Abel-summation continuation (`riemannZeta_eq_zetaAbelContinuationFor
 `‖ζ s‖ ≤ 5/2 + 2|Im s| ≤ 4 |Im s|`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex
 

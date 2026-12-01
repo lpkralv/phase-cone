@@ -1,13 +1,15 @@
-import GoldbachBoundaries.Phi2.Proof.M3Radial
-import GoldbachBoundaries.Phi2.Fill.pairAtom_neg
-import GoldbachBoundaries.Phi2.Fill.pairAtom_eq_two_tsum
-import GoldbachBoundaries.Phi2.Fill.Aidx_bin_le
-import GoldbachBoundaries.Phi2.Fill.sum_bKer_ne_zero
+module
+
+public import GoldbachBoundaries.Phi2.Proof.M3Radial
+public import GoldbachBoundaries.Phi2.Fill.pairAtom_neg
+public import GoldbachBoundaries.Phi2.Fill.pairAtom_eq_two_tsum
+public import GoldbachBoundaries.Phi2.Fill.Aidx_bin_le
+public import GoldbachBoundaries.Phi2.Fill.sum_bKer_ne_zero
 
 
 
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics ComplexConjugate
 

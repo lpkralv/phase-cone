@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M5.Fill.F3Common
+module
+
+public import GoldbachBoundaries.Paper2.M5.Fill.F3Common
 
 /-!
 # Fill, group F3: `differentiableOn_Jfil`
@@ -10,7 +12,7 @@ M1's `differentiableOn_verticalIntegral'` on `U = {9/10 < σ < 7/5}`, line `c = 
 `|K_s(z)| ≪ (1 + |y|)^{-(d+4)}` (M1's `norm_KerS_mul_pow_le`). So the integrand is `≪ (1 + y²)⁻¹` on `K`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

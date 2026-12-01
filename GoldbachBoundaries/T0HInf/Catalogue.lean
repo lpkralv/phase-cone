@@ -1,7 +1,9 @@
-import GoldbachBoundaries.T0HInf.ZeroCoefficients
+module
+
+public import GoldbachBoundaries.T0HInf.ZeroCoefficients
 
 /-! The generic Cauchy-series and local-gap cores are reused verbatim. -/
-noncomputable section
+public noncomputable section
 open Complex Filter Topology Set Metric MeasureTheory
 namespace GoldbachBoundaries.T0HInf
 open GoldbachBoundaries Paper2

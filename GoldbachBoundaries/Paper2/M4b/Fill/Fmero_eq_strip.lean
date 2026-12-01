@@ -1,5 +1,7 @@
-import GoldbachBoundaries.Paper2.M4b.Fill.C1Common
-import GoldbachBoundaries.Paper2.M4b.Fill.Ilog_step_sub_one
+module
+
+public import GoldbachBoundaries.Paper2.M4b.Fill.C1Common
+public import GoldbachBoundaries.Paper2.M4b.Fill.Ilog_step_sub_one
 
 /-!
 # M4b filler C1: `Fmero_eq_strip`
@@ -8,7 +10,7 @@ import GoldbachBoundaries.Paper2.M4b.Fill.Ilog_step_sub_one
 (`Ilog_step_sub_one`) moves `cPlus` to `cMinus` across `z = L(s) - 1`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

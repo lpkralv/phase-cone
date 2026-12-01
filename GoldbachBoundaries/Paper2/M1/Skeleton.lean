@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M1.Assembly
+module
+
+public import GoldbachBoundaries.Paper2.M1.Assembly
 
 /-!
 # M1 skeleton: the targets of Milestone M1 (paper 2's Theorem A and its inputs)
@@ -17,7 +19,7 @@ filled, each sorried statement `X` of `Paper2/Statements.lean` in the list below
 Gamma decay instead of Stirling, so their proofs do not use it.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

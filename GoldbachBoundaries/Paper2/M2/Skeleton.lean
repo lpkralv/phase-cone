@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M2.Boundary
+module
+
+public import GoldbachBoundaries.Paper2.M2.Boundary
 
 /-!
 # M2 skeleton: the targets of Milestone M2 (paper 2's Theorem B and its inputs)
@@ -33,7 +35,7 @@ Of the hypotheses, `lem_far` and `lem_far_abs` use (Z6) (Stirling on `[1 - B, B]
 through them.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

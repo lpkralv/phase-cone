@@ -1,6 +1,8 @@
-import GoldbachBoundaries.Paper2.M4b.Fill.differentiableOn_Iminus_Iplus
-import GoldbachBoundaries.Paper2.M4b.Fill.Fmero_eq_strip
-import GoldbachBoundaries.Paper2.M4b.Fill.Fmero_eq_upper
+module
+
+public import GoldbachBoundaries.Paper2.M4b.Fill.differentiableOn_Iminus_Iplus
+public import GoldbachBoundaries.Paper2.M4b.Fill.Fmero_eq_strip
+public import GoldbachBoundaries.Paper2.M4b.Fill.Fmero_eq_upper
 
 /-!
 # M4b filler C1: `meromorphicOn_Fmero`
@@ -8,7 +10,7 @@ import GoldbachBoundaries.Paper2.M4b.Fill.Fmero_eq_upper
 `ℍ_L ⊆ stripL ∪ upperL ∪ R_L`, three open sets; on each `Fmero` equals a meromorphic expression on the whole set.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

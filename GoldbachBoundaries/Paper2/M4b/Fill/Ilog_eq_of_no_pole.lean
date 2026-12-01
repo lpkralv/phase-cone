@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M4b.Fill.BShiftCommon
+module
+
+public import GoldbachBoundaries.Paper2.M4b.Fill.BShiftCommon
 
 /-!
 # Fill: `Ilog_eq_of_no_pole`
@@ -8,7 +10,7 @@ import GoldbachBoundaries.Paper2.M4b.Fill.BShiftCommon
 the integrand is holomorphic there (`differentiableAt_integrand`).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 

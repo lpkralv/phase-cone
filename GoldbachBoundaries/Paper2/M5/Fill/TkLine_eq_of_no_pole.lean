@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M5.Fill.T2Common
+module
+
+public import GoldbachBoundaries.Paper2.M5.Fill.T2Common
 
 /-!
 # Fill: `TkLine_eq_of_no_pole`
@@ -8,7 +10,7 @@ On the closed strip `c ≤ Re w ≤ c'` the integrand is holomorphic: `w ≠ m` 
 `Re(s - w) ≥ σ - c' > 1/2`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 

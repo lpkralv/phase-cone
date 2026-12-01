@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M5.Fill.TkStep_eq_upper
+module
+
+public import GoldbachBoundaries.Paper2.M5.Fill.TkStep_eq_upper
 
 /-!
 # M5 filler T3: `TkStep_growth`
@@ -9,7 +11,7 @@ On `[x₁, x₂] ⊂ (m + 1/2, ∞)`, region (b)'s formula with the fixed line `
 (`norm_Qcont_le_log`). Exponent `N + 1`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

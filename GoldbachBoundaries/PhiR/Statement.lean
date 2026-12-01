@@ -1,8 +1,10 @@
-import GoldbachBoundaries.PhiR.Defs
-import GoldbachBoundaries.PhiR.Proof.M3Boundary
-import GoldbachBoundaries.PhiR.Proof.M4Reduction
-import GoldbachBoundaries.PhiR.Proof.M5Radial
-import GoldbachBoundaries.Phi2.Statement
+module
+
+public import GoldbachBoundaries.PhiR.Defs
+public import GoldbachBoundaries.PhiR.Proof.M3Boundary
+public import GoldbachBoundaries.PhiR.Proof.M4Reduction
+public import GoldbachBoundaries.PhiR.Proof.M5Radial
+public import GoldbachBoundaries.Phi2.Statement
 
 /-!
 `phiR_natural_boundary` has the shape of `phi2_natural_boundary` with `ℍ = {σ > 1}`, `σ > 2`, `σ = 1`, `phi2Poles`,
@@ -12,7 +14,7 @@ hypotheses: RH and the classical premises (Z2), (Z3), `ZLittlewood` (`Paper2/Def
 `phi2_natural_boundary` alone).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric
 

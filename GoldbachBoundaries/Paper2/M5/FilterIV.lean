@@ -1,5 +1,7 @@
-import GoldbachBoundaries.Paper2.M5.FilterIII
-import GoldbachBoundaries.Paper2.M5.Fill.Lambda0_eq_limit
+module
+
+public import GoldbachBoundaries.Paper2.M5.FilterIII
+public import GoldbachBoundaries.Paper2.M5.Fill.Lambda0_eq_limit
 
 /-!
 # M5: Theorem F (iv) (`cl:thm:filter`(iv)): `η T₀(1 + η) → Λ₀ > 0` under RH alone
@@ -12,7 +14,7 @@ same multiplicity ((Z1)), so `limTerm ρ = m(ρ)²|Γ(ρ)|²|ρ - 1|²`, and the
 simple pole with residue `Λ₀` (`order_residue_of_codiscrete_line`, `Λ₀ > 0`).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

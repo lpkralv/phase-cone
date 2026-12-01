@@ -1,7 +1,9 @@
-import GoldbachBoundaries.ThmA.Fill.ECommonLf
-import GoldbachBoundaries.ThmA.Fill.ECommonF0
-import GoldbachBoundaries.ThmA.Fill.F0_split
-import GoldbachBoundaries.ThmA.Fill.Pv_spec
+module
+
+public import GoldbachBoundaries.ThmA.Fill.ECommonLf
+public import GoldbachBoundaries.ThmA.Fill.ECommonF0
+public import GoldbachBoundaries.ThmA.Fill.F0_split
+public import GoldbachBoundaries.ThmA.Fill.Pv_spec
 
 /-!
 # Fill, Group E: `M0_identity` (owner: M0 filler)
@@ -14,7 +16,7 @@ Uses as black boxes: `F0_split`, `Pv_spec`, `differentiableOn_intervalIntegral_o
 `GroupE.differentiable_e0inf` (ECommonF0).
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory
 open scoped Interval

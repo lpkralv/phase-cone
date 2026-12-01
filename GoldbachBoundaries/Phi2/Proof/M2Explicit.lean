@@ -1,14 +1,16 @@
-import GoldbachBoundaries.Phi2.Proof.M1Continuation
-import GoldbachBoundaries.Paper2.M5.Fill.noMeromorphicExtensionAt_of_line_blowup
-import GoldbachBoundaries.Paper2.M5.Fill.exists_ordinate_in_interval
-import GoldbachBoundaries.Density
-import GoldbachBoundaries.Phi2.Fill.zetaMult_conj
-import GoldbachBoundaries.Phi2.Fill.summable_norm_zeroCoef
-import GoldbachBoundaries.Phi2.Fill.negLogDerivZeta_two_fifths
-import GoldbachBoundaries.Phi2.Fill.negLogDerivZeta_good_height
-import GoldbachBoundaries.Phi2.Fill.rect_kernelL
-import GoldbachBoundaries.Phi2.Fill.«verticalIntegral'_kernelL_zero_shift»
-import GoldbachBoundaries.Phi2.Fill.«norm_verticalIntegral'_kernelL_two_fifths_le»
+module
+
+public import GoldbachBoundaries.Phi2.Proof.M1Continuation
+public import GoldbachBoundaries.Paper2.M5.Fill.noMeromorphicExtensionAt_of_line_blowup
+public import GoldbachBoundaries.Paper2.M5.Fill.exists_ordinate_in_interval
+public import GoldbachBoundaries.Density
+public import GoldbachBoundaries.Phi2.Fill.zetaMult_conj
+public import GoldbachBoundaries.Phi2.Fill.summable_norm_zeroCoef
+public import GoldbachBoundaries.Phi2.Fill.negLogDerivZeta_two_fifths
+public import GoldbachBoundaries.Phi2.Fill.negLogDerivZeta_good_height
+public import GoldbachBoundaries.Phi2.Fill.rect_kernelL
+public import GoldbachBoundaries.Phi2.Fill.«verticalIntegral'_kernelL_zero_shift»
+public import GoldbachBoundaries.Phi2.Fill.«norm_verticalIntegral'_kernelL_two_fifths_le»
 
 /-!
 **Change against Sol's (5).** Sol shifts the inverse Mellin line to `Re w = -1/2`, crossing `w = 0` (residue
@@ -21,7 +23,7 @@ Theorem F (`M5.Jfil`, `M5.Qleft_ii`), so the good heights and bounds of M5 apply
 (Z1) is not a premise: under RH it is proved (`Z1_of_RH`, real proof from `zetaMult_conj`).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics ComplexConjugate
 

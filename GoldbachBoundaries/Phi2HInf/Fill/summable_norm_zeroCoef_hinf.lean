@@ -1,8 +1,10 @@
-import GoldbachBoundaries.Phi2HInf.Proof.Defs
-import GoldbachBoundaries.Phi2.Fill.BCommon
+module
+
+public import GoldbachBoundaries.Phi2HInf.Proof.Defs
+public import GoldbachBoundaries.Phi2.Fill.BCommon
 
 /-! Unrestricted coefficient summability, using Gamma recurrence and positive-strip decay. -/
-noncomputable section
+public noncomputable section
 open Complex Filter Topology Set Metric
 namespace GoldbachBoundaries.Phi2HInf
 open GoldbachBoundaries Paper2 Phi2Proof

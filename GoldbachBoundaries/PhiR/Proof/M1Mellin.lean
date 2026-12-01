@@ -1,10 +1,12 @@
-import GoldbachBoundaries.PhiR.Proof.Defs
-import GoldbachBoundaries.Phi2.Proof.M1Continuation
-import GoldbachBoundaries.PhiR.Fill.mellin_FL_pow
-import GoldbachBoundaries.PhiR.Fill.QR_eq_sum
-import GoldbachBoundaries.PhiR.Fill.norm_QR_le
-import GoldbachBoundaries.PhiR.Fill.differentiable_ER
-import GoldbachBoundaries.PhiR.Fill.Gamma_mul_PhiR_split
+module
+
+public import GoldbachBoundaries.PhiR.Proof.Defs
+public import GoldbachBoundaries.Phi2.Proof.M1Continuation
+public import GoldbachBoundaries.PhiR.Fill.mellin_FL_pow
+public import GoldbachBoundaries.PhiR.Fill.QR_eq_sum
+public import GoldbachBoundaries.PhiR.Fill.norm_QR_le
+public import GoldbachBoundaries.PhiR.Fill.differentiable_ER
+public import GoldbachBoundaries.PhiR.Fill.Gamma_mul_PhiR_split
 
 /-!
 RH enters only through `norm_QR_le` (via `norm_hL_le`). Lemmas proved in `Fill/`: `mellin_FL_pow`, `QR_eq_sum`, `norm_QR_le`,
@@ -12,7 +14,7 @@ RH enters only through `norm_QR_le` (via `norm_hL_le`). Lemmas proved in `Fill/`
 `PhiR_eq_PhiRc`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 

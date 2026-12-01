@@ -1,11 +1,13 @@
-import GoldbachBoundaries.TIdentity.G8c_IntegrableRH
-import GoldbachBoundaries.TIdentity.G8d_ContourShift
-import GoldbachBoundaries.TIdentity.G9a_FwBasic
-import GoldbachBoundaries.TIdentity.G9d_MellinInversion
-import GoldbachBoundaries.TIdentity.G9e_SplitQ
-import GoldbachBoundaries.TIdentity.G9f_SplitT
-import GoldbachBoundaries.TIdentity.G9g_HolomorphyIoc
-import GoldbachBoundaries.TIdentity.G9h_HolomorphyIoi
+module
+
+public import GoldbachBoundaries.TIdentity.G8c_IntegrableRH
+public import GoldbachBoundaries.TIdentity.G8d_ContourShift
+public import GoldbachBoundaries.TIdentity.G9a_FwBasic
+public import GoldbachBoundaries.TIdentity.G9d_MellinInversion
+public import GoldbachBoundaries.TIdentity.G9e_SplitQ
+public import GoldbachBoundaries.TIdentity.G9f_SplitT
+public import GoldbachBoundaries.TIdentity.G9g_HolomorphyIoc
+public import GoldbachBoundaries.TIdentity.G9h_HolomorphyIoi
 
 /-!
 Real proofs of the two targets from the lemma files in this folder (see `Basic.lean` for the file
@@ -15,7 +17,7 @@ holomorphy of `R` on `ℍ` (`differentiableOn_Rr`, where RH enters), then `thm_T
 `Statements.lean`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 open scoped Interval

@@ -1,5 +1,7 @@
-import GoldbachBoundaries.Paper2.M1.Fill.KernelCommon
-import GoldbachBoundaries.Paper2.M1.Fill.mellin_one_add_cpow_neg
+module
+
+public import GoldbachBoundaries.Paper2.M1.Fill.KernelCommon
+public import GoldbachBoundaries.Paper2.M1.Fill.mellin_one_add_cpow_neg
 
 /-!
 # Fill: `one_add_cpow_neg_eq_verticalIntegral'` (Group C)
@@ -10,7 +12,7 @@ normalization `mellinInv = VerticalIntegral'` follows paper 1's `Fw_eq_verticalI
 (`TIdentity/G9d_MellinInversion.lean`).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

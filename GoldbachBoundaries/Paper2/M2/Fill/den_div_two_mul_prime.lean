@@ -1,6 +1,8 @@
-import GoldbachBoundaries.Paper2.M2.QCount
+module
 
-noncomputable section
+public import GoldbachBoundaries.Paper2.M2.QCount
+
+public noncomputable section
 namespace GoldbachBoundaries.Paper2.M2
 
 private lemma A_den_coprime (a b : ℕ) (hb : 0 < b) (hc : Nat.Coprime a b) :

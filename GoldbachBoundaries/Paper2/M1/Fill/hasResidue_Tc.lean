@@ -1,10 +1,12 @@
-import GoldbachBoundaries.Paper2.M1.Residue
-import GoldbachBoundaries.Paper2.M1.Fill.Fdelta_spec
-import GoldbachBoundaries.Paper2.M1.Fill.Ic_differentiableOn
-import GoldbachBoundaries.Paper2.M1.Fill.half_le_Binf
-import GoldbachBoundaries.Paper2.M1.Fill.hasResidue_Qcont_Rcoef
-import GoldbachBoundaries.Paper2.M1.Fill.isOpen_RegC
-import GoldbachBoundaries.Paper2.M1.Fill.poleSetQ_re_bounds
+module
+
+public import GoldbachBoundaries.Paper2.M1.Residue
+public import GoldbachBoundaries.Paper2.M1.Fill.Fdelta_spec
+public import GoldbachBoundaries.Paper2.M1.Fill.Ic_differentiableOn
+public import GoldbachBoundaries.Paper2.M1.Fill.half_le_Binf
+public import GoldbachBoundaries.Paper2.M1.Fill.hasResidue_Qcont_Rcoef
+public import GoldbachBoundaries.Paper2.M1.Fill.isOpen_RegC
+public import GoldbachBoundaries.Paper2.M1.Fill.poleSetQ_re_bounds
 
 /-!
 # Fill: `hasResidue_Tc`
@@ -21,7 +23,7 @@ import GoldbachBoundaries.Paper2.M1.Fill.poleSetQ_re_bounds
 The residue of a term is then `ν(a, s₀) R_a K_{s₀}(a) R_{s₀ - a}` or `0`, and `K_{s₀}(a) = B(a, s₀ - a)`.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

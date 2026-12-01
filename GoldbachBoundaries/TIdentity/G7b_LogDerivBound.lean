@@ -1,5 +1,8 @@
-import GoldbachBoundaries.TIdentity.Basic
-import Mathlib.Analysis.Complex.BorelCaratheodory
+module
+
+public import GoldbachBoundaries.TIdentity.Basic
+public import Mathlib.Analysis.Complex.BorelCaratheodory
+import Mathlib.Analysis.Complex.HasPrimitives
 
 /-!
 # G7b: logarithmic-derivative bound from Borel–Carathéodory
@@ -17,7 +20,7 @@ With `J` a logarithm of `f(z₀ + ·)/f(z₀)`, `Re J = log|f| - log|f z₀| ≤
 `M > 1`), and `J' = f'/f`. This is exactly the constant in the statement, `16 log M R²/(R-r)³`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Set Metric
 

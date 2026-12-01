@@ -1,8 +1,10 @@
-import GoldbachBoundaries.Paper2.M2.QCount
-import GoldbachBoundaries.Paper2.M2.Fill.den_div_two_mul_prime
-import GoldbachBoundaries.Paper2.M2.Fill.rep_facts
-import GoldbachBoundaries.Paper2.M2.Fill.rigPairs_mem_pairOf
-import GoldbachBoundaries.Paper2.M2.Fill.zetaStar_facts
+module
+
+public import GoldbachBoundaries.Paper2.M2.QCount
+public import GoldbachBoundaries.Paper2.M2.Fill.den_div_two_mul_prime
+public import GoldbachBoundaries.Paper2.M2.Fill.rep_facts
+public import GoldbachBoundaries.Paper2.M2.Fill.rigPairs_mem_pairOf
+public import GoldbachBoundaries.Paper2.M2.Fill.zetaStar_facts
 
 /-!
 # M2: rigidity of representations on the critical line (`nr:lem:rigidity`)
@@ -20,7 +22,7 @@ The targets `lem_rigidity_proof`, `lem_rigidity_converse_proof` are at the end o
 sketch as docstring; the fill files import `QCount.lean` (and each other where needed), and this file imports them.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

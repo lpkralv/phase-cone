@@ -1,9 +1,11 @@
-import GoldbachBoundaries.Paper2.M3.Fill.LandauCommon
+module
+
+public import GoldbachBoundaries.Paper2.M3.Fill.LandauCommon
 
 /-! Fill of `integrableOn_laplace_of_lt` (Paper2/M3/Landau.lean): domination by `φ(u)e^{-xu}`
 (`LandauFill.integrableOn_lapI` with `n = 0`). -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

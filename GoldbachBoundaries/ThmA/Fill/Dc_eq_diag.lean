@@ -1,8 +1,10 @@
-import GoldbachBoundaries.ThmA.G18_LocalAccess
-import GoldbachBoundaries.ThmA.Fill.FCommon
-import GoldbachBoundaries.ThmA.Fill.analyticOn_Dc
+module
 
-noncomputable section
+public import GoldbachBoundaries.ThmA.G18_LocalAccess
+public import GoldbachBoundaries.ThmA.Fill.FCommon
+public import GoldbachBoundaries.ThmA.Fill.analyticOn_Dc
+
+public noncomputable section
 open Complex Filter Topology Set Metric MeasureTheory
 open scoped Interval
 namespace GoldbachBoundaries.ThmA

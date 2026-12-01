@@ -1,6 +1,8 @@
-import GoldbachBoundaries.PhiR.Proof.M1Mellin
-import GoldbachBoundaries.PhiR.Fill.analyticOnNhd_PhiRc
-import GoldbachBoundaries.PhiR.Fill.hasResidue_PhiRc
+module
+
+public import GoldbachBoundaries.PhiR.Proof.M1Mellin
+public import GoldbachBoundaries.PhiR.Fill.analyticOnNhd_PhiRc
+public import GoldbachBoundaries.PhiR.Fill.hasResidue_PhiRc
 
 /-!
 Lemmas proved in `Fill/`: `analyticOnNhd_PhiRc`, `hasResidue_PhiRc`. Real proofs: `meromorphicAt_Gamma`, `analyticAt_phiRCoef`,
@@ -8,7 +10,7 @@ Lemmas proved in `Fill/`: `analyticOnNhd_PhiRc`, `hasResidue_PhiRc`. Real proofs
 `phiR_continuation`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 

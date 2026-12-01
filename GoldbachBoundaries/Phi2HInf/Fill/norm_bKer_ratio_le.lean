@@ -1,6 +1,8 @@
-import GoldbachBoundaries.Phi2HInf.Fill.bKer_cone_hinf
+module
 
-noncomputable section
+public import GoldbachBoundaries.Phi2HInf.Fill.bKer_cone_hinf
+
+public noncomputable section
 open Complex Filter Topology Set Metric
 namespace GoldbachBoundaries.Phi2HInf
 

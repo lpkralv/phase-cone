@@ -1,6 +1,8 @@
-import GoldbachBoundaries.Paper2.M3.Numerics
-import GoldbachBoundaries.Paper2.M3.Fill.norm_Gamma_sq_le
-import GoldbachBoundaries.Paper2.M3.Fill.sum_weight_le
+module
+
+public import GoldbachBoundaries.Paper2.M3.Numerics
+public import GoldbachBoundaries.Paper2.M3.Fill.norm_Gamma_sq_le
+public import GoldbachBoundaries.Paper2.M3.Fill.sum_weight_le
 
 /-!
 # Fill: `Aconst_terms_le`
@@ -9,7 +11,7 @@ With `x_ρ = m(ρ)/(1 + γ²)` and `W = ∑_{β = B} x_ρ ≤ 2C₀` (`sum_weigh
 (`norm_Gamma_sq_le` at `ρ = B + iγ`) and `x_ρ² ≤ W x_ρ`, so the sum is at most `4πW² ≤ 16πC₀²`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

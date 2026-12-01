@@ -1,8 +1,10 @@
-import GoldbachBoundaries.ResidueClass.Correction
+module
+
+public import GoldbachBoundaries.ResidueClass.Correction
 
 /-! # Finiteness of the correction's boundary poles in bounded windows -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Set
 

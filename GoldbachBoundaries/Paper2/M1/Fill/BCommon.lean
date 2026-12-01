@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M1.BNumbers
+module
+
+public import GoldbachBoundaries.Paper2.M1.BNumbers
 
 /-!
 # Filler group B: shared helpers for `BNumbers.lean` and `Growth.lean`
@@ -7,7 +9,7 @@ The family `t ↦ sSup {β : |γ| ≥ t}` whose infimum is `B_∞`, its basic bo
 height, and a bound for `-ζ'/ζ` on `Re s ≥ x > 1`. All unconditional.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

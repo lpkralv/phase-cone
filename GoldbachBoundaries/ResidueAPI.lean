@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Defs
+module
+
+public import GoldbachBoundaries.Defs
 
 /-!
 General facts about `HasResidue f a c := Tendsto (fun s => (s - a) * f s) (𝓝[≠] a) (𝓝 c)`
@@ -11,7 +13,7 @@ is non-zero).
 Every statement looks only at punctured neighbourhoods, so values at the pole (junk) never matter.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Asymptotics
 

@@ -1,8 +1,10 @@
-import GoldbachBoundaries.Paper2.M4a.Kernel
-import GoldbachBoundaries.Paper2.M4a.Fill.analyticOnNhd_lineCoeff
-import GoldbachBoundaries.Paper2.M4a.Fill.eq_div_of_continuousAt
-import GoldbachBoundaries.Paper2.M4a.Fill.exists_lineCoeff_ne_zero
-import GoldbachBoundaries.Paper2.M4a.Fill.isMeromorphic₂_restrict_line
+module
+
+public import GoldbachBoundaries.Paper2.M4a.Kernel
+public import GoldbachBoundaries.Paper2.M4a.Fill.analyticOnNhd_lineCoeff
+public import GoldbachBoundaries.Paper2.M4a.Fill.eq_div_of_continuousAt
+public import GoldbachBoundaries.Paper2.M4a.Fill.exists_lineCoeff_ne_zero
+public import GoldbachBoundaries.Paper2.M4a.Fill.isMeromorphic₂_restrict_line
 
 /-!
 # M4a: restricting a meromorphic function of two variables to a complex line ((K4))
@@ -18,7 +20,7 @@ is continuous there (which (K1) gives on `D_L`), then `k = b_m(s)/a_m(s)` on the
 restriction, valid off the isolated zeros of `a_m`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

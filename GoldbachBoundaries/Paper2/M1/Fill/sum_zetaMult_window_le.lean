@@ -1,5 +1,7 @@
-import GoldbachBoundaries.Paper2.M1.Growth
-import GoldbachBoundaries.Paper2.M1.Fill.BCommon
+module
+
+public import GoldbachBoundaries.Paper2.M1.Growth
+public import GoldbachBoundaries.Paper2.M1.Fill.BCommon
 
 /-! Filler group B: `sum_zetaMult_window_le` (`Growth.lean`).
 
@@ -7,7 +9,7 @@ Positive ordinates: a unit window `[u - 1, u + 1]` (`u ≥ 2`) is covered by thr
 each of weight `N(v + 1) - N(v) ≤ C₁ log(v + 3)` (Z2); windows with `u < 2` lie in `|γ| ≤ 3`. Negative ordinates
 are reflected by conjugation, which keeps the multiplicity (Z1). -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

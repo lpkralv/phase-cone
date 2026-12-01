@@ -1,8 +1,10 @@
-import GoldbachBoundaries.Paper2.M2.Fill.BCommon
+module
+
+public import GoldbachBoundaries.Paper2.M2.Fill.BCommon
 
 /-! Filler group B: `eventually_le_sq_div_log_sq` (`Single.lean`). The proof is `eventually_le_sq_div_log_sqB` in `Fill/BCommon.lean`. -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

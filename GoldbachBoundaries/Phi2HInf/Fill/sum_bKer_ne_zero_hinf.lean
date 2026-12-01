@@ -1,11 +1,13 @@
-import GoldbachBoundaries.Phi2HInf.Proof.Ratio
-import GoldbachBoundaries.Phi2.Fill.DCommon
+module
+
+public import GoldbachBoundaries.Phi2HInf.Proof.Ratio
+public import GoldbachBoundaries.Phi2.Fill.DCommon
 
 /-! Route B (16)–(18). Copies the RH-free fibre summation template;
 normalizes by the positive norm of the head and rotates by τ log u₀.
 The tail majorant is cubic, retaining the off-line polynomial ratio. -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics ComplexConjugate
 

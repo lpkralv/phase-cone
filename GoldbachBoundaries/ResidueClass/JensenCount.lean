@@ -1,9 +1,12 @@
-import GoldbachBoundaries.ResidueClass.ZeroWindows
-import GoldbachBoundaries.ResidueClass.LFunctionGrowth
+module
+
+public import GoldbachBoundaries.ResidueClass.ZeroWindows
+public import GoldbachBoundaries.ResidueClass.LFunctionGrowth
+import Mathlib.Algebra.FiniteSupport.Basic
 
 /-! # Logarithmic bound for the critical-line zero count -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Metric Set
 

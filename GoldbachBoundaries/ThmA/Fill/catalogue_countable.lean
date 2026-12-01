@@ -1,7 +1,9 @@
-import GoldbachBoundaries.ThmA.G14_Geometry
-import Mathlib.NumberTheory.LSeries.ZetaZeros
+module
 
-noncomputable section
+public import GoldbachBoundaries.ThmA.G14_Geometry
+public import Mathlib.NumberTheory.LSeries.ZetaZeros
+
+public noncomputable section
 open Complex Filter Topology Set Metric
 namespace GoldbachBoundaries.ThmA
 

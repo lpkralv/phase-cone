@@ -1,6 +1,8 @@
-import GoldbachBoundaries.Phi2.Proof.M3Base
+module
 
-noncomputable section
+public import GoldbachBoundaries.Phi2.Proof.M3Base
+
+public noncomputable section
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 namespace GoldbachBoundaries.Phi2Proof
 open GoldbachBoundaries GoldbachBoundaries.Paper2

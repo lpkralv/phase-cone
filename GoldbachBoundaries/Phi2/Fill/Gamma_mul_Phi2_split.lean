@@ -1,8 +1,10 @@
-import GoldbachBoundaries.Phi2.Fill.ACommon
+module
+
+public import GoldbachBoundaries.Phi2.Fill.ACommon
 
 /-! Filler A: `Gamma_mul_Phi2_split` (M1). Proof in `Phi2/Fill/ACommon.lean` (`FillA.Gamma_mul_Phi2_split'`, a port of `TIdentity.Gamma_mul_T_eq_split`). -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 

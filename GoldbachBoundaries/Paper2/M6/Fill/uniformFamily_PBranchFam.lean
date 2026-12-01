@@ -1,7 +1,9 @@
-import GoldbachBoundaries.Paper2.M6.Fill.isOpen_halfPlane_diff_poleSetQ
-import GoldbachBoundaries.Paper2.M6.Fill.BCommon
+module
 
-noncomputable section
+public import GoldbachBoundaries.Paper2.M6.Fill.isOpen_halfPlane_diff_poleSetQ
+public import GoldbachBoundaries.Paper2.M6.Fill.BCommon
+
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

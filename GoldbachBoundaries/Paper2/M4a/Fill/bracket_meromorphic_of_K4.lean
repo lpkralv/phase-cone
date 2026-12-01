@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M4a.Fill.isMeromorphic₂_restrict_line
+module
+
+public import GoldbachBoundaries.Paper2.M4a.Fill.isMeromorphic₂_restrict_line
 
 /-!
 # M4a filler E: `bracket_meromorphic_of_K4`
@@ -9,7 +11,7 @@ Restrict `k` to the lines `z = 1` (`c₀ = 1, c₁ = 0`) and `z = L(s) - 1` (`c�
 `f = g₁ + g₂` on a punctured neighbourhood of every point of the disc, and `f` is meromorphic (`MeromorphicAt.congr`).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric
 

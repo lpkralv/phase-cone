@@ -1,8 +1,10 @@
-import GoldbachBoundaries.PhiR.Proof.M1Mellin
+module
+
+public import GoldbachBoundaries.PhiR.Proof.M1Mellin
 
  
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 

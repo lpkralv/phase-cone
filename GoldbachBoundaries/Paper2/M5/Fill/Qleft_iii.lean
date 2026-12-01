@@ -1,8 +1,10 @@
-import GoldbachBoundaries.Paper2.M5.General
-import GoldbachBoundaries.Paper2.M5.Fill.QCommon
-import GoldbachBoundaries.Paper2.M5.Fill.poleSetQ_re_cases
-import GoldbachBoundaries.Paper2.M5.Fill.norm_sigmaTail_four_le
-import GoldbachBoundaries.Paper2.M5.Fill.norm_negLogDerivZeta_le_of_sep
+module
+
+public import GoldbachBoundaries.Paper2.M5.General
+public import GoldbachBoundaries.Paper2.M5.Fill.QCommon
+public import GoldbachBoundaries.Paper2.M5.Fill.poleSetQ_re_cases
+public import GoldbachBoundaries.Paper2.M5.Fill.norm_sigmaTail_four_le
+public import GoldbachBoundaries.Paper2.M5.Fill.norm_negLogDerivZeta_le_of_sep
 
 /-! Filler group Q: `Qleft_iii` (`Qleft.lean`). `η = Re w - 1/2`, `Q(w) = A(w) - A(2w) - A(3w) + tail`.
 `η‖A(w)‖`: for `|v| ≥ 2`, `norm_negLogDerivZeta_le_of_sep` with `δ = η` (under RH `‖w - ρ‖ ≥ Re(w - ρ) = η`); for
@@ -10,7 +12,7 @@ import GoldbachBoundaries.Paper2.M5.Fill.norm_negLogDerivZeta_le_of_sep
 `η‖A(2w)‖`: for `|v| ≥ 1`, the same lemma at `2w` with `δ = 1/2`; for `|v| < 1`, the rectangle `[1, 3/2] × [-2, 2]`
 at `a = 1`. `A(3w)` and the tail are bounded. -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

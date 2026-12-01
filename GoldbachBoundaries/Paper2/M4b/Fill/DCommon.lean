@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M4b.Boundary
+module
+
+public import GoldbachBoundaries.Paper2.M4b.Boundary
 
 /-!
 # M4b filler group D (the example kernels): shared helpers
@@ -12,7 +14,7 @@ import GoldbachBoundaries.Paper2.M4b.Boundary
 * `differentiableAt_Gamma_of_re_pos`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

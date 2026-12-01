@@ -1,8 +1,10 @@
-import GoldbachBoundaries.T0HInf.CorrectionContour
-import GoldbachBoundaries.T0HInf.FpBasic
+module
+
+public import GoldbachBoundaries.T0HInf.CorrectionContour
+public import GoldbachBoundaries.T0HInf.FpBasic
 
 /-! Combine the existing all-zero Lambda formula with the prime-square correction. -/
-noncomputable section
+public noncomputable section
 open Complex Filter Topology Set Metric MeasureTheory
 namespace GoldbachBoundaries.T0HInf
 open GoldbachBoundaries Paper2

@@ -1,7 +1,9 @@
-import GoldbachBoundaries.Paper2.M6.Fill.add_real_mem_OmegaP
-import GoldbachBoundaries.Paper2.M6.Fill.halfPlane_one_subset_OmegaP
+module
 
-noncomputable section
+public import GoldbachBoundaries.Paper2.M6.Fill.add_real_mem_OmegaP
+public import GoldbachBoundaries.Paper2.M6.Fill.halfPlane_one_subset_OmegaP
+
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

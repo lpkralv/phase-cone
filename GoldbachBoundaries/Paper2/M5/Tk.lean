@@ -1,6 +1,8 @@
-import GoldbachBoundaries.Paper2.M5.TkStep
-import GoldbachBoundaries.Paper2.M5.Fill.Tk_strip_facts
-import GoldbachBoundaries.Paper2.M5.Fill.exists_pole_near_line_Tk
+module
+
+public import GoldbachBoundaries.Paper2.M5.TkStep
+public import GoldbachBoundaries.Paper2.M5.Fill.Tk_strip_facts
+public import GoldbachBoundaries.Paper2.M5.Fill.exists_pole_near_line_Tk
 
 /-!
 # M5: Theorem G (`cl:thm:Tk`), the targets `thm_Tk` and `thm_Tk_poles`
@@ -18,7 +20,7 @@ and M4a's `lem_P_iv_values_proof`. The natural boundary: the points `k - 1 + ρ/
 used, through `cl:lem:kernelt` in the growth bound (iv).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

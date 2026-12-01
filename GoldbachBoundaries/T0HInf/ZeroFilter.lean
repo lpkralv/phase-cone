@@ -1,7 +1,9 @@
-import GoldbachBoundaries.T0HInf.ZeroDerivative
+module
+
+public import GoldbachBoundaries.T0HInf.ZeroDerivative
 
 /-! The Euler filter turns the old Lambda coefficients into `zeroCoef`. -/
-noncomputable section
+public noncomputable section
 open Complex Filter Topology Set Metric MeasureTheory
 namespace GoldbachBoundaries.T0HInf
 open GoldbachBoundaries Paper2

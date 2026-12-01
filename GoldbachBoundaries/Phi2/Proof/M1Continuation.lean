@@ -1,15 +1,17 @@
-import GoldbachBoundaries.Phi2.Proof.Defs
-import GoldbachBoundaries.TIdentity.Assembly
-import GoldbachBoundaries.Phi2.Fill.FL_basic
-import GoldbachBoundaries.Phi2.Fill.mellin_FL
-import GoldbachBoundaries.Phi2.Fill.mellin_FL_sq
-import GoldbachBoundaries.Phi2.Fill.Gamma_mul_negLogDerivZeta_split
-import GoldbachBoundaries.Phi2.Fill.Gamma_mul_Phi2_split
-import GoldbachBoundaries.Phi2.Fill.differentiable_e1L_E2L
-import GoldbachBoundaries.Phi2.Fill.«FL_eq_verticalIntegral'»
-import GoldbachBoundaries.Phi2.Fill.«verticalIntegral'_kernelL_shift»
-import GoldbachBoundaries.Phi2.Fill.norm_hL_le
-import GoldbachBoundaries.Phi2.Fill.phi2_identity
+module
+
+public import GoldbachBoundaries.Phi2.Proof.Defs
+public import GoldbachBoundaries.TIdentity.Assembly
+public import GoldbachBoundaries.Phi2.Fill.FL_basic
+public import GoldbachBoundaries.Phi2.Fill.mellin_FL
+public import GoldbachBoundaries.Phi2.Fill.mellin_FL_sq
+public import GoldbachBoundaries.Phi2.Fill.Gamma_mul_negLogDerivZeta_split
+public import GoldbachBoundaries.Phi2.Fill.Gamma_mul_Phi2_split
+public import GoldbachBoundaries.Phi2.Fill.differentiable_e1L_E2L
+public import GoldbachBoundaries.Phi2.Fill.«FL_eq_verticalIntegral'»
+public import GoldbachBoundaries.Phi2.Fill.«verticalIntegral'_kernelL_shift»
+public import GoldbachBoundaries.Phi2.Fill.norm_hL_le
+public import GoldbachBoundaries.Phi2.Fill.phi2_identity
 
 /-!
 This is paper 1's `thm:T-identity` and `cor:T-poles` (`TIdentity/`, 2,271 lines, sorry-free) with the prime weight
@@ -18,7 +20,7 @@ This is paper 1's `thm:T-identity` and `cor:T-poles` (`TIdentity/`, 2,271 lines,
 using paper 1's `TIdentity.norm_negLogDerivZeta_le_log`, which is already about `ψ`).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 

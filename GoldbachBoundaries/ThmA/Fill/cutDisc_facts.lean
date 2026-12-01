@@ -1,7 +1,9 @@
-import GoldbachBoundaries.ThmA.G14_Geometry
-import GoldbachBoundaries.ThmA.Fill.GeometryCommon
+module
 
-noncomputable section
+public import GoldbachBoundaries.ThmA.G14_Geometry
+public import GoldbachBoundaries.ThmA.Fill.GeometryCommon
+
+public noncomputable section
 open Complex Filter Topology Set Metric
 namespace GoldbachBoundaries.ThmA
 

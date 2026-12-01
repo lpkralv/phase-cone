@@ -1,4 +1,6 @@
-import GoldbachBoundaries.ThmA.G20_Branches
+module
+
+public import GoldbachBoundaries.ThmA.G20_Branches
 
 /-!
 # Filler: `exists_path_into` (G20b)
@@ -11,7 +13,7 @@ of whose points off `S` are joined to `a` inside `U ∖ S` is open, contains `a`
 than `v`) and take a path from `a` to `b`.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric
 

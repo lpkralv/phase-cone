@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Phi2.Proof.M3Radial
+module
+
+public import GoldbachBoundaries.Phi2.Proof.M3Radial
 
 /-! Filler D: `bKer_cone` (`M4NonCancel.lean`), by Euler's limit `Complex.GammaSeq_tendsto_Gamma`. The `n^z n!`
 factors cancel in `b_τ(u)/b_τ(u₀)` (the arguments sum to `1 + iτ` on both sides), leaving
@@ -8,7 +10,7 @@ factors cancel in `b_τ(u)/b_τ(u₀)` (the arguments sum to `1 + iτ` on both s
 `u₀ ≥ max 1 (64Y²)` and `u ≤ u₀ + √u₀`. The cone `‖w‖ ≤ 2 Re w` is closed, so the limit lies in it. No digamma, no
 continuous argument. -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics ComplexConjugate
 

@@ -1,9 +1,11 @@
-import GoldbachBoundaries.Paper2.M4b.Boundary
-import GoldbachBoundaries.Paper2.M4b.Fill.K2_kerSq
-import GoldbachBoundaries.Paper2.M4b.Fill.K2_kerS
-import GoldbachBoundaries.Paper2.M4b.Fill.K4_kernels
-import GoldbachBoundaries.Paper2.M4b.Fill.kerSq_basic
-import GoldbachBoundaries.Paper2.M4b.Fill.kerS_basic
+module
+
+public import GoldbachBoundaries.Paper2.M4b.Boundary
+public import GoldbachBoundaries.Paper2.M4b.Fill.K2_kerSq
+public import GoldbachBoundaries.Paper2.M4b.Fill.K2_kerS
+public import GoldbachBoundaries.Paper2.M4b.Fill.K4_kernels
+public import GoldbachBoundaries.Paper2.M4b.Fill.kerSq_basic
+public import GoldbachBoundaries.Paper2.M4b.Fill.kerS_basic
 
 /-!
 # M4b: the kernel hypotheses (K1)-(K4), (H2a)/(H2b) of the examples
@@ -15,7 +17,7 @@ the real lemmas of `Defs.lean`, and (K2) is M4a's `K2_kr` at `r = 0` and `r = 1`
 variables built from `1/Γ` (`isMeromorphic₂_of_global`, Defs).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

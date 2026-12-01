@@ -1,10 +1,12 @@
-import GoldbachBoundaries.ResidueClass.EulerFactors
-import GoldbachBoundaries.LogDerivZeta
-import Mathlib.Analysis.Meromorphic.LogDeriv
+module
+
+public import GoldbachBoundaries.ResidueClass.EulerFactors
+public import GoldbachBoundaries.LogDerivZeta
+public import Mathlib.Analysis.Meromorphic.LogDeriv
 
 /-! # Strip zeros, their multiplicities, and the poles of the character average -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Set
 open scoped Topology

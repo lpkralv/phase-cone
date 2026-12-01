@@ -1,4 +1,6 @@
-import GoldbachBoundaries.ThmA.G16_Decomp
+module
+
+public import GoldbachBoundaries.ThmA.G16_Decomp
 
 /-!
 # Fill, Group E: general tools for vertical-line integrals (owner: Group E lead)
@@ -14,7 +16,7 @@ INTERFACE FILE. Statements fixed. Namespace `GoldbachBoundaries.ThmA.GroupE`, na
 * `dom_tendsto_horizontal`: horizontal integrals tend to `0` under a `K (1+|y|)⁻¹` bound.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory
 open scoped Interval

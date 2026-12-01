@@ -1,8 +1,12 @@
+module
+
 /- Adapted from a pilot built on the zeta project by Mercuri and Mehta
    (Apache-2.0); uses its certified evaluation. -/
 
-import GoldbachBoundaries.LowZeros.LowZeros
-import GoldbachBoundaries.PhiR.LowZerosSpec
+public import GoldbachBoundaries.LowZeros.LowZeros
+public import GoldbachBoundaries.PhiR.LowZerosSpec
+
+public section
 
 namespace GoldbachBoundaries.PhiRProof
 

@@ -1,4 +1,6 @@
-import GoldbachBoundaries.ThmA.G16_Decomp
+module
+
+public import GoldbachBoundaries.ThmA.G16_Decomp
 
 /-!
 # Fill, Group E: shared facts about `F₀(t) = ∑_p e^{-pt}` (owner: Mellin filler)
@@ -13,7 +15,7 @@ change. Helpers live in the namespace `GoldbachBoundaries.ThmA.GroupE`.
 * `differentiable_e0inf`: `e_∞` is entire (as `TIdentity.differentiable_e1`).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory
 open scoped Interval

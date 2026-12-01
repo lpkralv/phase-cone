@@ -1,8 +1,10 @@
-import GoldbachBoundaries.Phi2.Fill.ACommon
+module
+
+public import GoldbachBoundaries.Phi2.Fill.ACommon
 
 /-! Filler A: `mellin_FL` (M1). Proof in `Phi2/Fill/ACommon.lean` (`FillA.mellin_FL_aux`, a port of `TIdentity.mellin_Fw`). -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 

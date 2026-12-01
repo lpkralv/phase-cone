@@ -1,8 +1,10 @@
-import GoldbachBoundaries.Paper2.M2.Far
+module
+
+public import GoldbachBoundaries.Paper2.M2.Far
 
 /-! Filler group F: `SH_finite_ncard_le` (`Lambda.lean`). -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

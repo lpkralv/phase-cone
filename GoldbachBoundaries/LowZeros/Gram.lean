@@ -1,3 +1,5 @@
+module
+
 /- Adapted from a pilot built on the zeta project by Mercuri and Mehta
    (Apache-2.0); uses its certified evaluation. -/
 
@@ -26,8 +28,6 @@ The `wide`/`high` sequence bounds are
 elementary `π`/`log` inequalities and are discharged when the data is in range; every other
 field is automatic.
 -/
-module
-
 public import Zeta.Gram.Block
 public import Zeta.Zeros.IntervalRS
 public import Zeta.Zeros.BuildCertsRS

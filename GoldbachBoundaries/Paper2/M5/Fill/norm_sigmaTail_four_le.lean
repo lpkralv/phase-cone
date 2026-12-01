@@ -1,9 +1,11 @@
-import GoldbachBoundaries.Paper2.M5.General
+module
+
+public import GoldbachBoundaries.Paper2.M5.General
 
 /-! Filler group Q: `norm_sigmaTail_four_le` (`Qleft.lean`). As M1's `norm_sigmaTail_two_le`: terms `n ≥ 6` by
 `norm_sigmaTerm_le` with `d = 1/3` (geometric); terms `n = 4, 5` by `‖A(s)‖ ≤ ∑ Λ(m) m^{-4/3}` on `Re s ≥ 4/3`. -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

@@ -1,6 +1,8 @@
-import GoldbachBoundaries.Paper2.M4b.Kernels
-import GoldbachBoundaries.Paper2.M4b.Fill.hypR_kerG_WG
-import GoldbachBoundaries.Paper2.M4b.Fill.hypR_kerG_WT
+module
+
+public import GoldbachBoundaries.Paper2.M4b.Kernels
+public import GoldbachBoundaries.Paper2.M4b.Fill.hypR_kerG_WG
+public import GoldbachBoundaries.Paper2.M4b.Fill.hypR_kerG_WT
 
 /-!
 # M4b: the hypotheses for `T` and `G` (`ex_T_hyp`, `cl:ex:G`)
@@ -10,7 +12,7 @@ import GoldbachBoundaries.Paper2.M4b.Fill.hypR_kerG_WT
 `N = 1`, `c = 1` (`WG_eq_Wrise`, `kerG_eq_krise`). (H3) is M4a's `thm_class_H3_of_K4_proof` with `𝔟(2) = 2 ≠ 0`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

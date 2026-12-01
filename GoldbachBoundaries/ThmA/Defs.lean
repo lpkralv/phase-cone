@@ -1,8 +1,10 @@
-import GoldbachBoundaries.Defs
-import GoldbachBoundaries.SigmaMeromorphic
-import GoldbachBoundaries.SigmaFinite
-import GoldbachBoundaries.Density
-import GoldbachBoundaries.TIdentity.Assembly
+module
+
+public import GoldbachBoundaries.Defs
+public import GoldbachBoundaries.SigmaMeromorphic
+public import GoldbachBoundaries.SigmaFinite
+public import GoldbachBoundaries.Density
+public import GoldbachBoundaries.TIdentity.Assembly
 
 /-!
 Everything in `GoldbachBoundaries/ThmA/` lives in the namespace `GoldbachBoundaries.ThmA`, so that
@@ -56,7 +58,7 @@ The oriented interval formulas (`N1A`, `N1ser`, `Yf`, `Dc`, `Lf`, `CauchyS`, all
 `[0, 1-b]` is a point or reversed, and the formulas no longer mean what their docstrings say.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory
 open scoped Interval

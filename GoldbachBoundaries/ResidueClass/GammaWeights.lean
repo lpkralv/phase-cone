@@ -1,8 +1,10 @@
-import GoldbachBoundaries.ResidueClass.JensenCount
+module
+
+public import GoldbachBoundaries.ResidueClass.JensenCount
 
 /-! # Absolute convergence of the weighted critical-line residues -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Set
 

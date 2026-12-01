@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M4a.H2log
+module
+
+public import GoldbachBoundaries.Paper2.M4a.H2log
 
 /-!
 # Fill (group C): `isBigO_integral_param`
@@ -8,7 +10,7 @@ A parametric integral to first order: if `ψ` is holomorphic on a ball about `0 
 `‖(tδ, δ)‖ = ‖δ‖` (sup norm), and the integrand of the difference is bounded by `(sup |w|) C ‖δ‖`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

@@ -1,7 +1,9 @@
-import GoldbachBoundaries.Paper2.M4b.MB
-import GoldbachBoundaries.Paper2.M4b.Fill.ACommonRising
+module
 
-noncomputable section
+public import GoldbachBoundaries.Paper2.M4b.MB
+public import GoldbachBoundaries.Paper2.M4b.Fill.ACommonRising
+
+public noncomputable section
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 namespace GoldbachBoundaries.Paper2.M4b
 open GoldbachBoundaries GoldbachBoundaries.Paper2 GoldbachBoundaries.Paper2.M1

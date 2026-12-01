@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M4a.Fill.GroupCCommon
+module
+
+public import GoldbachBoundaries.Paper2.M4a.Fill.GroupCCommon
 
 /-!
 # Fill (group C): `isBigO_Jseg_kr_b_one`
@@ -7,7 +9,7 @@ With `δ = s - (1 + b)`: `J_{b1}(1 + b + δ) = δ^{r+1} ∫_0^1 (1 - t)^r ψ₂(
 `ψ₂(u, δ) = K_{1+b+δ}(b + u)(b - 1 + u)^r`, `ψ₂(0) = (b - 1)^r/b`, `∫_0^1 (1 - t)^r = 1/(r + 1)`.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

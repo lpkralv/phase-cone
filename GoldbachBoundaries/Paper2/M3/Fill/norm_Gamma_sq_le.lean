@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M3.Numerics
+module
+
+public import GoldbachBoundaries.Paper2.M3.Numerics
 
 /-!
 # Fill: `norm_Gamma_sq_le`
@@ -9,7 +11,7 @@ import GoldbachBoundaries.Paper2.M3.Numerics
 `|Γ(s)|² x²(x + 1)²(1 + t²)²/4 ≤ |Γ(s)|²|s|²|s + 1|² ≤ x²(x + 1)²π`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

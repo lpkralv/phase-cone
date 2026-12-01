@@ -1,7 +1,9 @@
-import GoldbachBoundaries.T0HInf.PrimeCorrection
+module
+
+public import GoldbachBoundaries.T0HInf.PrimeCorrection
 
 /-! Horizontal separation from all zeros controls the prime-square correction without RH. -/
-noncomputable section
+public noncomputable section
 open Complex Filter Topology Set Metric MeasureTheory
 namespace GoldbachBoundaries.T0HInf
 open GoldbachBoundaries Paper2

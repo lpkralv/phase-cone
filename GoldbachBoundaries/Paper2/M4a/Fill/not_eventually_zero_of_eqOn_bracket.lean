@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M4a.Fill.analyticOnNhd_bracket
+module
+
+public import GoldbachBoundaries.Paper2.M4a.Fill.analyticOnNhd_bracket
 
 /-!
 # M4a filler E: `not_eventually_zero_of_eqOn_bracket`
@@ -7,7 +9,7 @@ If `f = 0` on a punctured disc about `s₀`, then at `s₁ = s₀ + η ∈ D_L` 
 on an open neighbourhood; `𝔟` is analytic on the convex set `D_L`, so `𝔟 ≡ 0` there (identity theorem), against `hb`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric
 

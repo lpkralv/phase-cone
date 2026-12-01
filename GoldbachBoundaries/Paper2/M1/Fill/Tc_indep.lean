@@ -1,6 +1,8 @@
-import GoldbachBoundaries.Paper2.M1.Fill.Fdelta_spec
-import GoldbachBoundaries.Paper2.M1.Fill.Ic_sub_Ic
-import GoldbachBoundaries.Paper2.M1.Fill.Tc_mono_delta
+module
+
+public import GoldbachBoundaries.Paper2.M1.Fill.Fdelta_spec
+public import GoldbachBoundaries.Paper2.M1.Fill.Ic_sub_Ic
+public import GoldbachBoundaries.Paper2.M1.Fill.Tc_mono_delta
 
 /-!
 # Filler E1: `Tc_indep`
@@ -10,7 +12,7 @@ equalities (admissibility, regions), `ν_c(a) - ν_{c'}(a) = -[c' < Re a < c] + 
 two residue sums.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

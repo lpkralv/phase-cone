@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M4b.Skeleton
+module
+
+public import GoldbachBoundaries.Paper2.M4b.Skeleton
 
 /-!
 # Paper 2, Milestone M5 (Theorems G and F): definitions and small facts
@@ -34,7 +36,7 @@ and a concrete `H_k`, with every property the next step uses ((i)-(iv) of the th
 * `H0f = (z - 1)(w - 1)` (a copy of `Statements.lean`'s `H0`, which this tree cannot import).
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

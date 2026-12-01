@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M1.Defs
+module
+
+public import GoldbachBoundaries.Paper2.M1.Defs
 
 /-!
 # M1: the singularities of `Q` without RH (`nr:lem:Q` (i), (ii))
@@ -22,7 +24,7 @@ use: `isQCont_order_ge` to `Fill/isQCont_eventuallyEq.lean`. This file keeps the
 lemmas that use none of them.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

@@ -1,15 +1,17 @@
-import GoldbachBoundaries.Paper2.M3.Real
-import GoldbachBoundaries.Paper2.M3.Fill.Mcal_eq_formula
-import GoldbachBoundaries.Paper2.M3.Fill.analyticAt_Mform_of_eq_T
-import GoldbachBoundaries.Paper2.M3.Fill.hasResidue_two_of_codiscrete
-import GoldbachBoundaries.Paper2.M3.Fill.integrableOn_Theta_Ioi
-import GoldbachBoundaries.Paper2.M3.Fill.integrableOn_hErr_sq_cpow_of_mem
-import GoldbachBoundaries.Paper2.M3.Fill.mem_mellinConvSet_of_two_lt
-import GoldbachBoundaries.Paper2.M3.Fill.meromorphicOn_Mform
-import GoldbachBoundaries.Paper2.M3.Fill.order_residue_of_tendsto_ofReal
-import GoldbachBoundaries.Paper2.M3.Fill.tendsto_mul_Theta
-import GoldbachBoundaries.Paper2.M3.Fill.tendsto_sub_two_mul_Gamma_T
-import GoldbachBoundaries.Paper2.M3.Fill.tendsto_sub_two_mul_Mcal
+module
+
+public import GoldbachBoundaries.Paper2.M3.Real
+public import GoldbachBoundaries.Paper2.M3.Fill.Mcal_eq_formula
+public import GoldbachBoundaries.Paper2.M3.Fill.analyticAt_Mform_of_eq_T
+public import GoldbachBoundaries.Paper2.M3.Fill.hasResidue_two_of_codiscrete
+public import GoldbachBoundaries.Paper2.M3.Fill.integrableOn_Theta_Ioi
+public import GoldbachBoundaries.Paper2.M3.Fill.integrableOn_hErr_sq_cpow_of_mem
+public import GoldbachBoundaries.Paper2.M3.Fill.mem_mellinConvSet_of_two_lt
+public import GoldbachBoundaries.Paper2.M3.Fill.meromorphicOn_Mform
+public import GoldbachBoundaries.Paper2.M3.Fill.order_residue_of_tendsto_ofReal
+public import GoldbachBoundaries.Paper2.M3.Fill.tendsto_mul_Theta
+public import GoldbachBoundaries.Paper2.M3.Fill.tendsto_sub_two_mul_Gamma_T
+public import GoldbachBoundaries.Paper2.M3.Fill.tendsto_sub_two_mul_Mcal
 
 /-!
 # M3: the Mellin transform of `h²` (`nr:lem:hsq`)
@@ -31,7 +33,7 @@ The target `lem_hsq_proof` is at the end of this file (`Mellin.lean` and `Test.l
 `analyticAt_Mform_of_eq_T` relate `Mform F` to `𝓜` on `σ > 2`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

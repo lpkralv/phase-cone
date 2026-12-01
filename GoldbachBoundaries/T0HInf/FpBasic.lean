@@ -1,8 +1,10 @@
-import GoldbachBoundaries.T0HInf.Defs
-import Mathlib.Analysis.Calculus.SmoothSeries
+module
+
+public import GoldbachBoundaries.T0HInf.Defs
+public import Mathlib.Analysis.Calculus.SmoothSeries
 
 /-! Positive prime moments give uniform convergence, the derivative, and exponential tails. -/
-noncomputable section
+@[expose] public noncomputable section
 open Complex Filter Topology Set Metric MeasureTheory
 namespace GoldbachBoundaries.T0HInf
 open GoldbachBoundaries Paper2

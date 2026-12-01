@@ -1,10 +1,12 @@
-import GoldbachBoundaries.Paper2.M2.Single
-import GoldbachBoundaries.Paper2.M2.Fill.cor_LW_branch
-import GoldbachBoundaries.Paper2.M2.Fill.cor_LW_ext
-import GoldbachBoundaries.Paper2.M2.Fill.eventuallyEq_codiscreteWithin_of_nhdsNE
-import GoldbachBoundaries.Paper2.M2.Fill.exists_imagAxis_mem
-import GoldbachBoundaries.Paper2.M2.Fill.neg_deriv_eventuallyEq_Qcont_of_isPBranch
-import GoldbachBoundaries.Paper2.M2.Fill.singleRep_points_infinite
+module
+
+public import GoldbachBoundaries.Paper2.M2.Single
+public import GoldbachBoundaries.Paper2.M2.Fill.cor_LW_branch
+public import GoldbachBoundaries.Paper2.M2.Fill.cor_LW_ext
+public import GoldbachBoundaries.Paper2.M2.Fill.eventuallyEq_codiscreteWithin_of_nhdsNE
+public import GoldbachBoundaries.Paper2.M2.Fill.exists_imagAxis_mem
+public import GoldbachBoundaries.Paper2.M2.Fill.neg_deriv_eventuallyEq_Qcont_of_isPBranch
+public import GoldbachBoundaries.Paper2.M2.Fill.singleRep_points_infinite
 
 /-!
 # M2: the theorem of Landau–Walfisz (`nr:cor:LW`)
@@ -32,7 +34,7 @@ lemmas `poles_Qc_accumulate` and `noMeromorphicExtensionAt_Qcont`, which use `si
 end of `Fill/singleRep_points_infinite.lean`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

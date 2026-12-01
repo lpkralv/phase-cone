@@ -1,10 +1,12 @@
-import GoldbachBoundaries.Phi2HInf.Defs
-import GoldbachBoundaries.Phi2.Proof.Defs
+module
+
+public import GoldbachBoundaries.Phi2HInf.Defs
+public import GoldbachBoundaries.Phi2.Proof.Defs
 
 /-! Route B §§4–6: definitions only. Ordered pairs count a diagonal once.
 The critical family is a subtype, with no global RH assumption. -/
 
-noncomputable section
+@[expose] public noncomputable section
 open Complex Filter Topology Set Metric MeasureTheory
 namespace GoldbachBoundaries.Phi2HInf
 open GoldbachBoundaries Phi2Proof

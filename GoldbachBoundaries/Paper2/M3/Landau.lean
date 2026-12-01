@@ -1,8 +1,10 @@
-import GoldbachBoundaries.Paper2.M3.Hsq
-import GoldbachBoundaries.Paper2.M3.Fill.differentiableOn_laplace
-import GoldbachBoundaries.Paper2.M3.Fill.integrableOn_laplace_of_lt
-import GoldbachBoundaries.Paper2.M3.Fill.iteratedDeriv_laplace
-import GoldbachBoundaries.Paper2.M3.Fill.laplace_no_extension
+module
+
+public import GoldbachBoundaries.Paper2.M3.Hsq
+public import GoldbachBoundaries.Paper2.M3.Fill.differentiableOn_laplace
+public import GoldbachBoundaries.Paper2.M3.Fill.integrableOn_laplace_of_lt
+public import GoldbachBoundaries.Paper2.M3.Fill.iteratedDeriv_laplace
+public import GoldbachBoundaries.Paper2.M3.Fill.laplace_no_extension
 
 /-!
 # M3: Landau's theorem on Laplace transforms of non-negative functions (`nr:lem:Landau`)
@@ -17,7 +19,7 @@ Tonelli turns that series into `∫_0^∞ φ(u)e^{-s₁u} du < ∞`, contradicti
 The target `lem_Landau_proof` is at the end of this file (`Mellin.lean` uses it).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

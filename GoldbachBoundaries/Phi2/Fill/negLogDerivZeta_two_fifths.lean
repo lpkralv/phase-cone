@@ -1,10 +1,12 @@
-import GoldbachBoundaries.Phi2.Fill.BCommon
+module
+
+public import GoldbachBoundaries.Phi2.Fill.BCommon
 
 /-! Filler B: `negLogDerivZeta_two_fifths` (`M2Explicit.lean`). The case `σ = 2/5` of `fillB_line_log_bound`
 (RH: every zero is at distance `≥ 1/10` from the line; paper 2's `exists_sep_bound_nonneg` for `|y| ≥ 2`, continuity
 on `|y| ≤ 2`). -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics ComplexConjugate
 

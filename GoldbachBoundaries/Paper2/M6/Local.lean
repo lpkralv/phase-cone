@@ -1,8 +1,10 @@
-import GoldbachBoundaries.Paper2.M6.Branch
-import GoldbachBoundaries.Paper2.M6.Fill.exists_E_pole
-import GoldbachBoundaries.Paper2.M6.Fill.isClosed_rayFrom
-import GoldbachBoundaries.Paper2.M6.Fill.hasDerivAt_log_ray
-import GoldbachBoundaries.Paper2.M6.Fill.eventuallyEq_add_const_of_hasDerivAt
+module
+
+public import GoldbachBoundaries.Paper2.M6.Branch
+public import GoldbachBoundaries.Paper2.M6.Fill.exists_E_pole
+public import GoldbachBoundaries.Paper2.M6.Fill.isClosed_rayFrom
+public import GoldbachBoundaries.Paper2.M6.Fill.hasDerivAt_log_ray
+public import GoldbachBoundaries.Paper2.M6.Fill.eventuallyEq_add_const_of_hasDerivAt
 
 /-!
 # M6: `P` near a point of `Σ` (`cl:lem:P`(iv), local form)
@@ -17,7 +19,7 @@ with `Res_a(Qcont) = R_a = -c_a` (M1's `hasResidue_Qcont_Rcoef`). The branch of 
 (Z1) is not used.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

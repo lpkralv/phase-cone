@@ -1,5 +1,7 @@
-import GoldbachBoundaries.Paper2.M3.Mellin
-import GoldbachBoundaries.Paper2.M3.Fill.order_Mform_nonneg_of_test
+module
+
+public import GoldbachBoundaries.Paper2.M3.Mellin
+public import GoldbachBoundaries.Paper2.M3.Fill.order_Mform_nonneg_of_test
 
 /-!
 # M3: the RH test (`nr:thm:test` = Theorem C (c), `nr:cor:test`)
@@ -25,7 +27,7 @@ non-zero residue), `←` is the sufficiency of `thm_test_proof` with `U = ℍ`, 
 The targets are at the end of the file.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

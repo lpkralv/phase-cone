@@ -1,8 +1,10 @@
-import GoldbachBoundaries.Paper2.M2.Defs
-import GoldbachBoundaries.Paper2.M2.Fill.ncard_zeros_im_Icc_le
-import GoldbachBoundaries.Paper2.M2.Fill.norm_Rcoef_le_log
-import GoldbachBoundaries.Paper2.M2.Fill.poleSetQ_window_count
-import GoldbachBoundaries.Paper2.M2.Fill.zetaMult_le_log
+module
+
+public import GoldbachBoundaries.Paper2.M2.Defs
+public import GoldbachBoundaries.Paper2.M2.Fill.ncard_zeros_im_Icc_le
+public import GoldbachBoundaries.Paper2.M2.Fill.norm_Rcoef_le_log
+public import GoldbachBoundaries.Paper2.M2.Fill.poleSetQ_window_count
+public import GoldbachBoundaries.Paper2.M2.Fill.zetaMult_le_log
 
 /-!
 # M2: sizes and counts of the residues of `Q` (`nr:lem:Q`(iii))
@@ -26,7 +28,7 @@ The target `lem_Q_iii_proof` is at the end of this file (later files use it).
 sketch as docstring; the fill files import `Defs.lean` (and each other where needed), and this file imports them.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

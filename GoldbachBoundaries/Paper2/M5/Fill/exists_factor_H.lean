@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M5.Fill.F4Common
+module
+
+public import GoldbachBoundaries.Paper2.M5.Fill.F4Common
 
 /-!
 # Filler F4: `exists_factor_H`
@@ -9,7 +11,7 @@ import GoldbachBoundaries.Paper2.M5.Fill.F4Common
 factorization applied to `G₁` with the variables swapped gives `G₁ = (w - 1)G`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

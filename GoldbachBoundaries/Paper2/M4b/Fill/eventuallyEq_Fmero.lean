@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M4b.Fill.meromorphicOn_Fmero
+module
+
+public import GoldbachBoundaries.Paper2.M4b.Fill.meromorphicOn_Fmero
 
 /-!
 # M4b filler C1: `eventuallyEq_Fmero`
@@ -7,7 +9,7 @@ Identity theorem on the connected `ℍ_L`: at one point of `R_L` both `F` and `F
 agree off a discrete subset of `ℍ_L`, hence on a punctured neighbourhood of every point of the open `ℍ_L`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

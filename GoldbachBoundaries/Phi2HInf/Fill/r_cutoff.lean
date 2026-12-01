@@ -1,6 +1,8 @@
-import GoldbachBoundaries.Phi2HInf.Proof.RDefs
+module
 
-noncomputable section
+public import GoldbachBoundaries.Phi2HInf.Proof.RDefs
+
+public noncomputable section
 open Complex Filter Topology Set Metric MeasureTheory
 namespace GoldbachBoundaries.Phi2HInf
 open GoldbachBoundaries Paper2 Phi2Proof PhiRProof

@@ -1,7 +1,9 @@
-import GoldbachBoundaries.PhiR.Defs
-import GoldbachBoundaries.Paper2.Defs
-import GoldbachBoundaries.Phi2HInf.Defs
-import Mathlib.NumberTheory.LSeries.PrimesInAP
+module
+
+public import GoldbachBoundaries.PhiR.Defs
+public import GoldbachBoundaries.Paper2.Defs
+public import GoldbachBoundaries.Phi2HInf.Defs
+public import Mathlib.NumberTheory.LSeries.PrimesInAP
 
 /-!
 # Natural boundaries for Goldbach series in the residue class one
@@ -10,7 +12,7 @@ The boundary theorems assert continuation and the natural boundary under ordinar
 are explicit hypotheses.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Set
 open scoped Topology

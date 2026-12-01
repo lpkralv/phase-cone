@@ -1,9 +1,11 @@
-import GoldbachBoundaries.ResidueClass.LFunctionGrowth
-import Zeta.Gamma.DigammaStirling
+module
+
+public import GoldbachBoundaries.ResidueClass.LFunctionGrowth
+public import Zeta.Gamma.DigammaStirling
 
 /-! # Reflection for the local Dirichlet log-derivative estimate -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Set
 open scoped Topology Classical

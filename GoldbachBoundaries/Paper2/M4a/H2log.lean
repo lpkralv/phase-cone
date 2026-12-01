@@ -1,6 +1,8 @@
-import GoldbachBoundaries.Paper2.M4a.Jseg
-import GoldbachBoundaries.Paper2.M4a.Fill.hasDerivAt_Jseg_of_H2b
-import GoldbachBoundaries.Paper2.M4a.Fill.meromorphicOn_H2b_rhs
+module
+
+public import GoldbachBoundaries.Paper2.M4a.Jseg
+public import GoldbachBoundaries.Paper2.M4a.Fill.hasDerivAt_Jseg_of_H2b
+public import GoldbachBoundaries.Paper2.M4a.Fill.meromorphicOn_H2b_rhs
 
 /-!
 # M4a: the two sufficient conditions for (H2-log)
@@ -16,7 +18,7 @@ particular along the segment `[a, L(s) - b]` for `s ∈ D_L`. Differentiating `J
 = (ℓ - θ) g(L(s) - b - θs) + θ g(a - θs)`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

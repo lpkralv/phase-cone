@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M5.Fill.T2Common
+module
+
+public import GoldbachBoundaries.Paper2.M5.Fill.T2Common
 
 /-!
 # Fill: `norm_TkIntegrand_le_far`
@@ -8,7 +10,7 @@ import GoldbachBoundaries.Paper2.M5.Fill.T2Common
 with `ε = min_K σ - c₂ - 1/2` gives `|Qcont(s - w)| ≤ C log|Im(s - w)| ≤ C(1 + T)(1 + |Im w|)`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 

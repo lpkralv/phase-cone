@@ -1,6 +1,8 @@
-import GoldbachBoundaries.TIdentity.G7d_QcontBound
-import GoldbachBoundaries.TIdentity.G8b_IntegrableOneLt
-import GoldbachBoundaries.TIdentity.G8c_IntegrableRH
+module
+
+public import GoldbachBoundaries.TIdentity.G7d_QcontBound
+public import GoldbachBoundaries.TIdentity.G8b_IntegrableOneLt
+public import GoldbachBoundaries.TIdentity.G8c_IntegrableRH
 
 /-!
 # G8d: the contour shift of step (1)
@@ -11,7 +13,7 @@ import GoldbachBoundaries.TIdentity.G8c_IntegrableRH
 `analyticAt_Qcont_of_RH` (shared with G8c) is in `Basic.lean`.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 open scoped Interval

@@ -1,4 +1,6 @@
-import GoldbachBoundaries.ThmA.G13_Continuation
+module
+
+public import GoldbachBoundaries.ThmA.G13_Continuation
 
 /-!
 # Filler: `exists_continuationAlong_of_uniform` (G13b)
@@ -10,7 +12,7 @@ family at every point of `D_i`, with `F_{i+1} =ᶠ F_i` at `γ t_{i+1}`; neighbo
 convex overlap `D_i ∩ D_{i+1}` (identity theorem). Put `f t = F_{k t}`, `k t = min ⌊tM⌋ (M-1)`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric
 

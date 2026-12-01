@@ -1,9 +1,11 @@
-import GoldbachBoundaries.T0HInf.PrimeExplicitValue
-import GoldbachBoundaries.T0HInf.ZeroFilter
-import GoldbachBoundaries.T0HInf.InverseFilter
+module
+
+public import GoldbachBoundaries.T0HInf.PrimeExplicitValue
+public import GoldbachBoundaries.T0HInf.ZeroFilter
+public import GoldbachBoundaries.T0HInf.InverseFilter
 
 /-! The filtered explicit formula with both absolutely convergent remainder integrals. -/
-noncomputable section
+@[expose] public noncomputable section
 open Complex Filter Topology Set Metric MeasureTheory
 namespace GoldbachBoundaries.T0HInf
 open GoldbachBoundaries Paper2

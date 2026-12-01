@@ -1,11 +1,13 @@
-import GoldbachBoundaries.ThmA.G16_Decomp
-import GoldbachBoundaries.ThmA.Fill.FCommon
-import GoldbachBoundaries.ThmA.Fill.Pv_spec
-import GoldbachBoundaries.ThmA.Fill.analyticAt_N1A
-import GoldbachBoundaries.ThmA.Fill.analyticOn_Dc
-import GoldbachBoundaries.ThmA.Fill.decomp_exists
+module
 
-noncomputable section
+public import GoldbachBoundaries.ThmA.G16_Decomp
+public import GoldbachBoundaries.ThmA.Fill.FCommon
+public import GoldbachBoundaries.ThmA.Fill.Pv_spec
+public import GoldbachBoundaries.ThmA.Fill.analyticAt_N1A
+public import GoldbachBoundaries.ThmA.Fill.analyticOn_Dc
+public import GoldbachBoundaries.ThmA.Fill.decomp_exists
+
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory
 open scoped Interval

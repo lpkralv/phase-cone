@@ -1,7 +1,9 @@
-import GoldbachBoundaries.Phi2.Proof.M4NonCancel
-import GoldbachBoundaries.TBoundary
+module
 
-noncomputable section
+public import GoldbachBoundaries.Phi2.Proof.M4NonCancel
+public import GoldbachBoundaries.TBoundary
+
+public noncomputable section
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics ComplexConjugate
 namespace GoldbachBoundaries.Phi2Proof
 open GoldbachBoundaries GoldbachBoundaries.Paper2

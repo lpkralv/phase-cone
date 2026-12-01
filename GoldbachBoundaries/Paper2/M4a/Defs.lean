@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M1.Skeleton
+module
+
+public import GoldbachBoundaries.Paper2.M1.Skeleton
 
 /-!
 # Paper 2, Milestone M4a (the kernel class, Section 4): definitions and small facts
@@ -7,7 +9,7 @@ Everything in this file has a real proof. The one new definition is `lineCoeff`,
 function of two variables in the first variable along a complex line `z = c₀ + c₁ s` (used for (K4), `Restrict.lean`).
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

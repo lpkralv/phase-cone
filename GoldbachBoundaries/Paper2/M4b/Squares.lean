@@ -1,5 +1,7 @@
-import GoldbachBoundaries.Paper2.M4b.T0
-import GoldbachBoundaries.Paper2.M4b.Fill.hypR_kerSq
+module
+
+public import GoldbachBoundaries.Paper2.M4b.T0
+public import GoldbachBoundaries.Paper2.M4b.Fill.hypR_kerSq
 
 /-!
 # M4b: the hypotheses for `∑(p²+q²)^{-s}` (`cl:ex:squares`)
@@ -9,7 +11,7 @@ import GoldbachBoundaries.Paper2.M4b.Fill.hypR_kerSq
 `thm_class_H3_of_K4_proof` with `𝔟(1) ≠ 0`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

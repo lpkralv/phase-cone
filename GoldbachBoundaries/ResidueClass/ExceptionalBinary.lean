@@ -1,10 +1,12 @@
-import GoldbachBoundaries.ResidueClass.BinaryBoundary
-import GoldbachBoundaries.ResidueClass.ExceptionalMellin
-import GoldbachBoundaries.ResidueClass.PrimitiveLocalProof
+module
+
+public import GoldbachBoundaries.ResidueClass.BinaryBoundary
+public import GoldbachBoundaries.ResidueClass.ExceptionalMellin
+public import GoldbachBoundaries.ResidueClass.PrimitiveLocalProof
 
 /-! # The class-one binary boundary with finitely many exceptional zeros -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Set MeasureTheory Topology
 

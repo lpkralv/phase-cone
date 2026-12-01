@@ -1,10 +1,12 @@
-import GoldbachBoundaries.Paper2.M1.BNumbers
-import GoldbachBoundaries.Paper2.M1.Fill.BCommon
-import GoldbachBoundaries.Paper2.M1.Fill.finite_zeros_re_gt
-import GoldbachBoundaries.Paper2.M1.Fill.half_le_Binf
+module
+
+public import GoldbachBoundaries.Paper2.M1.BNumbers
+public import GoldbachBoundaries.Paper2.M1.Fill.BCommon
+public import GoldbachBoundaries.Paper2.M1.Fill.finite_zeros_re_gt
+public import GoldbachBoundaries.Paper2.M1.Fill.half_le_Binf
 /-! Filler group B: `Fdelta_spec` (`BNumbers.lean`). -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

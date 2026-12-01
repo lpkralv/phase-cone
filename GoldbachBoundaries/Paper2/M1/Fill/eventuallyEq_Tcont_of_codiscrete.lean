@@ -1,7 +1,9 @@
-import GoldbachBoundaries.Paper2.M1.Residue
-import GoldbachBoundaries.Paper2.M1.Fill.Binf_le_Bsup_le_one
-import GoldbachBoundaries.Paper2.M1.Fill.Tc_eq_T
-import GoldbachBoundaries.Paper2.M1.Fill.Tcont_props
+module
+
+public import GoldbachBoundaries.Paper2.M1.Residue
+public import GoldbachBoundaries.Paper2.M1.Fill.Binf_le_Bsup_le_one
+public import GoldbachBoundaries.Paper2.M1.Fill.Tc_eq_T
+public import GoldbachBoundaries.Paper2.M1.Fill.Tcont_props
 
 /-!
 # Fill: `eventuallyEq_Tcont_of_codiscrete`
@@ -12,7 +14,7 @@ The generalisation of paper 1's `eventuallyEq_nhdsNE_of_agree_halfPlane_two` (`T
 order is `⊤` everywhere there.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

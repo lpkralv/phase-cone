@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Paper2.M1.Assembly
+module
+
+public import GoldbachBoundaries.Paper2.M1.Assembly
 
 /-!
 # Paper 2, Milestone M2 (Theorem B of paper 2): definitions
@@ -25,7 +27,7 @@ that a later file needs is proved in its own file, so a filler of a later lemma 
 * `LambdaSet y ε`: the set of `prop_Lambda`.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

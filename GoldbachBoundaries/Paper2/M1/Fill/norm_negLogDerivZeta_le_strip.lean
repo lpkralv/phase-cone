@@ -1,11 +1,13 @@
-import GoldbachBoundaries.Paper2.M1.Growth
-import GoldbachBoundaries.Paper2.M1.Fill.BCommon
-import GoldbachBoundaries.Paper2.M1.Fill.sum_zetaMult_window_le
+module
+
+public import GoldbachBoundaries.Paper2.M1.Growth
+public import GoldbachBoundaries.Paper2.M1.Fill.BCommon
+public import GoldbachBoundaries.Paper2.M1.Fill.sum_zetaMult_window_le
 
 /-! Filler group B: `norm_negLogDerivZeta_le_strip` (`Growth.lean`). (Z3) with every zero of its window at
 distance `≥ δ` from `w` (good height), and the window count of `sum_zetaMult_window_le`. -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

@@ -1,15 +1,17 @@
-import GoldbachBoundaries.Paper2.M2.Rigidity
-import GoldbachBoundaries.Paper2.M2.Fill.Nzero_le_mul_log
-import GoldbachBoundaries.Paper2.M2.Fill.Rcoef_div_of_isSingleRep
-import GoldbachBoundaries.Paper2.M2.Fill.eventually_four_mul_log_le
-import GoldbachBoundaries.Paper2.M2.Fill.eventually_le_sq_div_log_sq
-import GoldbachBoundaries.Paper2.M2.Fill.ncard_lineZeros_window_ge
-import GoldbachBoundaries.Paper2.M2.Fill.ncard_notGood_le
-import GoldbachBoundaries.Paper2.M2.Fill.ncard_primes_window_ge
-import GoldbachBoundaries.Paper2.M2.Fill.ncard_zeros_le_Nzero
-import GoldbachBoundaries.Paper2.M2.Fill.singlePairs_bounds
-import GoldbachBoundaries.Paper2.M2.Fill.singlePairs_finite_ncard_ge
-import GoldbachBoundaries.Paper2.M2.Fill.singlePairs_injOn
+module
+
+public import GoldbachBoundaries.Paper2.M2.Rigidity
+public import GoldbachBoundaries.Paper2.M2.Fill.Nzero_le_mul_log
+public import GoldbachBoundaries.Paper2.M2.Fill.Rcoef_div_of_isSingleRep
+public import GoldbachBoundaries.Paper2.M2.Fill.eventually_four_mul_log_le
+public import GoldbachBoundaries.Paper2.M2.Fill.eventually_le_sq_div_log_sq
+public import GoldbachBoundaries.Paper2.M2.Fill.ncard_lineZeros_window_ge
+public import GoldbachBoundaries.Paper2.M2.Fill.ncard_notGood_le
+public import GoldbachBoundaries.Paper2.M2.Fill.ncard_primes_window_ge
+public import GoldbachBoundaries.Paper2.M2.Fill.ncard_zeros_le_Nzero
+public import GoldbachBoundaries.Paper2.M2.Fill.singlePairs_bounds
+public import GoldbachBoundaries.Paper2.M2.Fill.singlePairs_finite_ncard_ge
+public import GoldbachBoundaries.Paper2.M2.Fill.singlePairs_injOn
 
 /-!
 # M2: single-representation points on the critical line (`nr:thm:single`)
@@ -32,7 +34,7 @@ docstring; the fill files import `Rigidity.lean` (and each other where needed), 
 of the group B lemmas are the `<name>B` lemmas of `Fill/BCommon.lean`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

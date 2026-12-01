@@ -1,5 +1,7 @@
-import GoldbachBoundaries.ThmA.G16_Decomp
-import GoldbachBoundaries.ThmA.Fill.differentiableOn_intervalIntegral_of_continuousOn
+module
+
+public import GoldbachBoundaries.ThmA.G16_Decomp
+public import GoldbachBoundaries.ThmA.Fill.differentiableOn_intervalIntegral_of_continuousOn
 
 /-!
 # Fill, Group E: shared facts about `L(t) = ∫_𝒮 Γ(x) t^{-x} dx` and `Y` (owner: M0 filler)
@@ -16,7 +18,7 @@ Throughout `x_u = 1 - u v`, `u ∈ [0, 1-b]`, `Re x_u = 1 - u ∈ [b, 1]`.
 * `analyticOnNhd_Yf`: `Y` is holomorphic off `𝒮`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory
 open scoped Interval
