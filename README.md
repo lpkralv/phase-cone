@@ -8,17 +8,19 @@ This Lean 4 project accompanies three papers by Louis P. Slothouber on non-cance
 - [The natural boundary of the filtered prime-pair Dirichlet series](t0-boundary/README.md)
 - [Natural boundaries and real-point limits for class-one Goldbach series](class-one/README.md)
 
-Each paper's README maps its numbered results to the Lean files and summarizes the premises and scope. Each paper's appendix gives the exact hypotheses of its declarations. The [source manifest](MANIFEST.md) lists the local import closure for each paper.
+Each paper's README maps its numbered results to the Lean files and summarizes the premises and scope. The source manifest lists the local import closure for each paper. [Source manifest](MANIFEST.md)
+
+For the cone and T₀ submissions, the Challenge files give the complete signatures. The cone paper’s Appendix A prints the polynomial sector theorem and shared definitions and describes the other numbered declarations. The T₀ appendix prints Theorem 5.1. [Cone Challenge](Palomar/PhaseCone/Challenge.lean) · [T₀ Challenge](Palomar/T0Boundary/Challenge.lean)
 
 The declaration lists omit shared Lean and Mathlib vocabulary such as `Complex.Gamma`, `MeromorphicOn` and `Tendsto`.
 
 ## Release
 
-Repository: https://github.com/lpkralv/phase-cone (release tag `v1.2`; `v1.0` is the version the papers first cited, and class-one v3 cites `v1.2`). One build from a clean clone checks the Lean results of all three papers. The papers are posted on Hexagon and Zenodo:
+The cone and T₀ papers cite repository release `v1.0` with Lean 4.34.0. Class-one v3 cites release `v1.2`. The Palomar submission branch uses Lean 4.35.0. One build from a clean clone checks the Lean results of all three papers. [Repository](https://github.com/lpkralv/phase-cone)
 
-- Phase cones for Gamma-weighted atoms of additive Dirichlet series: [hexagon:2611.01111](https://hexagonmath.org/2611.01111), doi:[10.5281/zenodo.24550714](https://doi.org/10.5281/zenodo.24550714)
-- The natural boundary of the filtered prime-pair Dirichlet series: [hexagon:2611.01112](https://hexagonmath.org/2611.01112), doi:[10.5281/zenodo.24551160](https://doi.org/10.5281/zenodo.24551160)
-- Natural boundaries and real-point limits for class-one Goldbach series: [hexagon:2611.01114](https://hexagonmath.org/2611.01114), doi:[10.5281/zenodo.24551268](https://doi.org/10.5281/zenodo.24551268)
+- Phase cones for Gamma-weighted atoms of additive Dirichlet series. The corrected text is Hexagon v1 and Zenodo v2. The T₀ and class-one papers cite the pre-correction Zenodo v1. [Hexagon 2611.01111v1](https://hexagonmath.org/2611.01111v1) · [Zenodo v2](https://doi.org/10.5281/zenodo.24551931) · [Zenodo v1](https://doi.org/10.5281/zenodo.24550714)
+- The natural boundary of the filtered prime-pair Dirichlet series, Hexagon and Zenodo v1. [Hexagon 2611.01112v1](https://hexagonmath.org/2611.01112v1) · [Zenodo v1](https://doi.org/10.5281/zenodo.24551160)
+- Natural boundaries and real-point limits for class-one Goldbach series. The class-one submission cites v3, and the cone paper’s bibliography cites v1. [Hexagon 2611.01114v3](https://hexagonmath.org/2611.01114v3) · [Zenodo v3](https://doi.org/10.5281/zenodo.24613364) · [Hexagon 2611.01114v1](https://hexagonmath.org/2611.01114v1) · [Zenodo v1](https://doi.org/10.5281/zenodo.24551268)
 
 ## Changes in v1.2
 
@@ -54,7 +56,7 @@ The local `GoldbachBoundaries` development has five `sorry` placeholders in `Pap
 
 ## Use of AI
 
-Louis P. Slothouber posed the research questions, directed the investigation and designed the verification process. Anthropic Claude and OpenAI GPT models did much of the mathematical work, reviewed the arguments and wrote the Lean development. Slothouber relies on the Lean kernel and the axiom checks for the formal proofs. No human mathematician has checked the proofs line by line. Slothouber takes responsibility for the work.
+Louis P. Slothouber posed the research questions, chose the research direction and designed the verification process. Anthropic Claude and OpenAI GPT models did much of the mathematical work, reviewed the arguments and wrote the Lean development. A GPT model drafted the cone and T₀ manuscripts, and a Claude model revised them. Slothouber relies on the Lean kernel and the axiom checks for the formal proofs. No human mathematician has checked the proofs line by line. Slothouber takes responsibility for the work.
 
 ## Corrections and licenses
 
@@ -76,6 +78,7 @@ and Comparator configuration.
 | T₀ boundary | [formalization.yaml](t0-boundary/formalization.yaml) | [comparator.json](t0-boundary/comparator.json) |
 | Class-one Goldbach series | [formalization.yaml](class-one/formalization.yaml) | [comparator.json](class-one/comparator.json) |
 
-The metadata gives the current paper records, the assumptions and the exact
-correspondence with the registered statements. The mechanical preflight runs
-each package against the same commit. [Palomar workflow](.github/workflows/palomar.yml)
+The metadata gives versioned paper records, the assumptions and the source
+correspondence for the statements selected for comparison. Supply the metadata
+and Comparator paths in the table explicitly for the pinned submission commit.
+The mechanical preflight passes these paths and the same commit SHA to each package run. [Palomar workflow](.github/workflows/palomar.yml)

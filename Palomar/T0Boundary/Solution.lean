@@ -58,18 +58,23 @@ def zetaMult (ρ : ℂ) : ℕ := ((meromorphicOrderAt riemannZeta ρ).untopD 0).
 /-- The Möbius function, cast to complex values. -/
 abbrev mu (n : ℕ) : ℂ := ((ArithmeticFunction.moebius n : ℤ) : ℂ)
 
-/-- The punctured limit of (z − a) f(z) as z tends to a equals c. At a meromorphic germ of order at
-least −1, c is the Laurent residue. -/
+/-- A finite punctured product limit. As `z` tends to `a` with `z ≠ a`, `(z − a) f(z)` tends to `c`.
+For a meromorphic germ this allows a regular point or a simple pole, with `c` equal to its Laurent
+residue. -/
 def HasResidue (f : ℂ → ℂ) (a c : ℂ) : Prop :=
   Tendsto (fun s => (s - a) * f s) (𝓝[≠] a) (𝓝 c)
 
-/-- For every positive-radius disc centered at z₀ there is no meromorphic function on the disc that
-agrees with F on its overlap with U except on a set with no accumulation point in the overlap. -/
+/-- For a total function `F : ℂ → ℂ` and any `U ⊆ ℂ`, no positive-radius open disc centered at `z₀`
+admits a meromorphic function agreeing with `F` on the overlap with `U` off a relatively closed
+discrete set there. -/
 def NoMeromorphicExtensionAt (F : ℂ → ℂ) (U : Set ℂ) (z₀ : ℂ) : Prop :=
   ∀ r : ℝ, 0 < r → ¬ ∃ f : ℂ → ℂ, MeromorphicOn f (ball z₀ r) ∧
     f =ᶠ[codiscreteWithin (ball z₀ r ∩ U)] F
 
-/-- No point of L admits a meromorphic extension of F from U in the sense of NoMeromorphicExtensionAt. -/
+/-- For arbitrary subsets `U, L ⊆ ℂ` and a total function `F : ℂ → ℂ`, every point of `L` has the disc
+nonextension property from `U` with codiscrete agreement. Meromorphy of `F` on `U` and containment
+of `L` in the boundary of `U` are separate conditions. Theorem 5.1 supplies meromorphy and
+specifies the half-plane and boundary line. -/
 def IsNaturalBoundary (F : ℂ → ℂ) (U L : Set ℂ) : Prop :=
   ∀ z₀ ∈ L, NoMeromorphicExtensionAt F U z₀
 namespace Phi2HInf
@@ -111,17 +116,18 @@ def Z1 : Prop :=
 def Nzero (t : ℝ) : ℝ :=
   ∑ᶠ ρ ∈ {ρ : ℂ | ρ ∈ NontrivialZeros ∧ 0 < ρ.im ∧ ρ.im ≤ t}, (zetaMult ρ : ℝ)
 
-/-- The paper’s Z2. The Riemann–von Mangoldt formula for N(t) has error O(log t), and N(t + 1) − N(t)
-is bounded by C₁ log(t + 3) for all t ≥ 0 with a common C₁. -/
+/-- The paper’s Z2. The Riemann–von Mangoldt formula for `N(t)` has main term `(t/(2π)) log(t/(2π)) −
+t/(2π)` and error `O(log t)` as `t → +∞`. The increment `N(t + 1) − N(t)` is bounded by `C₁ log(t
++ 3)` for all `t ≥ 0` with a common `C₁`. -/
 def Z2 : Prop :=
   (∃ C : ℝ, ∀ᶠ t in atTop,
       |Nzero t - (t / (2 * Real.pi) * Real.log (t / (2 * Real.pi)) - t / (2 * Real.pi))| ≤
         C * Real.log t) ∧
     ∃ C₁ : ℝ, ∀ t : ℝ, 0 ≤ t → Nzero (t + 1) - Nzero t ≤ C₁ * Real.log (t + 3)
 
-/-- The paper’s Z3. For −1 ≤ Re z ≤ 2 and |Im z| ≥ 2 at points where ζ(z) ≠ 0, the logarithmic
-derivative of ζ differs from the sum of m(ρ)/(z − ρ) over |Im ρ − Im z| ≤ 1 by a uniform O(log |Im
-z|). -/
+/-- The paper’s Z3. For `−1 ≤ Re z ≤ 2` and `|Im z| ≥ 2` where `ζ(z) ≠ 0`, the logarithmic derivative
+of `ζ` differs from the sum of `m(ρ)/(z − ρ)` over distinct nontrivial zeros with `|Im ρ − Im z| ≤
+1` by a uniform `O(log |Im z|)`. -/
 def Z3 : Prop :=
   ∃ C : ℝ, ∀ z : ℂ, -1 ≤ z.re → z.re ≤ 2 → 2 ≤ |z.im| → riemannZeta z ≠ 0 →
     ‖deriv riemannZeta z / riemannZeta z -
@@ -145,8 +151,8 @@ def W0 (s : ℂ) (p q : ℕ) : ℂ :=
 /-- The filtered factor W₀ multiplied by log p log q. -/
 def W0log (s : ℂ) (p q : ℕ) : ℂ := (Real.log p : ℂ) * (Real.log q : ℂ) * W0 s p q
 
-/-- The filtered prime-pair Dirichlet series, summing log p log q W₀ over ordered prime pairs on the
-half-plane of absolute convergence Re s > 2. -/
+/-- The totalized sum of `log p log q W₀` over ordered prime pairs, defined for every complex `s`. The
+proof of Lemma 3.1 establishes absolute convergence on `Re s > 2`. -/
 def T0 (s : ℂ) : ℂ := Dser W0log s
 end Paper2
 namespace TIdentity
@@ -167,7 +173,8 @@ def negLogDerivZeta (z : ℂ) : ℂ := -(deriv riemannZeta z / riemannZeta z)
 /-- The n-th term μ(n)ψ(nz) of the Möbius expansion of the prime log series. -/
 def sigmaTerm (n : ℕ) (z : ℂ) : ℂ := mu n * negLogDerivZeta (n * z)
 
-/-- The Möbius-series expression for the continued prime log series Q(z), with zero n = 0 term. -/
+/-- The totalized Möbius-series expression used for `Q` in the proof of Lemma 3.2. That proof
+establishes agreement with the prime log series on `Re z > 1` and meromorphy on `Re z > 0`. -/
 def Qcont (z : ℂ) : ℂ := ∑' n : ℕ, sigmaTerm n z
 namespace T0HInf
 section
@@ -177,7 +184,8 @@ open Phi2HInf (StirlingStrip)
 /-- The prime heat sum Fₚ(x) = Σₚ log(p) exp(−px), used at x > 0. -/
 abbrev Fp := TIdentity.Fw
 
-/-- The termwise differentiated prime heat sum, giving Fₚ′(x) for x > 0. -/
+/-- The sum obtained by differentiating each prime summand of `Fₚ`. The proof of Lemma 3.1 identifies
+it with `Fₚ′(x)` for `x > 0`. -/
 def FpPrime (x : ℝ) : ℝ :=
   ∑' p : Nat.Primes, -((p : ℕ) : ℝ) * Real.log (p : ℕ) * Real.exp (-((p : ℕ) * x))
 
@@ -226,8 +234,8 @@ def E2 (z : ℂ) : ℂ := ∫ x in Ioi (1 : ℝ), L x ^ 2 * (x : ℂ) ^ (z - 1)
 /-- The single-zero sum S(z) = Σρ Aρ/(z − ρ). -/
 def singleC (z : ℂ) : ℂ := ∑' ρ : NontrivialZeros, zeroCoef ρ / (z - ρ)
 
-/-- The expression for the continued remainder transform R̂ in Proposition 3.3. It subtracts E_L, S and
-k/(z − 1/2) from (1 − z)Γ(z)Q(z). -/
+/-- Totalized expression for the meromorphic germ of the remainder transform in the proof of
+Proposition 3.3. Values at removable singularities are given by Lean’s totalized operations. -/
 def Rhat (z : ℂ) : ℂ :=
   (1 - z) * Gamma z * Qcont z - EL z - singleC z - primeSquareCoef / (z - 1 / 2)
 
@@ -240,9 +248,10 @@ def regularError (E : Finset NontrivialZeros) (x : ℝ) : ℂ :=
 def H (E : Finset NontrivialZeros) (s : ℂ) : ℂ :=
   ∫ x in Ioc (0 : ℝ) 1, regularError E x * (x : ℂ) ^ (s - 1)
 
-/-- The explicit correction W₀ of Proposition 3.3 for a chosen finite set E. Its terms are the tail
-integral of L², the prime-square and single-zero terms, finitely many shifted remainder transforms,
-and H₀. -/
+/-- Totalized expression for the correction `W₀` of Proposition 3.3 for a chosen finite set `E`. Its
+terms are the tail integral of `L²`, the prime-square and single-zero terms, finitely many shifted
+remainder transforms, and `H₀`. Values at removable singularities are given by Lean’s totalized
+operations. -/
 def W (E : Finset NontrivialZeros) (s : ℂ) : ℂ :=
   E2 s + primeSquareCoef ^ 2 / (s - 1) + 2 * primeSquareCoef * singleC (s - 1 / 2) +
     2 * (∑ ρ ∈ E, zeroCoef ρ * Rhat (s - ρ)) + H E s
@@ -256,8 +265,9 @@ def C (s : ℂ) : ℂ := ∑' p : NontrivialZeros × NontrivialZeros,
 def collisionAtom (s : ℂ) : ℂ := ∑' p : Phi2HInf.collisionIdx s,
   zeroCoef p.1.1 * zeroCoef p.1.2
 
-/-- The continuation expression of Proposition 3.3, obtained by dividing C₀ plus the correction W₀ for
-E by Γ. -/
+/-- Totalized continuation expression of Proposition 3.3, obtained by dividing the pair sum `C₀` plus
+the correction `W₀` for `E` by `Γ`. Values at removable singularities are given by Lean’s
+totalized operations. -/
 def T0c (E : Finset NontrivialZeros) (s : ℂ) : ℂ := (C s + W E s) / Gamma s
 
 /-- The Cauchy sum over ordered pairs of critical-line zeros, with numerator Aρ Aρ′ and denominator s −
@@ -275,12 +285,14 @@ namespace PhaseCone
 section
 open Phi2HInf
 
-/-- Theorem 4.1. Assume Stirling on strips, 1/2 ≤ B < 1, Y > 0, a > 0, A ≥ 0, 0 ≤ δ < π(1 − B), and
-real K. There is a uniform U ≥ Y + 1 for |τ| ≤ Y. For an indexed family with both real parts in [1
-− B, B] and constant sum, assume a minimum uᵢ₀ ≥ U with ‖dᵢ₀‖ ≥ a, and a common unit direction ω
-with dᵢ = ω ‖dᵢ‖ exp(iφᵢ) and |φᵢ| ≤ δ. Assume every real unit bin [v, v + 1) is finite and its
-coefficient mass is at most K(v + Y + 4)^A for v ≥ 0. Then the weighted Gamma-product sum converges
-absolutely and is nonzero. -/
+/-- Theorem 4.1. Assume Stirling on strips and fix real `B, Y, K, κ, δ, A` with `1/2 ≤ B < 1`, `Y >
+0`, `κ > 0`, `A ≥ 0` and `0 ≤ δ < π(1 − B)`. Lean names `κ` as `a`. There exists a real `U ≥ Y +
+1` that works for every real `τ` with `|τ| ≤ Y` and every family indexed by `ι : Type` with `bᵢ,
+cᵢ, uᵢ : ℝ` and `dᵢ : ℂ`. Both real parts lie in `[1 − B, B]` and their sum is constant. The
+heights attain a minimum `uᵢ₀ ≥ U` with `‖dᵢ₀‖ ≥ κ`. There is a common unit direction `ω` with `dᵢ
+= ω ‖dᵢ‖ exp(iφᵢ)` and `|φᵢ| ≤ δ` for real `φᵢ`. For every real `v`, the index bin `I(v) = {i | v
+≤ uᵢ < v + 1}` is finite. For `v ≥ 0` the sum of `‖dᵢ‖` over `I(v)` is at most `K(v + Y + 4)^A`.
+The weighted Gamma-product sum converges absolutely and is nonzero. -/
 theorem sum_bKer_ne_zero_sector_poly (hStir : StirlingStrip) {B Y K a δ A : ℝ}
     (hB : 1 / 2 ≤ B) (hB1 : B < 1) (hY : 0 < Y) (ha : 0 < a)
     (hA : 0 ≤ A) (hδ0 : 0 ≤ δ) (hδ : δ < Real.pi * (1 - B)) :
@@ -303,10 +315,11 @@ section
 open Paper2
 open Phi2HInf
 
-/-- Corollary 4.2, shared subfamily argument. Assume Z1, Z2, Stirling on strips, 1/2 ≤ B < 1 and Y > 0.
-There is X > Y such that for |Im s| ≤ Y and an injectively indexed nonempty family of ordered
-nontrivial zero pairs summing to s, if both real parts of every pair lie in [1 − B, B] and both
-ordinates of every pair have modulus greater than X, the sum of Aρ Aρ′ over the family is nonzero. -/
+/-- Auxiliary generalization of the proof of Corollary 4.2. Assume Z1, Z2, Stirling on strips, `1/2 ≤
+B < 1` and `Y > 0`. There is `X > Y` such that for `|Im s| ≤ Y` and an injectively indexed
+nonempty family of ordered nontrivial zero pairs summing to `s`, if both real parts of every pair
+lie in `[1 − B, B]` and both ordinates of every pair have modulus greater than `X`, the sum of `Aρ
+Aρ′` over the family is nonzero. -/
 theorem pair_family_ne_zero_of_large_of_sector (hZ1 : Z1) (hZ2 : Z2) (hStir : StirlingStrip)
     {B Y : ℝ} (hB : 1 / 2 ≤ B) (hB1 : B < 1) (hY : 0 < Y) :
     ∃ X : ℝ, Y < X ∧ ∀ s : ℂ, |s.im| ≤ Y →
@@ -360,8 +373,8 @@ theorem remainder_bound (hH : Hinf) (hZ1 : Z1) (hZ2 : Z2) (hZ3 : Z3)
     ∃ K : ℝ, 0 ≤ K ∧ ∀ x ∈ Ioc (0 : ℝ) 1, ‖R x‖ ≤ K * x ^ (-remainderAbscissa) := by
   exact @GoldbachBoundaries.T0HInf.remainder_bound hH hZ1 hZ2 hZ3 hStir
 
-/-- Lemma 3.1, Mellin square. For complex s with Re s > 2, the Mellin transform of L² converges and
-equals Γ(s)T₀(s). -/
+/-- Lemma 3.1, Mellin square. For complex `s` with `Re s > 2`, the Mellin integral of `L²` over `0 < x
+< ∞` converges and equals `Γ(s)T₀(s)`. -/
 theorem t0_mellin_sq {s : ℂ} (hs : 2 < s.re) :
     MellinConvergent (fun x => L x ^ 2) s ∧ mellin (fun x => L x ^ 2) s = Gamma s * T0 s := by
   exact @GoldbachBoundaries.T0HInf.t0_mellin_sq s hs

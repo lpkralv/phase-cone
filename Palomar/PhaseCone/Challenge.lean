@@ -22,10 +22,11 @@ Infinite sums and integrals use Lean’s totalized sums and Bochner integrals.
 namespace PhaseConePalomar
 namespace Phi2HInf
 
-/-- Stirling on strips. On each fixed strip `x₁ ≤ Re z ≤ x₂` with real `x₁ ≤ x₂`, the relative error of
-the leading Stirling approximation to Gamma is at most `C / |Im z|` for sufficiently large `|Im
-z|`, with a uniform nonnegative constant `C`. The approximation is `exp((z − 1/2) log z − z + (1/2)
-log(2π))`, using the principal complex logarithm. -/
+/-- The strip Stirling proposition assumed by the cone theorems. For every closed strip `x₁ ≤ Re z ≤
+x₂` with real `x₁ ≤ x₂`, there are real constants `C ≥ 0` and `T₀` such that the relative error
+bound `C / |Im z|` holds for every complex `z` in the strip with `|Im z| ≥ T₀`. The leading
+approximation is `exp((z − 1/2) log z − z + (1/2) log(2π))`, using the principal complex
+logarithm. -/
 def StirlingStrip : Prop :=
   ∀ x₁ x₂ : ℝ, x₁ ≤ x₂ → ∃ C T₀ : ℝ, 0 ≤ C ∧
     ∀ z : ℂ, x₁ ≤ z.re → z.re ≤ x₂ → T₀ ≤ |z.im| →
@@ -34,7 +35,9 @@ def StirlingStrip : Prop :=
         C / |z.im| *
           ‖Complex.exp ((z - 1 / 2) * Complex.log z - z + (1 / 2) * Complex.log (2 * (Real.pi : ℂ)))‖
 
-/-- The paper’s Gamma kernel `w_{b,c}(τ,u) = Γ(b + i(u + τ)) Γ(c − iu)`. -/
+/-- The complex Gamma product `Γ(b + i(u + τ)) Γ(c − iu)` for real inputs `b, c, τ, u`. Mathlib’s
+totalized `Complex.Gamma` is zero at the classical poles. The cone strip keeps both factors away
+from those poles. -/
 def bKerH (b c τ u : ℝ) : ℂ :=
   Gamma ((b : ℂ) + (u + τ : ℝ) * I) * Gamma ((c : ℂ) - (u : ℂ) * I)
 end Phi2HInf
@@ -45,27 +48,33 @@ def halfPlane (a : ℝ) : Set ℂ := {s | a < s.re}
 /-- The open half-plane `Re s > 1`. -/
 abbrev HH : Set ℂ := halfPlane 1
 
-/-- No positive-radius disc centered at `z₀` admits a meromorphic function agreeing with `F` on its
-overlap with `U` except on a set with no accumulation point in that overlap. -/
+/-- For a total function `F : ℂ → ℂ` and any `U ⊆ ℂ`, no positive-radius open disc centered at `z₀`
+admits a meromorphic function agreeing with `F` on the overlap with `U` off a relatively closed
+discrete set there. -/
 def NoMeromorphicExtensionAt (F : ℂ → ℂ) (U : Set ℂ) (z₀ : ℂ) : Prop :=
   ∀ r : ℝ, 0 < r → ¬ ∃ f : ℂ → ℂ, MeromorphicOn f (ball z₀ r) ∧
     f =ᶠ[codiscreteWithin (ball z₀ r ∩ U)] F
 
-/-- Every point of `L` has the no-extension property for `F` on `U` with codiscrete agreement. -/
+/-- For arbitrary subsets `U, L ⊆ ℂ` and a total function `F : ℂ → ℂ`, every point of `L` has the disc
+nonextension property from `U` with codiscrete agreement. Meromorphy of `F` on `U` and containment
+of `L` in the boundary of `U` are separate conditions. -/
 def IsNaturalBoundary (F : ℂ → ℂ) (U L : Set ℂ) : Prop :=
   ∀ z₀ ∈ L, NoMeromorphicExtensionAt F U z₀
 namespace PhaseCone
 section
 open Phi2HInf
 
-/-- Corollary 3.2 (squared-logarithm form used in the sector proof of Lemma 3.3). Assume Stirling on
-strips. Fix real `B, Y, K, a, δ` with `1/2 ≤ B < 1`, `Y > 0`, `a > 0` and `0 ≤ δ < π(1 − B)`. For
-every real `τ` with `|τ| ≤ Y`, consider an indexed family of real `bᵢ, cᵢ, uᵢ` and complex `dᵢ`
-with `bᵢ, cᵢ ∈ [1 − B, B]` and constant sum `bᵢ + cᵢ`. The heights attain a minimum `uᵢ₀ ≥ U` with
-`|dᵢ₀| ≥ a`. There is a common unit complex number `ω` and each coefficient is `ω |dᵢ| exp(iφᵢ)`
-for some real `φᵢ` with `|φᵢ| ≤ δ`. Every bin `v ≤ uᵢ < v + 1` is finite for real `v`, and for `v ≥
-0` its coefficient mass is at most `K log²(v + Y + 4)`. There is a uniform `U ≥ Y + 1` for which
-every such Gamma-weighted sum converges absolutely and is nonzero. -/
+/-- Corollary 3.2, same statement in the helper cited in Appendix A for the sector route to Lemma 3.3.
+Assume `StirlingStrip`. Fix real `B, Y, K, a, δ` with `1/2 ≤ B < 1`, `Y > 0`, `a > 0` and `0 ≤ δ <
+π(1 − B)`. There exists a real `U ≥ Y + 1` that works for every real `τ` with `|τ| ≤ Y`, every
+index type `ι : Type`, and every choice of real-valued `b, c, u`, complex coefficients `d` and
+distinguished index `i₀ : ι` satisfying the following conditions. Both `bᵢ, cᵢ ∈ [1 − B, B]`, and
+`bᵢ + cᵢ` is constant. The heights attain their minimum at `i₀`, with `uᵢ₀ ≥ U`. The minimum
+coefficient satisfies `‖dᵢ₀‖ ≥ a`. There is a common unit complex number `ω` with `dᵢ = ω ‖dᵢ‖
+exp(iφᵢ)` for real `φᵢ` with `|φᵢ| ≤ δ`. The index bin `I(v) = {i | v ≤ uᵢ < v + 1}` is finite for
+every real `v`, and its mass, the sum of `‖dᵢ‖` over `I(v)`, is at most `K log²(v + Y + 4)` for `v
+≥ 0`. The bin at the minimum forces `K > 0`. The weighted Gamma-product sum converges absolutely
+and is nonzero. -/
 theorem sum_bKer_ne_zero_sector (hStir : StirlingStrip) {B Y K a δ : ℝ}
     (hB : 1 / 2 ≤ B) (hB1 : B < 1) (hY : 0 < Y) (ha : 0 < a)
     (hδ0 : 0 ≤ δ) (hδ : δ < Real.pi * (1 - B)) :
@@ -82,13 +91,15 @@ theorem sum_bKer_ne_zero_sector (hStir : StirlingStrip) {B Y K a δ : ℝ}
         ∑' i, d i * bKerH (b i) (c i) τ (u i) ≠ 0 := by
   sorry
 
-/-- Lemma 3.3 (integer weights, sector proof). Assume Stirling on strips. Fix real `B, Y, K` with `1/2
-≤ B < 1` and `Y > 0`. For every real `τ` with `|τ| ≤ Y`, consider an indexed family of real `bᵢ,
-cᵢ, uᵢ` with `bᵢ, cᵢ ∈ [1 − B, B]` and constant sum `bᵢ + cᵢ`. The coefficients `qᵢ` are
-nonnegative integers and the heights attain a minimum `uᵢ₀ ≥ U` with `qᵢ₀ ≥ 1`. Every bin `v ≤ uᵢ <
-v + 1` is finite for real `v`, and for `v ≥ 0` its coefficient mass is at most `K log²(v + Y + 4)`.
-There is a uniform `U ≥ Y + 1` for which every such Gamma-weighted sum converges absolutely and is
-nonzero. -/
+/-- Lemma 3.3 (integer weights, sector route in Appendix A). Assume `StirlingStrip`. Fix real `B, Y,
+K` with `1/2 ≤ B < 1` and `Y > 0`. There exists a real `U ≥ Y + 1` that works for every real `τ`
+with `|τ| ≤ Y`, every index type `ι : Type`, and every choice of real-valued `b, c, u`, natural-
+number weights `q` and distinguished index `i₀ : ι` satisfying the following conditions. Both `bᵢ,
+cᵢ ∈ [1 − B, B]`, and `bᵢ + cᵢ` is constant. The heights attain their minimum at `i₀`, with `uᵢ₀ ≥
+U`. The minimum weight satisfies `qᵢ₀ ≥ 1`. The index bin `I(v) = {i | v ≤ uᵢ < v + 1}` is finite
+for every real `v`, and its mass, the sum of `qᵢ` over `I(v)`, is at most `K log²(v + Y + 4)` for
+`v ≥ 0`. The bin at the minimum forces `K > 0`. The weighted Gamma-product sum converges
+absolutely and is nonzero. -/
 theorem sum_bKer_ne_zero_hinf_of_sector (hStir : StirlingStrip) {B Y K : ℝ}
     (hB : 1 / 2 ≤ B) (hB1 : B < 1) (hY : 0 < Y) :
     ∃ U : ℝ, Y + 1 ≤ U ∧ ∀ τ : ℝ, |τ| ≤ Y →
@@ -102,14 +113,16 @@ theorem sum_bKer_ne_zero_hinf_of_sector (hStir : StirlingStrip) {B Y K : ℝ}
         ∑' i, (q i : ℂ) * bKerH (b i) (c i) τ (u i) ≠ 0 := by
   sorry
 
-/-- Theorem 3.1 (polynomial bins). Assume Stirling on strips. Fix real `B, Y, K, a, δ, A` with `1/2 ≤ B
-< 1`, `Y > 0`, `a > 0`, `A ≥ 0` and `0 ≤ δ < π(1 − B)`. For every real `τ` with `|τ| ≤ Y`, consider
-an indexed family of real `bᵢ, cᵢ, uᵢ` and complex `dᵢ` with `bᵢ, cᵢ ∈ [1 − B, B]` and constant sum
-`bᵢ + cᵢ`. The heights attain a minimum `uᵢ₀ ≥ U` with `|dᵢ₀| ≥ a`. There is a common unit complex
-number `ω` and each coefficient is `ω |dᵢ| exp(iφᵢ)` for some real `φᵢ` with `|φᵢ| ≤ δ`. Every bin
-`v ≤ uᵢ < v + 1` is finite for real `v`, and for `v ≥ 0` its coefficient mass is at most `K(v + Y +
-4)^A`. There is a uniform `U ≥ Y + 1` for which every such Gamma-weighted sum converges absolutely
-and is nonzero. -/
+/-- Theorem 3.1 (polynomial bins). Assume `StirlingStrip`. Fix real `B, Y, K, a, δ, A` with `1/2 ≤ B <
+1`, `Y > 0`, `a > 0`, `A ≥ 0` and `0 ≤ δ < π(1 − B)`. There exists a real `U ≥ Y + 1` that works
+for every real `τ` with `|τ| ≤ Y`, every index type `ι : Type`, and every choice of real-valued
+`b, c, u`, complex coefficients `d` and distinguished index `i₀ : ι` satisfying the following
+conditions. Both `bᵢ, cᵢ ∈ [1 − B, B]`, and `bᵢ + cᵢ` is constant. The heights attain their
+minimum at `i₀`, with `uᵢ₀ ≥ U`. The minimum coefficient satisfies `‖dᵢ₀‖ ≥ a`. There is a common
+unit complex number `ω` with `dᵢ = ω ‖dᵢ‖ exp(iφᵢ)` for real `φᵢ` with `|φᵢ| ≤ δ`. The index bin
+`I(v) = {i | v ≤ uᵢ < v + 1}` is finite for every real `v`, and its mass, the sum of `‖dᵢ‖` over
+`I(v)`, is at most `K(v + Y + 4)^A` for `v ≥ 0`. The bin at the minimum forces `K > 0` and forces
+`K ≥ a` when `A = 0`. The weighted Gamma-product sum converges absolutely and is nonzero. -/
 theorem sum_bKer_ne_zero_sector_poly (hStir : StirlingStrip) {B Y K a δ A : ℝ}
     (hB : 1 / 2 ≤ B) (hB1 : B < 1) (hY : 0 < Y) (ha : 0 < a)
     (hA : 0 ≤ A) (hδ0 : 0 ≤ δ) (hδ : δ < Real.pi * (1 - B)) :
@@ -126,14 +139,16 @@ theorem sum_bKer_ne_zero_sector_poly (hStir : StirlingStrip) {B Y K a δ A : ℝ
         ∑' i, d i * bKerH (b i) (c i) τ (u i) ≠ 0 := by
   sorry
 
-/-- Corollary 3.2 (squared-logarithm bins). Assume Stirling on strips. Fix real `B, Y, K, a, δ` with
-`1/2 ≤ B < 1`, `Y > 0`, `a > 0` and `0 ≤ δ < π(1 − B)`. For every real `τ` with `|τ| ≤ Y`, consider
-an indexed family of real `bᵢ, cᵢ, uᵢ` and complex `dᵢ` with `bᵢ, cᵢ ∈ [1 − B, B]` and constant sum
-`bᵢ + cᵢ`. The heights attain a minimum `uᵢ₀ ≥ U` with `|dᵢ₀| ≥ a`. There is a common unit complex
-number `ω` and each coefficient is `ω |dᵢ| exp(iφᵢ)` for some real `φᵢ` with `|φᵢ| ≤ δ`. Every bin
-`v ≤ uᵢ < v + 1` is finite for real `v`, and for `v ≥ 0` its coefficient mass is at most `K log²(v
-+ Y + 4)`. There is a uniform `U ≥ Y + 1` for which every such Gamma-weighted sum converges
-absolutely and is nonzero. -/
+/-- Corollary 3.2 (squared-logarithm bins). Assume `StirlingStrip`. Fix real `B, Y, K, a, δ` with `1/2
+≤ B < 1`, `Y > 0`, `a > 0` and `0 ≤ δ < π(1 − B)`. There exists a real `U ≥ Y + 1` that works for
+every real `τ` with `|τ| ≤ Y`, every index type `ι : Type`, and every choice of real-valued `b, c,
+u`, complex coefficients `d` and distinguished index `i₀ : ι` satisfying the following conditions.
+Both `bᵢ, cᵢ ∈ [1 − B, B]`, and `bᵢ + cᵢ` is constant. The heights attain their minimum at `i₀`,
+with `uᵢ₀ ≥ U`. The minimum coefficient satisfies `‖dᵢ₀‖ ≥ a`. There is a common unit complex
+number `ω` with `dᵢ = ω ‖dᵢ‖ exp(iφᵢ)` for real `φᵢ` with `|φᵢ| ≤ δ`. The index bin `I(v) = {i | v
+≤ uᵢ < v + 1}` is finite for every real `v`, and its mass, the sum of `‖dᵢ‖` over `I(v)`, is at
+most `K log²(v + Y + 4)` for `v ≥ 0`. The bin at the minimum forces `K > 0`. The weighted Gamma-
+product sum converges absolutely and is nonzero. -/
 theorem sum_bKer_ne_zero_sector_of_poly (hStir : StirlingStrip) {B Y K a δ : ℝ}
     (hB : 1 / 2 ≤ B) (hB1 : B < 1) (hY : 0 < Y) (ha : 0 < a)
     (hδ0 : 0 ≤ δ) (hδ : δ < Real.pi * (1 - B)) :
@@ -153,12 +168,15 @@ end
 end PhaseCone
 namespace Phi2HInf
 
-/-- Lemma 3.3 (integer weights). Assume Stirling on strips. Fix real `B, Y, K` with `1/2 ≤ B < 1` and
-`Y > 0`. For every real `τ` with `|τ| ≤ Y`, consider an indexed family of real `bᵢ, cᵢ, uᵢ` with
-`bᵢ, cᵢ ∈ [1 − B, B]` and constant sum `bᵢ + cᵢ`. The coefficients `qᵢ` are nonnegative integers
-and the heights attain a minimum `uᵢ₀ ≥ U` with `qᵢ₀ ≥ 1`. Every bin `v ≤ uᵢ < v + 1` is finite for
-real `v`, and for `v ≥ 0` its coefficient mass is at most `K log²(v + Y + 4)`. There is a uniform
-`U ≥ Y + 1` for which every such Gamma-weighted sum converges absolutely and is nonzero. -/
+/-- Lemma 3.3 (integer weights, original route in Appendix A). Assume `StirlingStrip`. Fix real `B, Y,
+K` with `1/2 ≤ B < 1` and `Y > 0`. There exists a real `U ≥ Y + 1` that works for every real `τ`
+with `|τ| ≤ Y`, every index type `ι : Type`, and every choice of real-valued `b, c, u`, natural-
+number weights `q` and distinguished index `i₀ : ι` satisfying the following conditions. Both `bᵢ,
+cᵢ ∈ [1 − B, B]`, and `bᵢ + cᵢ` is constant. The heights attain their minimum at `i₀`, with `uᵢ₀ ≥
+U`. The minimum weight satisfies `qᵢ₀ ≥ 1`. The index bin `I(v) = {i | v ≤ uᵢ < v + 1}` is finite
+for every real `v`, and its mass, the sum of `qᵢ` over `I(v)`, is at most `K log²(v + Y + 4)` for
+`v ≥ 0`. The bin at the minimum forces `K > 0`. The weighted Gamma-product sum converges
+absolutely and is nonzero. -/
 theorem sum_bKer_ne_zero_hinf (hStir : StirlingStrip) {B Y K : ℝ}
     (hB : 1 / 2 ≤ B) (hB1 : B < 1) (hY : 0 < Y) :
     ∃ U : ℝ, Y + 1 ≤ U ∧ ∀ τ : ℝ, |τ| ≤ Y →
@@ -174,10 +192,11 @@ theorem sum_bKer_ne_zero_hinf (hStir : StirlingStrip) {B Y K : ℝ}
 end Phi2HInf
 namespace Phi2Proof
 
-/-- Section 5 (boundary transfer cited in Scope of the formal statements). Let `L` be a natural
-boundary of `H` on `HH = {Re s > 1}`. Assume `D` is meromorphic on the whole plane and `F = D + H`
-on `HH` outside a set with no accumulation point there. Then `L` is a natural boundary of `F` on
-`HH`. -/
+/-- Section 2.4, “Agreement and natural boundaries,” one direction of discwise invariance specialized
+to `HH = {Re s > 1}` and globally meromorphic `D`. Let `F, D, H : ℂ → ℂ` and `L ⊆ ℂ`. If `H` has
+no meromorphic extension from `HH` at any point of `L` with codiscrete agreement, `D` is
+meromorphic on `ℂ`, and `F = D + H` on `HH` off a relatively closed discrete set there, then `F`
+has the same nonextension property at every point of `L`. -/
 theorem isNaturalBoundary_of_eventuallyEq_add {F D H : ℂ → ℂ} {L : Set ℂ} (hH : IsNaturalBoundary H HH L)
     (hD : MeromorphicOn D univ) (hF : F =ᶠ[codiscreteWithin HH] fun s => D s + H s) :
     IsNaturalBoundary F HH L := by
