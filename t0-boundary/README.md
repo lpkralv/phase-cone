@@ -47,3 +47,13 @@ This premise summary describes the results in prose. The paper's appendix gives 
 The comparison with the earlier arguments for `T` and `Φ₂` and the discussion of deriving H∞ from RH are expository.
 
 [Check.lean](Check.lean) prints the axiom dependencies of the theorems in the map.
+
+## Palomar
+
+The `T0BoundaryPalomar` declarations cover continuation and the natural
+boundary under H∞ and the stated classical inputs. The comparison includes the
+Mellin identity, cutoff and correction, the ordered pair sum and the filtered
+atoms. [Challenge](../Palomar/T0Boundary/Challenge.lean) · [Solution](../Palomar/T0Boundary/Solution.lean)
+
+The submission metadata maps each declaration to its clause in the paper.
+[Hexagon 2611.01112v1](https://hexagonmath.org/2611.01112v1) · [Zenodo 24551160](https://doi.org/10.5281/zenodo.24551160) · [Metadata](formalization.yaml) · [Comparator](comparator.json)

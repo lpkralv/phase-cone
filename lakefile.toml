@@ -13,3 +13,21 @@ rev = "4704234df2d97563936adcaf0b89e2f8955389f9"
 
 [[lean_lib]]
 name = "GoldbachBoundaries"
+
+[[lean_lib]]
+name = "Palomar.PhaseCone.Challenge"
+
+[[lean_lib]]
+name = "Palomar.PhaseCone.Solution"
+
+[[lean_lib]]
+name = "Palomar.T0Boundary.Challenge"
+
+[[lean_lib]]
+name = "Palomar.T0Boundary.Solution"
+
+[[lean_lib]]
+name = "Palomar.ClassOne.Challenge"
+
+[[lean_lib]]
+name = "Palomar.ClassOne.Solution"

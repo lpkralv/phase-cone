@@ -1,0 +1,934 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Natural boundaries and real-point limits for class-one Goldbach series"
+  description: >-
+    For the Goldbach Dirichlet series with every variable congruent to one modulo q, the
+    comparison covers meromorphic continuation and the natural boundary under GRH at q or
+    finitely many off-line primitive strip zeros, with the stated classical inputs. It includes
+    the separate transfer at modulus two, the positive class-one limit after main-term
+    subtraction, and the unrestricted normal and real-point limits under RH. The unsubtracted
+    real-point limit has a certified sign threshold between consecutive integer fold counts.
+  authors:
+    - name: "Louis P. Slothouber"
+      orcid: "0009-0005-4535-3306"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Louis P. Slothouber"
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11M06", "11P32", "30B40"]
+
+sources:
+  - title: "Natural boundaries and real-point limits for class-one Goldbach series"
+    authors: ["Louis P. Slothouber"]
+    id: "hexagon:2611.01114v3"
+    type: paper
+    location: "https://hexagonmath.org/2611.01114v3"
+    relationship: formalizes
+    note: >-
+      Zenodo DOI 10.5281/zenodo.24613364. Version 3. The paper cites Lean release v1.2.
+  - title: "The Egami–Matsumoto conjecture: a natural boundary of the Goldbach generating series"
+    authors: ["Louis P. Slothouber"]
+    id: "hexagon:2611.00834v2"
+    type: paper
+    location: "https://hexagonmath.org/2611.00834v2"
+    relationship: background
+    note: >-
+      Zenodo DOI 10.5281/zenodo.24483697. The earlier Φ₂ formalization supplies the shared
+      meromorphic and zero-sum setting.
+  - title: "Phase cones for Gamma-weighted atoms of additive Dirichlet series"
+    authors: ["Louis P. Slothouber"]
+    id: "hexagon:2611.01111"
+    type: paper
+    location: "https://hexagonmath.org/2611.01111"
+    relationship: background
+    note: >-
+      Zenodo DOI 10.5281/zenodo.24551931. Section 2 restates the sector and integer-weight
+      results for the class-one applications.
+
+related_formalizations:
+  - id: "https://github.com/lpkralv/phi2-natural-boundary"
+    relationship: builds-on
+    note: "Φ₂ paper v2, hexagon:2611.00834v2 and Zenodo DOI 10.5281/zenodo.24483697."
+  - id: "https://doi.org/10.5281/zenodo.24551931"
+    relationship: builds-on
+    note: >-
+      Phase cones for Gamma-weighted atoms of additive Dirichlet series (hexagon:2611.01111).
+      Section 2 restates the sector and integer-weight results for the class-one applications.
+  - id: "https://doi.org/10.5281/zenodo.24551160"
+    relationship: other
+    note: >-
+      The natural boundary of the filtered prime-pair Dirichlet series (hexagon:2611.01112v1).
+      Sibling formalization in the same repository, sharing the polynomial cone machinery.
+
+status:
+  scope: >-
+    The later class-one boundary signatures assume nonzero q with q ≥ 2, GRH q or finiteness of
+    OffLineZeros q, Paper2.Z3, ZLittlewood and StirlingStrip, with r ≥ 2 in the higher-fold
+    statements. The earlier signatures explicitly take LogDerivPrimitiveLocal q. The modulus-two
+    transfer and unrestricted limits use Mathlib’s RiemannHypothesis; the transfer takes Z2, Z3
+    and ZLittlewood, while the unrestricted limits take Z2 and Z3. The class-one positive limit
+    takes GRH q and Z3 with q,r ≥ 2, and the earlier version also takes the primitive local
+    expansion. The older numerical estimates explicitly take H14 or HN as listed in the
+    alignment. The final sign theorem assumes RH, Z2 and Z3 and r ≥ 2. The cone entries take
+    StirlingStrip and the quantified strip, minimum and bin hypotheses. The axiom and sorry
+    counts apply to the compared Solution declarations. Challenge contains deliberate theorem
+    stubs. The library contains five unrelated sorry placeholders in
+    GoldbachBoundaries/Paper2/Statements.lean (thm_class_i, thm_class_ii, rem_class_domain,
+    ex_squares, ex_S). The pinned PrimeNumberTheoremAnd dependency emits two sorry warnings in
+    Wiener.lean. The registered declarations depend on none of these seven placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Anthropic Claude Fable", "Anthropic Claude Opus"]
+      framework: "Anthropic Claude Code"
+      tool_setup: >-
+        AI agents wrote and reviewed the Lean development with Lean and Lake.
+    - method: agent
+      models: ["OpenAI GPT models"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        AI agents wrote and reviewed the Lean development and audited the Palomar statement
+        wrappers.
+
+fidelity:
+  divergences: >-
+    Both the older interfaces with LogDerivPrimitiveLocal and the v3 interfaces that derive it
+    are included. Some support lemmas carry weaker premises than the bundled paper statements,
+    as listed in the alignment. The local contour wrappers use the stated polynomial bounds. The
+    modulus-two remainder bound allows an arbitrary positive power loss. For Proposition 4.4 the
+    registration gives the certified integer gap and signs; the manuscript’s auxiliary numerical
+    bounds are separate. The private Gamma identity and the comparisons with Rüppel remain
+    outside the registration.
+
+review:
+  status: agent-reviewed
+  reviewers: ["Anthropic Claude agents", "OpenAI Codex agents"]
+  notes: >-
+    AI agents wrote and reviewed the Lean development. No human mathematician has checked it
+    line by line. Assurance relies on Lean’s kernel, the configured Comparator check and axiom
+    audits of the compared declarations. The registry results are conditional on the hypotheses
+    stated in Challenge and listed in the alignment. This records review before submission.
+
+alignment:
+  namespace: "ClassOnePalomar"
+  statements:
+    - source: "Lemma 2.3 (integer weights, sector proof)"
+      lean: "ClassOnePalomar.PhaseCone.sum_bKer_ne_zero_hinf_of_sector"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Assume Stirling on strips. Fix real `B, Y, K` with `1/2 ≤ B < 1` and `Y > 0`. For every
+        real `τ` with `|τ| ≤ Y`, consider an indexed family of real `bᵢ, cᵢ, uᵢ` with `bᵢ, cᵢ ∈
+        [1 − B, B]` and constant sum `bᵢ + cᵢ`. The coefficients `qᵢ` are nonnegative integers
+        and the heights attain a minimum `uᵢ₀ ≥ U` with `qᵢ₀ ≥ 1`. Every bin `v ≤ uᵢ < v + 1` is
+        finite for real `v`, and for `v ≥ 0` its coefficient mass is at most `K log²(v + Y +
+        4)`. There is a uniform `U ≥ Y + 1` for which every such Gamma-weighted sum converges
+        absolutely and is nonzero.
+    - source: "Corollary 2.2 (squared-logarithm form used in the sector proof of Lemma 2.3)"
+      lean: "ClassOnePalomar.PhaseCone.sum_bKer_ne_zero_sector"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Assume Stirling on strips. Fix real `B, Y, K, a, δ` with `1/2 ≤ B < 1`, `Y > 0`, `a > 0`
+        and `0 ≤ δ < π(1 − B)`. For every real `τ` with `|τ| ≤ Y`, consider an indexed family of
+        real `bᵢ, cᵢ, uᵢ` and complex `dᵢ` with `bᵢ, cᵢ ∈ [1 − B, B]` and constant sum `bᵢ +
+        cᵢ`. The heights attain a minimum `uᵢ₀ ≥ U` with `|dᵢ₀| ≥ a`. There is a common unit
+        complex number `ω` and each coefficient is `ω |dᵢ| exp(iφᵢ)` for some real `φᵢ` with
+        `|φᵢ| ≤ δ`. Every bin `v ≤ uᵢ < v + 1` is finite for real `v`, and for `v ≥ 0` its
+        coefficient mass is at most `K log²(v + Y + 4)`. There is a uniform `U ≥ Y + 1` for
+        which every such Gamma-weighted sum converges absolutely and is nonzero.
+    - source: "Corollary 2.2 (squared-logarithm bins)"
+      lean: "ClassOnePalomar.PhaseCone.sum_bKer_ne_zero_sector_of_poly"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Assume Stirling on strips. Fix real `B, Y, K, a, δ` with `1/2 ≤ B < 1`, `Y > 0`, `a > 0`
+        and `0 ≤ δ < π(1 − B)`. For every real `τ` with `|τ| ≤ Y`, consider an indexed family of
+        real `bᵢ, cᵢ, uᵢ` and complex `dᵢ` with `bᵢ, cᵢ ∈ [1 − B, B]` and constant sum `bᵢ +
+        cᵢ`. The heights attain a minimum `uᵢ₀ ≥ U` with `|dᵢ₀| ≥ a`. There is a common unit
+        complex number `ω` and each coefficient is `ω |dᵢ| exp(iφᵢ)` for some real `φᵢ` with
+        `|φᵢ| ≤ δ`. Every bin `v ≤ uᵢ < v + 1` is finite for real `v`, and for `v ≥ 0` its
+        coefficient mass is at most `K log²(v + Y + 4)`. There is a uniform `U ≥ Y + 1` for
+        which every such Gamma-weighted sum converges absolutely and is nonzero.
+    - source: "Theorem 2.1 (polynomial bins)"
+      lean: "ClassOnePalomar.PhaseCone.sum_bKer_ne_zero_sector_poly"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Assume Stirling on strips. Fix real `B, Y, K, a, δ, A` with `1/2 ≤ B < 1`, `Y > 0`, `a >
+        0`, `A ≥ 0` and `0 ≤ δ < π(1 − B)`. For every real `τ` with `|τ| ≤ Y`, consider an
+        indexed family of real `bᵢ, cᵢ, uᵢ` and complex `dᵢ` with `bᵢ, cᵢ ∈ [1 − B, B]` and
+        constant sum `bᵢ + cᵢ`. The heights attain a minimum `uᵢ₀ ≥ U` with `|dᵢ₀| ≥ a`. There
+        is a common unit complex number `ω` and each coefficient is `ω |dᵢ| exp(iφᵢ)` for some
+        real `φᵢ` with `|φᵢ| ≤ δ`. Every bin `v ≤ uᵢ < v + 1` is finite for real `v`, and for `v
+        ≥ 0` its coefficient mass is at most `K(v + Y + 4)^A`. There is a uniform `U ≥ Y + 1`
+        for which every such Gamma-weighted sum converges absolutely and is nonzero.
+    - source: "After Proposition 3.7, meromorphic addition"
+      lean: "ClassOnePalomar.Phi2Proof.isNaturalBoundary_of_eventuallyEq_add"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        If L is a natural boundary for H on Re s > 1, D is meromorphic on ℂ, and F agrees
+        codiscretely with D + H on Re s > 1, then L is a natural boundary for F there.
+    - source: "Lemma 2.3 (integer weights)"
+      lean: "ClassOnePalomar.Phi2HInf.sum_bKer_ne_zero_hinf"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Assume Stirling on strips. Fix real `B, Y, K` with `1/2 ≤ B < 1` and `Y > 0`. For every
+        real `τ` with `|τ| ≤ Y`, consider an indexed family of real `bᵢ, cᵢ, uᵢ` with `bᵢ, cᵢ ∈
+        [1 − B, B]` and constant sum `bᵢ + cᵢ`. The coefficients `qᵢ` are nonnegative integers
+        and the heights attain a minimum `uᵢ₀ ≥ U` with `qᵢ₀ ≥ 1`. Every bin `v ≤ uᵢ < v + 1` is
+        finite for real `v`, and for `v ≥ 0` its coefficient mass is at most `K log²(v + Y +
+        4)`. There is a uniform `U ≥ Y + 1` for which every such Gamma-weighted sum converges
+        absolutely and is nonzero.
+    - source: "Proposition 4.2, reduction identity"
+      lean: "ClassOnePalomar.PhiRProof.PhiRc_sub_phiRMain"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        For any natural r and Re s > r − 1, the main-term-subtracted unrestricted continuation
+        equals the translated binary remainder times its coefficient plus the normalized
+        higher-fold remainder.
+    - source: "Proposition 4.2, holomorphy and normal limit"
+      lean: "ClassOnePalomar.PhiRProof.phiR_sub_main_radial_limit"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Assume RH, Z2, Z3 and r ≥ 2. The main-term-subtracted unrestricted continuation is
+        holomorphic on Re s > r − 1. At every real τ its right normal limit weighted by η is the
+        ordered-pair atom times the stated binomial and Gamma factor.
+    - source: "Corollary 4.3, positive regularized limit"
+      lean: "ClassOnePalomar.PhiRProof.phiR_sub_main_real_limit"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Assume RH, Z2, Z3 and r ≥ 2. The η-weighted right normal limit at r − 1 after main-term
+        subtraction is the stated sum of squared Gamma weights times a positive factor, and is
+        positive.
+    - source: "Theorem 3.6, universal boundary with primitive local premise"
+      lean: "ClassOnePalomar.ResidueClass.isNaturalBoundary_phi2_of_agrees"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Under nonzero q, GRH at q, Z3, the primitive local expansion, Littlewood's gap estimate
+        and strip Stirling, every F meromorphic on Re s > 1 with codiscrete binary series
+        agreement on Re s > 2 has boundary Re s = 1.
+    - source: "Theorem 3.6, regular part boundary with primitive local premise"
+      lean: "ClassOnePalomar.ResidueClass.isNaturalBoundary_regularPart"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Under nonzero q, GRH at q, Z3, the primitive local expansion, Littlewood's gap estimate
+        and strip Stirling, the pair sum plus holomorphic correction on Re s > 1 has boundary Re
+        s = 1.
+    - source: "Lemma 3.4, Gamma-normalized limit with primitive local premise"
+      lean: "ClassOnePalomar.ResidueClass.tendsto_radial_phi2Continuation"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Under nonzero q, GRH at q, Z3 and the primitive local expansion, for every real τ the
+        right normal η-weighted limit at 1 + iτ after subtracting W/Γ is the pair atom divided
+        by Γ(1 + iτ).
+    - source: "Lemma 3.4, corrected pair-sum limit with primitive local premise"
+      lean: "ClassOnePalomar.ResidueClass.tendsto_radial_regularPart"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Under nonzero q, GRH at q, Z3 and the primitive local expansion, for every real τ the
+        right normal η-weighted limit of the pair sum plus holomorphic correction at 1 + iτ is
+        the pair atom.
+    - source: "Proposition 3.3, binary Mellin decomposition with primitive local premise"
+      lean: "ClassOnePalomar.ResidueClass.Gamma_mul_Phi2_eq"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Under nonzero q, GRH at q, Z3, the primitive local expansion and Re s > 2, Γ(s) times
+        the binary series equals W plus the ordered pair sum and holomorphic correction.
+    - source: "Proposition 3.3, holomorphic correction with primitive local premise"
+      lean: "ClassOnePalomar.ResidueClass.differentiableOn_holomorphicCorrection"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Under nonzero q, GRH at q, Z3, the primitive local expansion and 0 < δ < 1/2, the
+        correction is complex differentiable on Re s > 1/2 + δ.
+    - source: "Proposition 3.3, pointwise agreement with primitive local premise"
+      lean: "ClassOnePalomar.ResidueClass.eqOn_phi2Continuation"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Under nonzero q, GRH at q, Z3 and the primitive local expansion, the explicit binary
+        continuation equals the series at every point of Re s > 2.
+    - source: "Proposition 3.3, meromorphy with primitive local premise"
+      lean: "ClassOnePalomar.ResidueClass.meromorphicOn_phi2Continuation"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Under nonzero q, GRH at q, Z3 and the primitive local expansion, the explicit binary
+        continuation is meromorphic on Re s > 1.
+    - source: "Lemma 3.5, density with exclusions"
+      lean: "ClassOnePalomar.ResidueClass.exists_nearby_pairResidue_ne_zero"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Under nonzero q, GRH at q, Littlewood's gap estimate and strip Stirling, for any real y,
+        ε > 0 and finite set E of ordinates, a distinct τ within ε of y outside E has nonzero
+        atom.
+    - source: "Lemma 3.2, vertical remainder bound"
+      lean: "ClassOnePalomar.ResidueClass.norm_lineRemainder_le"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        For nonzero q and any real δ, the vertical remainder is bounded in norm by C x^(−δ) for
+        a nonnegative C and all x > 0.
+    - source: "Lemma 3.2, heat expansion with primitive local premise"
+      lean: "ClassOnePalomar.ResidueClass.smoothed_explicit_formula"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        For nonzero q, GRH at q, Z3, the primitive local expansion, 0 < δ < 1/2 and x > 0, the
+        heat sum is its principal term minus the critical zero sum plus the vertical remainder.
+    - source: "Proposition 3.3, meromorphic correction"
+      lean: "ClassOnePalomar.ResidueClass.meromorphic_W"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        For nonzero q, W is meromorphic on ℂ.
+    - source: "Lemma 3.1, corrected character average"
+      lean: "ClassOnePalomar.ResidueClass.D_eq_primitive_average"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        For nonzero q, Re s > 0, s ≠ 1, and every inducing primitive L-function nonzero at s, D
+        equals the stated character average with the removed Euler factors included.
+    - source: "Lemma 3.1, preservation of zero orders"
+      lean: "ClassOnePalomar.ResidueClass.analyticOrderNatAt_lFunction_eq_primitiveMult"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        For nonzero q, any character χ modulo q, Re s > 0 and s ≠ 1, the analytic order as a
+        natural number of L(s,χ) equals the primitive order.
+    - source: "Lemma 3.2, weight summability"
+      lean: "ClassOnePalomar.ResidueClass.summable_norm_gammaWeight"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Under nonzero q and GRH at q, the absolute Gamma-weighted coefficients on the critical
+        line are summable.
+    - source: "Proposition 3.7, higher-fold decomposition with primitive local premise"
+      lean: "ClassOnePalomar.ResidueClass.Gamma_mul_PhiR_eq"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Under nonzero q, GRH at q, Z3, the primitive local expansion, r ≥ 2 and Re s > r, Γ
+        times the higher-fold series splits into the translated binary and linear terms, the
+        constant pole term, and the higher remainder.
+    - source: "Proposition 3.7, higher-fold agreement with primitive local premise"
+      lean: "ClassOnePalomar.ResidueClass.eqOn_phiRContinuation"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Under nonzero q, GRH at q, Z3, the primitive local expansion and r ≥ 2, the explicit
+        continuation agrees pointwise on Re s > r with the series.
+    - source: "Theorem 3.8, universal boundary with primitive local premise"
+      lean: "ClassOnePalomar.ResidueClass.isNaturalBoundary_phiR_of_agrees"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Under nonzero q, GRH at q, Z3, the primitive local expansion, Littlewood's gap estimate,
+        strip Stirling and r ≥ 2, every F meromorphic on Re s > r − 1 with codiscrete series
+        agreement on Re s > r has boundary Re s = r − 1.
+    - source: "Proposition 3.7, higher-fold meromorphy with primitive local premise"
+      lean: "ClassOnePalomar.ResidueClass.meromorphicOn_phiRContinuation"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Under nonzero q, GRH at q, Z3, the primitive local expansion and r ≥ 2, the explicit
+        higher-fold continuation is meromorphic on Re s > r − 1.
+    - source: "Lemma 3.2, local zero count"
+      lean: "ClassOnePalomar.ResidueClass.exists_ordinate_window_mass_bound"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Under nonzero q and GRH at q, the critical-line multiplicity mass in every centered unit
+        window is at most a constant times log(|V| + 4).
+    - source: "Lemma 3.5, pole exclusions in the boundary proof"
+      lean: "ClassOnePalomar.ResidueClass.finite_W_poles_line_Icc"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        For nonzero q and real a,b, only finitely many t ∈ [a,b] give a pole of W at 1 + it.
+    - source: "Lemma 3.4, normal limit of the pair sum"
+      lean: "ClassOnePalomar.ResidueClass.tendsto_radial_cauchySquare"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Under nonzero q and GRH at q, for every real τ the right normal η-weighted limit of the
+        ordered pair sum at 1 + iτ is the pair atom.
+    - source: "Theorem 4.1, positive regularized limit with primitive local premise"
+      lean: "ClassOnePalomar.ResidueClass.phiR_sub_main_real_limit"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Under nonzero q, q ≥ 2, GRH at q, Z3, the primitive local expansion and r ≥ 2, the
+        η-weighted class-one right normal limit at r − 1 after main-term subtraction equals the
+        stated φ(q)-normalized squared-weight sum and is positive.
+    - source: "Lemma 3.1, Dirichlet series identity"
+      lean: "ClassOnePalomar.ResidueClass.D_eq_lSeries"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        For nonzero q and Re s > 1, D agrees pointwise with the Dirichlet series for Λ on the
+        class one modulo q.
+    - source: "Theorem 3.6, continuation and universal boundary with primitive local premise"
+      lean: "ClassOnePalomar.ResidueClass.phi2_natural_boundary"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Under nonzero q, q ≥ 2, GRH at q, Z3, the primitive local expansion, Littlewood's gap
+        estimate and strip Stirling, a meromorphic continuation to Re s > 1 agrees pointwise on
+        Re s > 2, and every meromorphic function on Re s > 1 with codiscrete agreement there has
+        boundary Re s = 1.
+    - source: "Theorem 3.8, continuation and universal boundary with primitive local premise"
+      lean: "ClassOnePalomar.ResidueClass.phiR_natural_boundary"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Under nonzero q, q ≥ 2, GRH at q, Z3, the primitive local expansion, Littlewood's gap
+        estimate, strip Stirling and r ≥ 2, a meromorphic continuation to Re s > r − 1 agrees
+        pointwise on Re s > r, and every meromorphic continuation with codiscrete agreement
+        there has boundary Re s = r − 1.
+    - source: "Lemma 3.5, large-ordinate noncancellation"
+      lean: "ClassOnePalomar.ResidueClass.exists_pairResidue_ne_zero"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Under nonzero q, GRH at q, strip Stirling and Y > 0, there is U ≥ Y + 1 such that for
+        |τ| ≤ Y, a nonempty fibre whose pairs all have both absolute ordinates > U gives a
+        nonzero atom.
+    - source: "Lemma 3.1, regular points"
+      lean: "ClassOnePalomar.ResidueClass.analyticAt_D"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        For nonzero q, Re s > 0 and s ≠ 1, D is analytic at s if all inducing primitive
+        L-functions are nonzero there.
+    - source: "Lemma 3.1, residues away from one"
+      lean: "ClassOnePalomar.ResidueClass.hasResidue_D"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        For nonzero q, Re s > 0 and s ≠ 1, the punctured product limit for D is minus the
+        aggregate primitive multiplicity divided by φ(q).
+    - source: "Lemma 3.1, residue at one"
+      lean: "ClassOnePalomar.ResidueClass.hasResidue_D_one"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        For nonzero q, D has punctured product limit 1/φ(q) at s = 1.
+    - source: "Lemma 3.1, simple poles at zeros"
+      lean: "ClassOnePalomar.ResidueClass.meromorphicOrderAt_D_of_pos_mult"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        For nonzero q, Re s > 0, s ≠ 1 and positive aggregate multiplicity at s, D has order −1
+        there.
+    - source: "Lemma 3.1, simple pole at one"
+      lean: "ClassOnePalomar.ResidueClass.meromorphicOrderAt_D_one"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        For nonzero q, D has order −1 at s = 1.
+    - source: "Lemma 3.1, global meromorphy"
+      lean: "ClassOnePalomar.ResidueClass.meromorphic_D"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        For nonzero q, D is meromorphic on ℂ.
+    - source: "Lemma 3.1, zero-free region input"
+      lean: "ClassOnePalomar.ResidueClass.primitiveL_ne_zero_of_one_le_re"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        For nonzero q and any character χ modulo q, its inducing primitive L-function is nonzero
+        at each s with Re s ≥ 1, using Mathlib's totalized value at a pole.
+    - source: "Proposition 4.4, positivity of the zero mass"
+      lean: "ClassOnePalomar.PhiRProof.muZero_pos"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Under RH and Z2 the multiplicity-squared Gamma mass at ordinate zero is positive.
+    - source: "Proposition 4.4, unsubtracted limit formula"
+      lean: "ClassOnePalomar.PhiRProof.phiR_real_limit"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Assume RH, Z2, Z3 and r ≥ 2. The η-weighted unsubtracted right normal limit at r − 1 is
+        the stated zero-mass term minus the real logarithmic term, divided by (r − 2)!.
+    - source: "Proposition 4.4, auxiliary conditional upper bound"
+      lean: "ClassOnePalomar.PhiRProof.muZero_lt"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        If every nontrivial zero has absolute ordinate > 14 (H14) and N(T) ≤ T²/8 for T ≥ 14
+        (HN), the zero mass μ₀ is less than 8.752 × 10⁻¹⁶.
+    - source: "Proposition 4.4, auxiliary conditional negative value"
+      lean: "ClassOnePalomar.PhiRProof.phiR_real_limit_neg"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Assume RH, Z2, Z3, H14, HN and 2 ≤ r ≤ 4 × 10¹⁵. The explicit real expression for the
+        unsubtracted limit is negative.
+    - source: "Proposition 4.4, auxiliary conditional negative normal limit"
+      lean: "ClassOnePalomar.PhiRProof.phiR_tendsto_negative_real"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Assume RH, Z2, Z3, H14, HN and 2 ≤ r ≤ 4 × 10¹⁵. The η-weighted unsubtracted right
+        normal limit at r − 1 exists and is negative.
+    - source: "Proposition 4.4, conditional mass enclosure"
+      lean: "ClassOnePalomar.PhiRProof.muZero_mem"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Under RH, Z2, the four-zero certificate ReleaseLowZeros and HN, μ₀ is strictly between
+        muLo and muHi.
+    - source: "Proposition 4.4, conditional threshold enclosure"
+      lean: "ClassOnePalomar.PhiRProof.rStar_gap"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Under RH, Z2, ReleaseLowZeros and HN, the threshold lies strictly between gapN and gapN
+        + 1.
+    - source: "Proposition 4.4, conditional sign of the formula"
+      lean: "ClassOnePalomar.PhiRProof.phiR_real_limit_ne_zero"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Under RH, Z2, Z3, ReleaseLowZeros, HN and r ≥ 2, the explicit limit value is nonzero,
+        negative up to gapN and positive from gapN + 1.
+    - source: "Proposition 4.4, tail pairing"
+      lean: "ClassOnePalomar.PhiRProof.tsum_zeroWeight_abs_tail_eq_two_mul_positive"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        At any real cutoff T, if the zero weights above absolute ordinate T are summable, their
+        sum equals twice the sum over positive-ordinate zeros above T.
+    - source: "Proposition 4.4, tail exponential bound"
+      lean: "ClassOnePalomar.PhiRProof.exp_neg_pi_mul_32_lt"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Unconditionally, exp(−32π) is less than 2.1876 × 10⁻⁴⁴.
+    - source: "Proposition 4.4, enclosure from a tail bound"
+      lean: "ClassOnePalomar.PhiRProof.muZero_mem_of_positive_tail"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Assume ReleaseLowZeros and summability of weights at ordinates > 32, with twice the sum
+        less than 5.58 × 10⁻³⁹. Then muLo < μ₀ < muHi.
+    - source: "Proposition 4.4, threshold from the mass enclosure"
+      lean: "ClassOnePalomar.PhiRProof.rStar_gap_of_muZero_mem"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        If μ₀ > 0 and muLo < μ₀ < muHi, the threshold lies strictly between gapN and gapN + 1.
+    - source: "Proposition 4.4, sign algebra"
+      lean: "ClassOnePalomar.PhiRProof.phiR_real_limit_ne_zero_of_gap"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        If μ₀ > 0, its threshold is strictly between gapN and gapN + 1, and r ≥ 2, the explicit
+        limit value is nonzero with the signs on the two integer ranges.
+    - source: "Proposition 4.4, Hadamard zero-sum input"
+      lean: "ClassOnePalomar.PhiRProof.d0_identity"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Under RH, the multiplicity-weighted sum of 1/(1/4 + γ²) over nontrivial zeros converges
+        and equals 2 + Euler's constant − log(4π).
+    - source: "Proposition 4.4, RH tail bound"
+      lean: "ClassOnePalomar.PhiRProof.tail_above_32_of_RH"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Under RH, weights at absolute ordinate > 32 are summable and their sum is less than 4.1
+        × 10⁻³⁹.
+    - source: "Proposition 4.4, certified integer gap"
+      lean: "ClassOnePalomar.PhiRProof.rStar_gap_RH"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Under RH, Z2 and ReleaseLowZeros, the threshold lies strictly between gapN and gapN + 1.
+    - source: "Proposition 4.4, sign of the explicit coefficient"
+      lean: "ClassOnePalomar.PhiRProof.phiR_real_limit_ne_zero_RH"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Under RH, Z2, ReleaseLowZeros and r ≥ 2, the explicit coefficient is nonzero and has the
+        stated signs across the gap.
+    - source: "Proposition 4.4, limit using the low-zero premise"
+      lean: "ClassOnePalomar.PhiRProof.phiR_tendsto_ne_zero_RH"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Under RH, Z2, Z3, ReleaseLowZeros and r ≥ 2, the η-weighted unsubtracted right normal
+        limit at r − 1 exists, is real and nonzero, and has the stated signs around gapN.
+    - source: "Proposition 4.4, low-zero certification"
+      lean: "ClassOnePalomar.PhiRProof.releaseLowZeros_proved"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Unconditionally, the four specified positive zero intervals each contain exactly one
+        simple critical-line zero and exhaust the positive nontrivial ordinates through height
+        32.
+    - source: "Proposition 4.4, final nonzero limit and signs"
+      lean: "ClassOnePalomar.PhiRProof.phiR_tendsto_ne_zero"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Under RH, Z2, Z3 and r ≥ 2, the η-weighted unsubtracted right normal limit at r − 1
+        exists, is real and nonzero, and is negative for r ≤ 5639249912025015212 and positive
+        for r ≥ 5639249912025015213.
+    - source: "Appendix A, reflection input for the primitive local expansion"
+      lean: "ClassOnePalomar.ResidueClass.lFunction_reflection_zero_iff"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        For nonzero conductor m, primitive ψ modulo m, and Im z ≠ 0, the vanishing of L(ψ,z) is
+        equivalent to that of L(ψ⁻¹,1−z).
+    - source: "Appendix A, preservation of order by primitive reflection"
+      lean: "ClassOnePalomar.ResidueClass.lFunction_reflection_order"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        For nonzero conductor m, a primitive nonprincipal ψ modulo m, and Im z ≠ 0, the natural
+        analytic orders at z and its reflected point agree for ψ and ψ⁻¹ respectively.
+    - source: "Appendix A, logarithmic derivative reflection bound"
+      lean: "ClassOnePalomar.ResidueClass.exists_lFunction_reflection_logDeriv_bound"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        For nonzero conductor m and a primitive nonprincipal ψ modulo m, a uniform logarithmic
+        bound holds for the sum of the reflected logarithmic derivatives in 0 < Re z < 1, |Im z|
+        ≥ 2 and away from zeros of L(ψ,z).
+    - source: "Appendix A, primitive local expansion under GRH"
+      lean: "ClassOnePalomar.ResidueClass.logDerivPrimitiveLocal_of_GRH"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        For nonzero q and GRH at q, the local expansion holds for the nonprincipal inducing
+        primitive L-functions.
+    - source: "Lemma 3.2, uniform local bound in the heat expansion"
+      lean: "ClassOnePalomar.ResidueClass.exists_logDeriv_primitive_local_bound_of_proved"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        For nonzero q, GRH at q and Z3, the local logarithmic-derivative expansion has uniform
+        logarithmic error over all characters modulo q for 0 < Re z ≤ 2 at large absolute
+        height, away from zeros.
+    - source: "Lemma 3.2, separated local logarithmic-derivative bound"
+      lean: "ClassOnePalomar.ResidueClass.exists_norm_logDeriv_primitive_le_of_separated_of_proved"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        For nonzero q, GRH at q and Z3, in 0 < Re z ≤ 2 at large absolute height and away from
+        zeros, distance at least d > 0 from every strip zero in the unit height window gives the
+        stated A log(2 + |Im z|) + B log(|Im z| + 4)/d bound.
+    - source: "Lemma 3.2, left vertical contour bound"
+      lean: "ClassOnePalomar.ResidueClass.exists_norm_D_left_bound_of_proved"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        For nonzero q, GRH at q, Z3 and 0 < δ < 1/2, the norm of D on Re z = δ has a uniform K(1
+        + |Im z|) bound.
+    - source: "Lemma 3.2, left vertical contour integrability"
+      lean: "ClassOnePalomar.ResidueClass.integrable_Gamma_mul_D_left_of_proved"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        For nonzero q, GRH at q, Z3 and 0 < δ < 1/2, ΓD is integrable in height on Re z = δ.
+    - source: "Lemma 3.2, horizontal contours"
+      lean: "ClassOnePalomar.ResidueClass.exists_D_horizontal_bounds_of_proved"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        For nonzero q, GRH at q, Z3 and δ > 0, each sufficiently high unit window has a height H
+        avoiding the absolute critical ordinates with a K(1 + H)² bound for D on δ ≤ Re z ≤ 2
+        and |Im z| = H.
+    - source: "Lemma 3.2, heat expansion"
+      lean: "ClassOnePalomar.ResidueClass.smoothed_explicit_formula_of_proved"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        For nonzero q, GRH at q, Z3, 0 < δ < 1/2 and x > 0, the heat sum equals its principal
+        term minus the critical zero sum plus the vertical remainder.
+    - source: "Proposition 3.3, small-x square-remainder bound"
+      lean: "ClassOnePalomar.ResidueClass.exists_norm_smallRemainder_bound_of_proved"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        For nonzero q, GRH at q, Z3 and 0 < δ < 1/2, the small remainder is bounded by C
+        x^(−1/2−δ) on 0 < x ≤ 1.
+    - source: "Proposition 3.3, holomorphic correction"
+      lean: "ClassOnePalomar.ResidueClass.differentiableOn_holomorphicCorrection_of_proved"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Under nonzero q, GRH at q, Z3 and 0 < δ < 1/2, the correction is complex differentiable
+        on Re s > 1/2 + δ.
+    - source: "Proposition 3.3, binary Mellin decomposition"
+      lean: "ClassOnePalomar.ResidueClass.Gamma_mul_Phi2_eq_of_proved"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Under nonzero q, GRH at q, Z3 and Re s > 2, Γ(s) times the binary series equals W plus
+        the ordered pair sum and holomorphic correction.
+    - source: "Proposition 3.3, meromorphy"
+      lean: "ClassOnePalomar.ResidueClass.meromorphicOn_phi2Continuation_of_proved"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Under nonzero q, GRH at q and Z3, the explicit binary continuation is meromorphic on Re
+        s > 1.
+    - source: "Proposition 3.3, pointwise agreement"
+      lean: "ClassOnePalomar.ResidueClass.eqOn_phi2Continuation_of_proved"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Under nonzero q, GRH at q and Z3, the explicit binary continuation equals the series
+        pointwise on Re s > 2.
+    - source: "Lemma 3.4, corrected pair-sum normal limit"
+      lean: "ClassOnePalomar.ResidueClass.tendsto_radial_regularPart_of_proved"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Under nonzero q, GRH at q and Z3, at every real τ the η-weighted right normal limit of
+        the pair sum plus holomorphic correction at 1 + iτ is the pair atom.
+    - source: "Lemma 3.4, Gamma-normalized normal limit"
+      lean: "ClassOnePalomar.ResidueClass.tendsto_radial_phi2Continuation_of_proved"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Under nonzero q, GRH at q and Z3, at every real τ the η-weighted right normal limit at 1
+        + iτ after subtracting W/Γ is the pair atom divided by Γ(1 + iτ).
+    - source: "Theorem 3.6, regular part boundary"
+      lean: "ClassOnePalomar.ResidueClass.isNaturalBoundary_regularPart_of_proved"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Under nonzero q, GRH at q, Z3, Littlewood's gap estimate and strip Stirling, the pair
+        sum plus holomorphic correction on Re s > 1 has boundary Re s = 1.
+    - source: "Theorem 3.6, universal boundary"
+      lean: "ClassOnePalomar.ResidueClass.isNaturalBoundary_phi2_of_agrees_of_proved"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Under nonzero q, GRH at q, Z3, Littlewood's gap estimate and strip Stirling, every F
+        meromorphic on Re s > 1 with codiscrete binary series agreement on Re s > 2 has boundary
+        Re s = 1.
+    - source: "Proposition 3.7, higher-fold decomposition"
+      lean: "ClassOnePalomar.ResidueClass.Gamma_mul_PhiR_eq_of_proved"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Under nonzero q, GRH at q, Z3, r ≥ 2 and Re s > r, Γ times the higher-fold series splits
+        into the translated binary and linear terms, the constant pole term and higher
+        remainder.
+    - source: "Proposition 3.7, higher-fold meromorphy"
+      lean: "ClassOnePalomar.ResidueClass.meromorphicOn_phiRContinuation_of_proved"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Under nonzero q, GRH at q, Z3 and r ≥ 2, the explicit continuation is meromorphic on Re
+        s > r − 1.
+    - source: "Proposition 3.7, higher-fold agreement"
+      lean: "ClassOnePalomar.ResidueClass.eqOn_phiRContinuation_of_proved"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Under nonzero q, GRH at q, Z3 and r ≥ 2, the explicit continuation equals the series
+        pointwise on Re s > r.
+    - source: "Theorem 3.8, universal boundary"
+      lean: "ClassOnePalomar.ResidueClass.isNaturalBoundary_phiR_of_agrees_of_proved"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Under nonzero q, GRH at q, Z3, Littlewood's gap estimate, strip Stirling and r ≥ 2,
+        every F meromorphic on Re s > r − 1 with codiscrete series agreement on Re s > r has
+        boundary Re s = r − 1.
+    - source: "Theorem 4.1, positive regularized limit"
+      lean: "ClassOnePalomar.ResidueClass.phiR_sub_main_real_limit_of_proved"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Under nonzero q, q ≥ 2, GRH at q, Z3 and r ≥ 2, the η-weighted class-one right normal
+        limit at r − 1 after main-term subtraction equals the stated φ(q)-normalized
+        squared-weight sum and is positive.
+    - source: "Theorem 3.6, continuation and universal boundary"
+      lean: "ClassOnePalomar.ResidueClass.phi2_natural_boundary_of_proved"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Under nonzero q, q ≥ 2, GRH at q, Z3, Littlewood's gap estimate and strip Stirling, a
+        meromorphic continuation to Re s > 1 agrees pointwise on Re s > 2, and every meromorphic
+        continuation with codiscrete agreement there has boundary Re s = 1.
+    - source: "Theorem 3.8, continuation and universal boundary"
+      lean: "ClassOnePalomar.ResidueClass.phiR_natural_boundary_of_proved"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Under nonzero q, q ≥ 2, GRH at q, Z3, Littlewood's gap estimate, strip Stirling and r ≥
+        2, a meromorphic continuation to Re s > r − 1 agrees pointwise on Re s > r, and every
+        meromorphic continuation with codiscrete agreement there has boundary Re s = r − 1.
+    - source: "§3.5, The case q = 2, heat identity"
+      lean: "ClassOnePalomar.ResidueClass.FL_sub_smoothed_two"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        For x > 0, the difference of the unrestricted and odd heat sums is the deleted
+        powers-of-two heat sum.
+    - source: "§3.5, The case q = 2, heat continuity"
+      lean: "ClassOnePalomar.ResidueClass.continuousOn_deletedTwoHeat"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        The deleted heat sum is continuous on x > 0 with no zero hypotheses.
+    - source: "§3.5, The case q = 2, heat bound"
+      lean: "ClassOnePalomar.ResidueClass.deletedTwoHeat_le_rpow"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        For any 0 < ε ≤ 1, the deleted heat sum is at most C x^(−ε) for all x > 0 with C
+        nonnegative.
+    - source: "§3.5, The case q = 2, heat positivity bound"
+      lean: "ClassOnePalomar.ResidueClass.deletedTwoHeat_nonneg"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        At every real x, the deleted heat sum is nonnegative.
+    - source: "§3.5, The case q = 2, Euler factor"
+      lean: "ClassOnePalomar.ResidueClass.mellin_deletedTwoHeat"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        For Re z > 0, the deleted powers-of-two heat sum is Mellin integrable with the stated
+        Gamma and geometric-series value.
+    - source: "§3.5, The case q = 2, subtracted remainder bound"
+      lean: "ClassOnePalomar.ResidueClass.abs_twoHeatRemainder_le"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Under RH, r ≥ 2 and δ > 0, the heat-power difference after removing the linear Euler
+        term is at most C x^(−(r − 3/2 + δ)) in absolute value for 0 < x ≤ 1.
+    - source: "§3.5, The case q = 2, remainder holomorphy"
+      lean: "ClassOnePalomar.ResidueClass.analyticOnNhd_twoHolomorphicRemainder"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Under RH and r ≥ 2, the Gamma-normalized Mellin remainder is holomorphic on Re s > r −
+        3/2.
+    - source: "§3.5, The case q = 2, remainder identity"
+      lean: "ClassOnePalomar.ResidueClass.eqOn_twoHolomorphicRemainder"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Under RH and r ≥ 2, on Re s > r the normalized Mellin remainder equals the unrestricted
+        series minus the odd series and the explicit Euler correction.
+    - source: "§3.5, The case q = 2, reduction of zero hypotheses"
+      lean: "ClassOnePalomar.ResidueClass.grh_two_iff_riemannHypothesis"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        GRH at modulus two is equivalent to RH without further hypotheses.
+    - source: "§3.5, The case q = 2, Euler correction"
+      lean: "ClassOnePalomar.ResidueClass.meromorphic_twoEulerCorrection"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        For any natural r, the explicit Euler correction is meromorphic on ℂ.
+    - source: "§3.5, The case q = 2, holomorphic extension"
+      lean: "ClassOnePalomar.ResidueClass.phiRc_sub_phiRTwoContinuation_extends"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Under RH and r ≥ 2, the continued-series difference after subtracting the Euler
+        correction on Re s > r − 1 extends holomorphically to Re s > r − 3/2.
+    - source: "§3.5, The case q = 2, continuation and universal boundary"
+      lean: "ClassOnePalomar.ResidueClass.phiR_two_natural_boundary_of_unrestricted"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Under RH, Z2, Z3, Littlewood's gap estimate and r ≥ 2, the explicit odd-series
+        continuation is meromorphic on Re s > r − 1 and agrees pointwise on Re s > r. Every
+        meromorphic continuation with codiscrete agreement there has boundary Re s = r − 1.
+    - source: "Lemma 3.2, critical-line count for Theorem 3.9"
+      lean: "ClassOnePalomar.ResidueClass.exists_ordinate_window_mass_bound_unconditional"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        For nonzero q, every centered unit window has critical-line multiplicity mass at most a
+        constant times log(|V| + 4).
+    - source: "Appendix A, primitive local expansion under finite exceptions"
+      lean: "ClassOnePalomar.ResidueClass.logDerivPrimitiveLocal_of_finite_exceptions"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        For nonzero q, finiteness of the distinct off-line strip zeros of the inducing family
+        implies the local expansion for the nonprincipal inducing primitive L-functions.
+    - source: "Theorem 3.9, heat expansion in the proof"
+      lean: "ClassOnePalomar.ResidueClass.smoothed_explicit_formula_with_exceptions"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        For nonzero q, assume Z3, the primitive local expansion, all strip zeros of absolute
+        height ≥ T on the critical line, 0 < δ < 1/2, x > 0, and a finite set E of exactly the
+        off-line strip zeros all to the right of δ. The expansion gains the exceptional zero sum
+        with the residue sign.
+    - source: "Theorem 3.9, meromorphy of exceptional terms in the proof"
+      lean: "ClassOnePalomar.ResidueClass.meromorphic_exceptionalCauchy"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        For nonzero q and any finite set E of complex points, the mixed and finite-pair
+        contribution is meromorphic on ℂ.
+    - source: "Theorem 3.9, binary case with primitive local premise"
+      lean: "ClassOnePalomar.ResidueClass.phi2_natural_boundary_finite_exceptions_of_local"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Under nonzero q, q ≥ 2, finite off-line strip zeros, Z3, the primitive local expansion,
+        Littlewood's gap estimate and strip Stirling, a meromorphic continuation to Re s > 1
+        agrees pointwise on Re s > 2, and every meromorphic continuation with codiscrete
+        agreement there has boundary Re s = 1.
+    - source: "Theorem 3.9, binary case"
+      lean: "ClassOnePalomar.ResidueClass.phi2_natural_boundary_finite_exceptions"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Under nonzero q, q ≥ 2, finite off-line strip zeros, Z3, Littlewood's gap estimate and
+        strip Stirling, a meromorphic continuation to Re s > 1 agrees pointwise on Re s > 2, and
+        every meromorphic continuation with codiscrete agreement there has boundary Re s = 1.
+    - source: "Theorem 3.9, continuation and universal boundary"
+      lean: "ClassOnePalomar.ResidueClass.phiR_natural_boundary_finite_exceptions"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        Under nonzero q, q ≥ 2, finite off-line strip zeros, Z3, Littlewood's gap estimate,
+        strip Stirling and r ≥ 2, a meromorphic continuation to Re s > r − 1 agrees pointwise on
+        Re s > r, and every meromorphic continuation with codiscrete agreement there has
+        boundary Re s = r − 1.
+
+acknowledgements: >-
+  This distribution uses the Zeta project and its certified evaluation and certificate pipeline,
+  as credited in NOTICE. Salvatore Mercuri and Bhavik Mehta, “Certifying the Riemann hypothesis
+  up to bounded height in Lean” (2026). Zeta is licensed under Apache-2.0.
+  https://github.com/smmercuri/zeta

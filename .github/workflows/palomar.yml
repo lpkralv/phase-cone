@@ -1,0 +1,74 @@
+name: Palomar mechanical preflight
+
+on:
+  push:
+    branches: [palomar-v4.35]
+  workflow_dispatch:
+    inputs:
+      phase_cone_request_id:
+        description: Phase cone request ID (12 lowercase alphanumeric characters)
+        default: phasecone001
+        type: string
+      t0_boundary_request_id:
+        description: T₀ boundary request ID (12 lowercase alphanumeric characters)
+        default: t0boundary01
+        type: string
+      class_one_request_id:
+        description: Class-one request ID (12 lowercase alphanumeric characters)
+        default: classone0001
+        type: string
+      authorization_relationship:
+        description: Palomar authorization relationship for the person dispatching the run
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  validate-request:
+    runs-on: ubuntu-24.04
+    env:
+      CONE_ID: ${{ inputs.phase_cone_request_id || 'phasecone001' }}
+      T0_ID: ${{ inputs.t0_boundary_request_id || 't0boundary01' }}
+      CLASS_ONE_ID: ${{ inputs.class_one_request_id || 'classone0001' }}
+    steps:
+      - name: Validate request IDs
+        run: |
+          for request_id in "$CONE_ID" "$T0_ID" "$CLASS_ONE_ID"; do
+            if [[ ! "$request_id" =~ ^[a-z0-9]{12}$ ]]; then
+              echo "::error::Each request ID must be exactly 12 lowercase alphanumeric characters"
+              exit 1
+            fi
+          done
+          if [[ "$CONE_ID" == "$T0_ID" || "$CONE_ID" == "$CLASS_ONE_ID" || "$T0_ID" == "$CLASS_ONE_ID" ]]; then
+            echo "::error::Request IDs must be distinct"
+            exit 1
+          fi
+
+  verify:
+    needs: validate-request
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - folder: phase-cone
+            request_input: phase_cone_request_id
+            default_id: phasecone001
+          - folder: t0-boundary
+            request_input: t0_boundary_request_id
+            default_id: t0boundary01
+          - folder: class-one
+            request_input: class_one_request_id
+            default_id: classone0001
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@351a8fde2398f75215fc3e4ada37061d0ef4f151
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 351a8fde2398f75215fc3e4ada37061d0ef4f151
+      mode: full
+      execution_profile: palomar-standard-v1
+      request_id: ${{ inputs[matrix.request_input] || matrix.default_id }}
+      options: >-
+        ${{ format('{{"comparator_config_path":"{0}/comparator.json","formalization_path":"{0}/formalization.yaml","authorization_relationship":{1}}}',
+        matrix.folder, toJSON(inputs.authorization_relationship || 'I am a responsible author or maintainer')) }}

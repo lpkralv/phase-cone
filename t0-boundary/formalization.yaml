@@ -1,0 +1,249 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The natural boundary of the filtered prime-pair Dirichlet series"
+  description: >-
+    Assume H∞, zero symmetry, the zero-count and logarithmic-derivative estimates, and strip
+    Stirling. The filtered prime-pair series has an explicit meromorphic continuation to Re s >
+    1 that agrees pointwise on Re s > 2. With Littlewood’s gap estimate as well, the line Re s =
+    1 is a natural boundary for every meromorphic continuation on the first half-plane with
+    codiscrete agreement on the second. Supporting statements cover the Mellin square, the
+    cutoff and correction, the ordered pair sum and the nonzero filtered atoms at large heights.
+  authors:
+    - name: "Louis P. Slothouber"
+      orcid: "0009-0005-4535-3306"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Louis P. Slothouber"
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11M06", "11P32", "30B40"]
+
+sources:
+  - title: "The natural boundary of the filtered prime-pair Dirichlet series"
+    authors: ["Louis P. Slothouber"]
+    id: "hexagon:2611.01112v1"
+    type: paper
+    location: "https://hexagonmath.org/2611.01112v1"
+    relationship: formalizes
+    note: >-
+      Zenodo DOI 10.5281/zenodo.24551160. Published version 1.
+  - title: "The Egami–Matsumoto conjecture: a natural boundary of the Goldbach generating series"
+    authors: ["Louis P. Slothouber"]
+    id: "hexagon:2611.00834v2"
+    type: paper
+    location: "https://hexagonmath.org/2611.00834v2"
+    relationship: background
+    note: >-
+      Zenodo DOI 10.5281/zenodo.24483697. The earlier Φ₂ formalization supplies the shared
+      meromorphic and zero-sum setting.
+  - title: "Phase cones for Gamma-weighted atoms of additive Dirichlet series"
+    authors: ["Louis P. Slothouber"]
+    id: "hexagon:2611.01111"
+    type: paper
+    location: "https://hexagonmath.org/2611.01111"
+    relationship: background
+    note: >-
+      Zenodo DOI 10.5281/zenodo.24551931. The polynomial-bin cone is restated as Theorem 4.1 and
+      applied to filtered atoms.
+
+related_formalizations:
+  - id: "https://github.com/lpkralv/phi2-natural-boundary"
+    relationship: builds-on
+    note: "Φ₂ paper v2, hexagon:2611.00834v2 and Zenodo DOI 10.5281/zenodo.24483697."
+  - id: "https://doi.org/10.5281/zenodo.24551931"
+    relationship: builds-on
+    note: >-
+      Phase cones for Gamma-weighted atoms of additive Dirichlet series (hexagon:2611.01111).
+      The polynomial-bin cone is restated as Theorem 4.1 and applied to filtered atoms.
+  - id: "https://doi.org/10.5281/zenodo.24613364"
+    relationship: other
+    note: >-
+      Natural boundaries and real-point limits for class-one Goldbach series
+      (hexagon:2611.01114v3). Sibling formalization in the same repository, sharing the
+      polynomial cone machinery.
+
+status:
+  scope: >-
+    The main theorem assumes Hinf (finitely many nontrivial zeros with Re ρ > 1/2 + δ for each δ
+    > 0), Z1 (zero symmetry), Z2 (zero counts), Z3 (the local logarithmic-derivative expansion),
+    ZLittlewood (zero gaps) and StirlingStrip. The explicit correction and continuation also
+    take IsCutoff E and omit ZLittlewood. The atom statements assume the stated ordinate window
+    and nonempty high pair families, with Hinf for the full fibre. The independent polynomial
+    cone carries strip Stirling and its strip, window, least-height, coefficient lower bound,
+    sector and bin-mass conditions. The alignment records the premises of each support
+    declaration. The axiom and sorry counts apply to the compared Solution declarations.
+    Challenge contains deliberate theorem stubs. The library contains five unrelated sorry
+    placeholders in GoldbachBoundaries/Paper2/Statements.lean (thm_class_i, thm_class_ii,
+    rem_class_domain, ex_squares, ex_S). The pinned PrimeNumberTheoremAnd dependency emits two
+    sorry warnings in Wiener.lean. The registered declarations depend on none of these seven
+    placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Anthropic Claude Fable", "Anthropic Claude Opus"]
+      framework: "Anthropic Claude Code"
+      tool_setup: >-
+        AI agents wrote and reviewed the Lean development with Lean and Lake.
+    - method: agent
+      models: ["OpenAI GPT models"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        AI agents wrote and reviewed the Lean development and audited the Palomar statement
+        wrappers.
+
+fidelity:
+  divergences: >-
+    The Proposition 3.3 entries cover the stated cutoff existence, correction and pair-sum
+    meromorphy, pointwise continuation identity and the punctured product limit of the pair sum.
+    The normalized continuation residue and separate inequalities for the cutoff abscissae and
+    pole catalogue are outside these signatures. The critical-line limit supporting Theorem 5.1
+    takes Z1 and Z2 for any real ordinate. Finiteness of off-line zeros is used in applying it
+    in the paper.
+
+review:
+  status: agent-reviewed
+  reviewers: ["Anthropic Claude agents", "OpenAI Codex agents"]
+  notes: >-
+    AI agents wrote and reviewed the Lean development. No human mathematician has checked it
+    line by line. Assurance relies on Lean’s kernel, the configured Comparator check and axiom
+    audits of the compared declarations. The registry results are conditional on the hypotheses
+    stated in Challenge and listed in the alignment. This records review before submission.
+
+alignment:
+  namespace: "T0BoundaryPalomar"
+  statements:
+    - source: "Theorem 4.1"
+      lean: "T0BoundaryPalomar.PhaseCone.sum_bKer_ne_zero_sector_poly"
+      module: "Palomar.T0Boundary.Solution"
+      status: proved
+      note: >-
+        Assume Stirling on strips, 1/2 ≤ B < 1, Y > 0, a > 0, A ≥ 0, 0 ≤ δ < π(1 − B), and real
+        K. There is a uniform U ≥ Y + 1 for |τ| ≤ Y. For an indexed family with both real parts
+        in [1 − B, B] and constant sum, assume a minimum uᵢ₀ ≥ U with ‖dᵢ₀‖ ≥ a, and a common
+        unit direction ω with dᵢ = ω ‖dᵢ‖ exp(iφᵢ) and |φᵢ| ≤ δ. Assume every real unit bin [v,
+        v + 1) is finite and its coefficient mass is at most K(v + Y + 4)^A for v ≥ 0. Then the
+        weighted Gamma-product sum converges absolutely and is nonzero.
+    - source: "Proposition 3.3, ordered pair-sum product limit"
+      lean: "T0BoundaryPalomar.T0HInf.hasResidue_C"
+      module: "Palomar.T0Boundary.Solution"
+      status: proved
+      note: >-
+        Assume H∞, Z1, Z2 and Re s > 1. The punctured limit of (w − s)C₀(w) as w tends to s is
+        the sum of Aρ Aρ′ over ordered pairs with ρ + ρ′ = s.
+    - source: "Proposition 3.3, ordered pair-sum meromorphy"
+      lean: "T0BoundaryPalomar.T0HInf.meromorphicOn_C"
+      module: "Palomar.T0Boundary.Solution"
+      status: proved
+      note: >-
+        Assume H∞, Z1 and Z2. The ordered pair sum C₀ is meromorphic on Re s > 1.
+    - source: "Theorem 5.1, critical-line normal limit in the proof"
+      lean: "T0BoundaryPalomar.T0HInf.tendsto_eta_criticalC"
+      module: "Palomar.T0Boundary.Solution"
+      status: proved
+      note: >-
+        Assume Z1 and Z2. For real τ the limit of η C_crit(1 + iτ + η) as real η tends to zero
+        from above is the ordered critical-line atom at 1 + iτ.
+    - source: "Proposition 3.3, cutoff existence"
+      lean: "T0BoundaryPalomar.T0HInf.exists_cutoff"
+      module: "Palomar.T0Boundary.Solution"
+      status: proved
+      note: >-
+        Assume H∞. A finite set E of nontrivial zeta zeros contains exactly the zeros with real
+        part greater than the cutoff abscissa b.
+    - source: "Lemma 3.2, defining expansion"
+      lean: "T0BoundaryPalomar.T0HInf.L_explicit"
+      module: "Palomar.T0Boundary.Solution"
+      status: proved
+      note: >-
+        For each real x, the defining identity is L(x) = U(x) + k x^(−1/2) + R(x). The defining
+        identity has only the real parameter x. The analytic estimate is stated separately.
+    - source: "Lemma 3.2, remainder estimate"
+      lean: "T0BoundaryPalomar.T0HInf.remainder_bound"
+      module: "Palomar.T0Boundary.Solution"
+      status: proved
+      note: >-
+        Assume H∞, Z1, Z2, Z3 and Stirling on strips. There is K ≥ 0 with ‖R(x)‖ ≤ K x^(−a) for
+        every 0 < x ≤ 1, where a is the remainder abscissa.
+    - source: "Lemma 3.1, Mellin square"
+      lean: "T0BoundaryPalomar.T0HInf.t0_mellin_sq"
+      module: "Palomar.T0Boundary.Solution"
+      status: proved
+      note: >-
+        For complex s with Re s > 2, the Mellin transform of L² converges and equals Γ(s)T₀(s).
+    - source: "Proposition 3.3, correction meromorphy"
+      lean: "T0BoundaryPalomar.T0HInf.meromorphicOn_W"
+      module: "Palomar.T0Boundary.Solution"
+      status: proved
+      note: >-
+        Assume H∞, Z1, Z2, Z3, Stirling on strips and a finite set E satisfying IsCutoff E. The
+        explicit correction W(E) is meromorphic on Re s > c_*.
+    - source: "Proposition 3.3, explicit continuation"
+      lean: "T0BoundaryPalomar.T0HInf.t0_hinf_continuation"
+      module: "Palomar.T0Boundary.Solution"
+      status: proved
+      note: >-
+        Assume H∞, Z1, Z2, Z3, Stirling on strips and a finite set E satisfying IsCutoff E. The
+        normalized expression (C + W(E))/Γ is meromorphic on Re s > 1 and agrees pointwise with
+        T₀ on Re s > 2.
+    - source: "Proposition 3.3, normalized identity"
+      lean: "T0BoundaryPalomar.T0HInf.t0_reg_identity"
+      module: "Palomar.T0Boundary.Solution"
+      status: proved
+      note: >-
+        Assume H∞, Z1, Z2, Z3, Stirling on strips and a finite set E satisfying IsCutoff E. The
+        normalized expression (C + W(E))/Γ agrees pointwise with T₀ on Re s > 2.
+    - source: "Theorem 5.1, filtered prime pairs"
+      lean: "T0BoundaryPalomar.T0HInf.t0_hinf_natural_boundary_of_sector"
+      module: "Palomar.T0Boundary.Solution"
+      status: proved
+      note: >-
+        Assume H∞, Z1, Z2, Z3, Littlewood’s gap estimate and Stirling on strips. There is a
+        meromorphic function on Re s > 1 agreeing pointwise with T₀ on Re s > 2. For every F
+        meromorphic on Re s > 1 and agreeing with T₀ on Re s > 2 outside a set with no
+        accumulation point there, the line Re s = 1 is a natural boundary of F.
+    - source: "Corollary 4.2(a), full collision atom"
+      lean: "T0BoundaryPalomar.T0HInf.collisionAtom_ne_zero_of_large_of_sector"
+      module: "Palomar.T0Boundary.Solution"
+      status: proved
+      note: >-
+        Assume H∞, Z1, Z2, Stirling on strips and Y > 0. There is X > Y such that for each
+        complex s with |Im s| ≤ Y, if the set of ordered nontrivial zero pairs with sum s is
+        nonempty and both ordinates of every pair have modulus greater than X, its atom is
+        nonzero.
+    - source: "Corollary 4.2(b), critical-line atom"
+      lean: "T0BoundaryPalomar.T0HInf.criticalAtom_ne_zero_of_large_of_sector"
+      module: "Palomar.T0Boundary.Solution"
+      status: proved
+      note: >-
+        Assume Z1, Z2, Stirling on strips and Y > 0. There is X > Y such that for each real τ
+        with |τ| ≤ Y, if the set of ordered critical-line zero pairs with sum 1 + iτ is nonempty
+        and both ordinates of every pair have modulus greater than X, its atom is nonzero.
+    - source: "Corollary 4.2, shared subfamily argument"
+      lean: "T0BoundaryPalomar.T0HInf.pair_family_ne_zero_of_large_of_sector"
+      module: "Palomar.T0Boundary.Solution"
+      status: proved
+      note: >-
+        Assume Z1, Z2, Stirling on strips, 1/2 ≤ B < 1 and Y > 0. There is X > Y such that for
+        |Im s| ≤ Y and an injectively indexed nonempty family of ordered nontrivial zero pairs
+        summing to s, if both real parts of every pair lie in [1 − B, B] and both ordinates of
+        every pair have modulus greater than X, the sum of Aρ Aρ′ over the family is nonzero.
+    - source: "Lemma 3.2, coefficient summability"
+      lean: "T0BoundaryPalomar.T0HInf.summable_norm_zeroCoef"
+      module: "Palomar.T0Boundary.Solution"
+      status: proved
+      note: >-
+        Assume Z1 and Z2. The sum of the absolute values of Aρ over the distinct nontrivial zeta
+        zeros is finite.
+
+acknowledgements: >-
+  This distribution uses the Zeta project and its certified evaluation and certificate pipeline,
+  as credited in NOTICE. Salvatore Mercuri and Bhavik Mehta, “Certifying the Riemann hypothesis
+  up to bounded height in Lean” (2026). Zeta is licensed under Apache-2.0.
+  https://github.com/smmercuri/zeta

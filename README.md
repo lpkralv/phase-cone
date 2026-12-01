@@ -63,3 +63,19 @@ Please report corrections through the Issues tab of this GitHub repository. Incl
 Copyright 2026 Louis P. Slothouber. The Lean code, scripts and build files use the Apache License 2.0. [LICENSE](LICENSE)
 
 The papers and repository documentation use Creative Commons Attribution 4.0 International. [LICENSE-docs](LICENSE-docs)
+
+## Palomar
+
+The branch `palomar-v4.35` carries three submission packages for the same repository
+snapshot. Each has its own statement-only Challenge, proved Solution, metadata
+and Comparator configuration.
+
+| Paper package | Metadata | Comparator |
+| --- | --- | --- |
+| Phase cone | [formalization.yaml](phase-cone/formalization.yaml) | [comparator.json](phase-cone/comparator.json) |
+| T₀ boundary | [formalization.yaml](t0-boundary/formalization.yaml) | [comparator.json](t0-boundary/comparator.json) |
+| Class-one Goldbach series | [formalization.yaml](class-one/formalization.yaml) | [comparator.json](class-one/comparator.json) |
+
+The metadata gives the current paper records, the assumptions and the exact
+correspondence with the registered statements. The mechanical preflight runs
+each package against the same commit. [Palomar workflow](.github/workflows/palomar.yml)

@@ -1,0 +1,201 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Phase cones for Gamma-weighted atoms of additive Dirichlet series"
+  description: >-
+    For indexed sums of products of two Gamma values, strip Stirling and the explicit strip,
+    sector, minimum-height and coefficient-mass hypotheses give absolute convergence and
+    nonvanishing uniformly for the stated ordinate window. The comparison includes polynomial
+    bins, squared-logarithm bins and nonnegative integer weights. It also includes the one-way
+    transfer of a natural boundary on Re s > 1 under addition of a globally meromorphic term and
+    codiscrete agreement.
+  authors:
+    - name: "Louis P. Slothouber"
+      orcid: "0009-0005-4535-3306"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Louis P. Slothouber"
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11M06", "11P32", "30B40"]
+
+sources:
+  - title: "Phase cones for Gamma-weighted atoms of additive Dirichlet series"
+    authors: ["Louis P. Slothouber"]
+    id: "hexagon:2611.01111"
+    type: paper
+    location: "https://hexagonmath.org/2611.01111"
+    relationship: formalizes
+    note: >-
+      Zenodo DOI 10.5281/zenodo.24551931. Zenodo version 2. Concept DOI 10.5281/zenodo.24550713.
+  - title: "The Egami–Matsumoto conjecture: a natural boundary of the Goldbach generating series"
+    authors: ["Louis P. Slothouber"]
+    id: "hexagon:2611.00834v2"
+    type: paper
+    location: "https://hexagonmath.org/2611.00834v2"
+    relationship: background
+    note: >-
+      Zenodo DOI 10.5281/zenodo.24483697. The earlier Φ₂ formalization supplies the shared
+      meromorphic and zero-sum setting.
+  - title: "The natural boundary of the filtered prime-pair Dirichlet series"
+    authors: ["Louis P. Slothouber"]
+    id: "hexagon:2611.01112v1"
+    type: paper
+    location: "https://hexagonmath.org/2611.01112v1"
+    relationship: background
+    note: >-
+      Zenodo DOI 10.5281/zenodo.24551160. Companion application to filtered prime pairs.
+  - title: "Natural boundaries and real-point limits for class-one Goldbach series"
+    authors: ["Louis P. Slothouber"]
+    id: "hexagon:2611.01114v3"
+    type: paper
+    location: "https://hexagonmath.org/2611.01114v3"
+    relationship: background
+    note: >-
+      Zenodo DOI 10.5281/zenodo.24613364. Companion application to class-one Goldbach series.
+
+related_formalizations:
+  - id: "https://github.com/lpkralv/phi2-natural-boundary"
+    relationship: builds-on
+    note: "Φ₂ paper v2, hexagon:2611.00834v2 and Zenodo DOI 10.5281/zenodo.24483697."
+  - id: "https://doi.org/10.5281/zenodo.24551160"
+    relationship: other
+    note: >-
+      The natural boundary of the filtered prime-pair Dirichlet series (hexagon:2611.01112v1).
+      Companion application to filtered prime pairs.
+  - id: "https://doi.org/10.5281/zenodo.24613364"
+    relationship: other
+    note: >-
+      Natural boundaries and real-point limits for class-one Goldbach series
+      (hexagon:2611.01114v3). Companion application to class-one Goldbach series.
+
+status:
+  scope: >-
+    The sector theorems assume StirlingStrip, 1/2 ≤ B < 1, Y > 0 and a uniform large minimum
+    height for |τ| ≤ Y. Both real parts lie in the strip with constant sum, every unit height
+    bin is finite, and the bins at nonnegative heights obey the stated mass bound. For complex
+    weights there is a positive lower bound on the minimum coefficient modulus and a common
+    sector with 0 ≤ δ < π(1 − B). The integer signatures take nonnegative weights with weight at
+    least one at the minimum. The transfer lemma assumes a natural boundary for H on Re s > 1,
+    globally meromorphic D and codiscrete agreement of F with D + H there. The axiom and sorry
+    counts apply to the compared Solution declarations. Challenge contains deliberate theorem
+    stubs. The library contains five unrelated sorry placeholders in
+    GoldbachBoundaries/Paper2/Statements.lean (thm_class_i, thm_class_ii, rem_class_domain,
+    ex_squares, ex_S). The pinned PrimeNumberTheoremAnd dependency emits two sorry warnings in
+    Wiener.lean. The registered declarations depend on none of these seven placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Anthropic Claude Fable", "Anthropic Claude Opus"]
+      framework: "Anthropic Claude Code"
+      tool_setup: >-
+        AI agents wrote and reviewed the Lean development with Lean and Lake.
+    - method: agent
+      models: ["OpenAI GPT models"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        AI agents wrote and reviewed the Lean development and audited the Palomar statement
+        wrappers.
+
+fidelity:
+  divergences: >-
+    The comparison contains Theorem 3.1, Corollary 3.2 and both proofs of Lemma 3.3, including
+    the original squared-logarithm sector proof used by the second route. The §5 support lemma
+    states one-way boundary transfer on Re s > 1. The sharpness and examples, the comparison
+    with T and Φ₂, and the Liouville question remain expository.
+
+review:
+  status: agent-reviewed
+  reviewers: ["Anthropic Claude agents", "OpenAI Codex agents"]
+  notes: >-
+    AI agents wrote and reviewed the Lean development. No human mathematician has checked it
+    line by line. Assurance relies on Lean’s kernel, the configured Comparator check and axiom
+    audits of the compared declarations. The registry results are conditional on the hypotheses
+    stated in Challenge and listed in the alignment. This records review before submission.
+
+alignment:
+  namespace: "PhaseConePalomar"
+  statements:
+    - source: "Lemma 3.3 (integer weights, sector proof)"
+      lean: "PhaseConePalomar.PhaseCone.sum_bKer_ne_zero_hinf_of_sector"
+      module: "Palomar.PhaseCone.Solution"
+      status: proved
+      note: >-
+        Assume Stirling on strips. Fix real `B, Y, K` with `1/2 ≤ B < 1` and `Y > 0`. For every
+        real `τ` with `|τ| ≤ Y`, consider an indexed family of real `bᵢ, cᵢ, uᵢ` with `bᵢ, cᵢ ∈
+        [1 − B, B]` and constant sum `bᵢ + cᵢ`. The coefficients `qᵢ` are nonnegative integers
+        and the heights attain a minimum `uᵢ₀ ≥ U` with `qᵢ₀ ≥ 1`. Every bin `v ≤ uᵢ < v + 1` is
+        finite for real `v`, and for `v ≥ 0` its coefficient mass is at most `K log²(v + Y +
+        4)`. There is a uniform `U ≥ Y + 1` for which every such Gamma-weighted sum converges
+        absolutely and is nonzero.
+    - source: "Corollary 3.2 (squared-logarithm form used in the sector proof of Lemma 3.3)"
+      lean: "PhaseConePalomar.PhaseCone.sum_bKer_ne_zero_sector"
+      module: "Palomar.PhaseCone.Solution"
+      status: proved
+      note: >-
+        Assume Stirling on strips. Fix real `B, Y, K, a, δ` with `1/2 ≤ B < 1`, `Y > 0`, `a > 0`
+        and `0 ≤ δ < π(1 − B)`. For every real `τ` with `|τ| ≤ Y`, consider an indexed family of
+        real `bᵢ, cᵢ, uᵢ` and complex `dᵢ` with `bᵢ, cᵢ ∈ [1 − B, B]` and constant sum `bᵢ +
+        cᵢ`. The heights attain a minimum `uᵢ₀ ≥ U` with `|dᵢ₀| ≥ a`. There is a common unit
+        complex number `ω` and each coefficient is `ω |dᵢ| exp(iφᵢ)` for some real `φᵢ` with
+        `|φᵢ| ≤ δ`. Every bin `v ≤ uᵢ < v + 1` is finite for real `v`, and for `v ≥ 0` its
+        coefficient mass is at most `K log²(v + Y + 4)`. There is a uniform `U ≥ Y + 1` for
+        which every such Gamma-weighted sum converges absolutely and is nonzero.
+    - source: "Corollary 3.2 (squared-logarithm bins)"
+      lean: "PhaseConePalomar.PhaseCone.sum_bKer_ne_zero_sector_of_poly"
+      module: "Palomar.PhaseCone.Solution"
+      status: proved
+      note: >-
+        Assume Stirling on strips. Fix real `B, Y, K, a, δ` with `1/2 ≤ B < 1`, `Y > 0`, `a > 0`
+        and `0 ≤ δ < π(1 − B)`. For every real `τ` with `|τ| ≤ Y`, consider an indexed family of
+        real `bᵢ, cᵢ, uᵢ` and complex `dᵢ` with `bᵢ, cᵢ ∈ [1 − B, B]` and constant sum `bᵢ +
+        cᵢ`. The heights attain a minimum `uᵢ₀ ≥ U` with `|dᵢ₀| ≥ a`. There is a common unit
+        complex number `ω` and each coefficient is `ω |dᵢ| exp(iφᵢ)` for some real `φᵢ` with
+        `|φᵢ| ≤ δ`. Every bin `v ≤ uᵢ < v + 1` is finite for real `v`, and for `v ≥ 0` its
+        coefficient mass is at most `K log²(v + Y + 4)`. There is a uniform `U ≥ Y + 1` for
+        which every such Gamma-weighted sum converges absolutely and is nonzero.
+    - source: "Theorem 3.1 (polynomial bins)"
+      lean: "PhaseConePalomar.PhaseCone.sum_bKer_ne_zero_sector_poly"
+      module: "Palomar.PhaseCone.Solution"
+      status: proved
+      note: >-
+        Assume Stirling on strips. Fix real `B, Y, K, a, δ, A` with `1/2 ≤ B < 1`, `Y > 0`, `a >
+        0`, `A ≥ 0` and `0 ≤ δ < π(1 − B)`. For every real `τ` with `|τ| ≤ Y`, consider an
+        indexed family of real `bᵢ, cᵢ, uᵢ` and complex `dᵢ` with `bᵢ, cᵢ ∈ [1 − B, B]` and
+        constant sum `bᵢ + cᵢ`. The heights attain a minimum `uᵢ₀ ≥ U` with `|dᵢ₀| ≥ a`. There
+        is a common unit complex number `ω` and each coefficient is `ω |dᵢ| exp(iφᵢ)` for some
+        real `φᵢ` with `|φᵢ| ≤ δ`. Every bin `v ≤ uᵢ < v + 1` is finite for real `v`, and for `v
+        ≥ 0` its coefficient mass is at most `K(v + Y + 4)^A`. There is a uniform `U ≥ Y + 1`
+        for which every such Gamma-weighted sum converges absolutely and is nonzero.
+    - source: "Section 5 (boundary transfer cited in Scope of the formal statements)"
+      lean: "PhaseConePalomar.Phi2Proof.isNaturalBoundary_of_eventuallyEq_add"
+      module: "Palomar.PhaseCone.Solution"
+      status: proved
+      note: >-
+        Let `L` be a natural boundary of `H` on `HH = {Re s > 1}`. Assume `D` is meromorphic on
+        the whole plane and `F = D + H` on `HH` outside a set with no accumulation point there.
+        Then `L` is a natural boundary of `F` on `HH`.
+    - source: "Lemma 3.3 (integer weights)"
+      lean: "PhaseConePalomar.Phi2HInf.sum_bKer_ne_zero_hinf"
+      module: "Palomar.PhaseCone.Solution"
+      status: proved
+      note: >-
+        Assume Stirling on strips. Fix real `B, Y, K` with `1/2 ≤ B < 1` and `Y > 0`. For every
+        real `τ` with `|τ| ≤ Y`, consider an indexed family of real `bᵢ, cᵢ, uᵢ` with `bᵢ, cᵢ ∈
+        [1 − B, B]` and constant sum `bᵢ + cᵢ`. The coefficients `qᵢ` are nonnegative integers
+        and the heights attain a minimum `uᵢ₀ ≥ U` with `qᵢ₀ ≥ 1`. Every bin `v ≤ uᵢ < v + 1` is
+        finite for real `v`, and for `v ≥ 0` its coefficient mass is at most `K log²(v + Y +
+        4)`. There is a uniform `U ≥ Y + 1` for which every such Gamma-weighted sum converges
+        absolutely and is nonzero.
+
+acknowledgements: >-
+  This distribution uses the Zeta project and its certified evaluation and certificate pipeline,
+  as credited in NOTICE. Salvatore Mercuri and Bhavik Mehta, “Certifying the Riemann hypothesis
+  up to bounded height in Lean” (2026). Zeta is licensed under Apache-2.0.
+  https://github.com/smmercuri/zeta

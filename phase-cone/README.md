@@ -31,3 +31,13 @@ The sector results assume Stirling on strips and fix a strip `[1 − B, B]` with
 The endpoint sharpness argument, the cancellation and least-height coefficient examples, the comparison of `T` and `Φ₂`, and the question on Liouville weights lie outside the formal statements. The private lemma `Phi2Proof.norm_Gamma_half_sq` proves the pointwise Gamma identity used in the examples. [norm_bKer.lean](../GoldbachBoundaries/Phi2/Fill/norm_bKer.lean)
 
 [Check.lean](Check.lean) prints the axiom dependencies of the theorems in the map.
+
+## Palomar
+
+The `PhaseConePalomar` declarations cover the polynomial and squared-logarithm
+cone theorems, both integer-weight proofs and the one-way boundary transfer
+lemma. The Challenge states the strip Stirling premise and the exact
+conditions on the family. [Challenge](../Palomar/PhaseCone/Challenge.lean) · [Solution](../Palomar/PhaseCone/Solution.lean)
+
+The submission metadata maps the declarations to the cone paper and records
+its Zenodo version 2. [Hexagon 2611.01111](https://hexagonmath.org/2611.01111) · [Zenodo 24551931](https://doi.org/10.5281/zenodo.24551931) · [Metadata](formalization.yaml) · [Comparator](comparator.json)

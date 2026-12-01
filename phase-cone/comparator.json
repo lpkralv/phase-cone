@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Palomar.PhaseCone.Challenge",
+  "solution_module": "Palomar.PhaseCone.Solution",
+  "theorem_names": [
+    "PhaseConePalomar.PhaseCone.sum_bKer_ne_zero_hinf_of_sector",
+    "PhaseConePalomar.PhaseCone.sum_bKer_ne_zero_sector",
+    "PhaseConePalomar.PhaseCone.sum_bKer_ne_zero_sector_of_poly",
+    "PhaseConePalomar.PhaseCone.sum_bKer_ne_zero_sector_poly",
+    "PhaseConePalomar.Phi2Proof.isNaturalBoundary_of_eventuallyEq_add",
+    "PhaseConePalomar.Phi2HInf.sum_bKer_ne_zero_hinf"
+  ],
+  "definition_names": [
+    "PhaseConePalomar.Phi2HInf.StirlingStrip",
+    "PhaseConePalomar.Phi2HInf.bKerH",
+    "PhaseConePalomar.halfPlane",
+    "PhaseConePalomar.HH",
+    "PhaseConePalomar.NoMeromorphicExtensionAt",
+    "PhaseConePalomar.IsNaturalBoundary"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -92,3 +92,13 @@ The separate deduction at `q = 2` is formalized by Euler deletion. The compariso
 The higher-fold reduction uses the private helpers `ResidueClass.higherRemainder`, `ResidueClass.differentiableOn_higherRemainder`, `ResidueClass.analyticAt_higherCoefficient`, `ResidueClass.higherCoefficient_ne_zero` and `ResidueClass.meromorphicOn_higherCorrection`. [HigherReduction.lean](../GoldbachBoundaries/ResidueClass/HigherReduction.lean)
 
 [Check.lean](Check.lean) prints the axiom dependencies of the declarations listed in that file.
+
+## Palomar
+
+The `ClassOnePalomar` declarations include the GRH and finite-exception
+boundaries, the modulus-two transfer, and the class-one and unrestricted
+real-point limits. The Challenge states the hypotheses for both the older
+interfaces and the version 3 results. [Challenge](../Palomar/ClassOne/Challenge.lean) · [Solution](../Palomar/ClassOne/Solution.lean)
+
+The submission metadata maps the declarations to version 3, including the
+certified sign threshold in Proposition 4.4. [Hexagon 2611.01114v3](https://hexagonmath.org/2611.01114v3) · [Zenodo 24613364](https://doi.org/10.5281/zenodo.24613364) · [Metadata](formalization.yaml) · [Comparator](comparator.json)
