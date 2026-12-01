@@ -10,14 +10,18 @@ project:
     1 is a natural boundary for every meromorphic continuation on the first half-plane with
     codiscrete agreement on the second. Supporting statements cover the Mellin square, the
     cutoff and correction, the ordered pair sum and the nonzero filtered atoms at large heights.
-    The independent sector theorem gives absolute convergence and non-cancellation for
-    Gamma-product sums with complex coefficients in a common sector and a polynomial bound
-    on coefficient mass in unit height bins.
+    Under strip Stirling, the independent sector theorem proves absolute convergence and
+    non-cancellation for Gamma-product sums in a bounded ordinate window. It requires a common
+    strip and a fixed sum of real parts, a sufficiently high attained least height with
+    coefficient modulus bounded below by a positive constant, a common coefficient sector of
+    half-angle less than π(1 − B), and finite unit height bins with polynomially bounded
+    coefficient mass.
+
+    The Lean code, scripts and build files are Apache-2.0 under LICENSE.
+    The papers and repository documentation are CC BY 4.0 under LICENSE-docs.
   authors:
     - name: "Louis P. Slothouber"
       orcid: "0009-0005-4535-3306"
-  # Lean code and build files are Apache-2.0 (LICENSE). Paper-folder documents
-  # are CC BY 4.0 (LICENSE-docs).
   license: "Apache-2.0"
   responsible_maintainers:
     - "Louis P. Slothouber"
@@ -46,14 +50,14 @@ sources:
       Gamma premises and the boundary predicate.
   - title: "Phase cones for Gamma-weighted atoms of additive Dirichlet series"
     authors: ["Louis P. Slothouber"]
-    id: "hexagon:2611.01111v1"
+    id: "doi:10.5281/zenodo.24550714"
     type: paper
-    location: "https://hexagonmath.org/2611.01111v1"
+    location: "https://doi.org/10.5281/zenodo.24550714"
     relationship: formalizes
     note: >-
-      The T₀ paper cites Zenodo version 1 (DOI 10.5281/zenodo.24550714). It restates
-      the polynomial-bin cone as Theorem 4.1 and applies it to filtered atoms. The
-      corrected text is Hexagon v1 and Zenodo version 2 (DOI 10.5281/zenodo.24551931).
+      T₀ Theorem 4.1 restates Theorem 3.1 of the cone paper cited in the T₀ bibliography,
+      Zenodo v1. The corrected text is Hexagon 2611.01111v1 and Zenodo v2,
+      DOI 10.5281/zenodo.24551931.
   - title: "Natural boundaries of prime-pair Dirichlet series"
     authors: ["Louis P. Slothouber"]
     id: "hexagon:2611.00971v1"
@@ -70,11 +74,11 @@ related_formalizations:
     note: >-
       The zeta premises Z1–Z3, strip Stirling premise, Gamma kernel and boundary predicate
       agree with the corresponding declarations of the pinned Φ₂ Lean development.
-  - id: "https://github.com/lpkralv/phase-cone/blob/17e322a20d2ba879448d3a9b714e62669de06fbe/phase-cone/formalization.yaml"
+  - id: "phase-cone/formalization.yaml"
     relationship: builds-on
     note: >-
-      The cone record is in this repository at phase-cone/formalization.yaml. Both Solution
-      declarations for the polynomial-bin cone use
+      The cone record is at the same submitted commit. Both Solution declarations for the
+      polynomial-bin cone use
       GoldbachBoundaries.PhaseCone.sum_bKer_ne_zero_sector_poly.
   - id: "https://github.com/lpkralv/prime-pair-natural-boundaries/tree/6a4855f6d070e571e4305fb32ee4b3ac3e482692/PrimePairNB"
     relationship: builds-on
@@ -82,9 +86,9 @@ related_formalizations:
       The Möbius-series definitions Qcont and sigmaTerm, the negative logarithmic derivative,
       the prime heat sum Fw and the ordered prime-pair sum Dser agree with the corresponding
       definitions in the pinned Paper A Lean development.
-  - id: "https://github.com/lpkralv/phase-cone/blob/17e322a20d2ba879448d3a9b714e62669de06fbe/class-one/formalization.yaml"
+  - id: "class-one/formalization.yaml"
     relationship: other
-    note: "Sibling record in the same repository using the polynomial cone."
+    note: "Sibling record at the same submitted commit using the polynomial cone."
 
 status:
   scope: >-
@@ -138,11 +142,13 @@ fidelity:
     C₀. The two C₀ declarations give its Laurent residue and at-most-simple pole behavior.
     Local finiteness of the candidate sums ρ + ρ′ on Re s > 1 and the residue of T0c where W is
     regular are outside the compared signatures. The same applies to the inequalities
-    max(B/2, 1/3) < a < 1/2, B < 2a < 1, 1/2 < b, a + b < 1 and c_* < 1. The last is the bound
+    B < 1, max(B/2, 1/3) < a < 1/2, B < 2a < 1, 1/2 < b, a + b < 1 and c_* < 1. The last is the bound
     that makes the correction domain cross Re s = 1. Rhat, W and T0c use totalized values at
     removable singularities. In particular Lean gives the first term (1 − z)Γ(z)Q(z) value zero
-    at z = 1, where the paper fills it with −1. The meromorphy and identity on Re s > 2 concern
-    the germ and agreement on that half-plane, respectively. The Lemma 3.1 signature compares
+    at z = 1, where the paper fills it with −1. For qualifying `E` and under the stated analytic
+    premises, `W E` is meromorphic on `Re s > c_*` and `T0c E` is meromorphic on `Re s > 1`.
+    These are statements about meromorphic germs. `T0c E` agrees pointwise with `T0` on
+    `Re s > 2`. The Lemma 3.1 signature compares
     Mellin integrability and equality. Prime-pair summability on Re s > 2, termwise
     differentiation of Fₚ on x > 0 and the prime-log-series agreement and meromorphy of Q are
     established in the paper. The critical-line limit in the proof of Theorem 5.1 takes Z1 and
@@ -167,6 +173,9 @@ alignment:
       module: "Palomar.T0Boundary.Solution"
       status: proved
       note: >-
+        T₀ Theorem 4.1 restates Theorem 3.1 of the cone paper cited in the T₀ bibliography,
+        Zenodo v1. The corrected text is Hexagon 2611.01111v1 and Zenodo v2,
+        DOI 10.5281/zenodo.24551931.
         Assume Stirling on strips and fix real `B, Y, K, κ, δ, A` with `1/2 ≤ B < 1`, `Y > 0`,
         `κ > 0`, `A ≥ 0` and `0 ≤ δ < π(1 − B)`. Lean names `κ` as `a`. There exists a real `U ≥
         Y + 1` that works for every real `τ` with `|τ| ≤ Y` and every family indexed by `ι :
@@ -222,8 +231,8 @@ alignment:
       module: "Palomar.T0Boundary.Solution"
       status: proved
       note: >-
-        For complex `s` with `Re s > 2`, the Mellin integral of `L²` over `0 < x < ∞` converges
-        and equals `Γ(s)T₀(s)`.
+        For complex `s` with `Re s > 2`, the Mellin integrand `L(x)^2 x^(s−1)` is integrable
+        on `0 < x < ∞`, and its integral equals `Γ(s)T₀(s)`.
     - source: "Proposition 3.3, correction meromorphy"
       lean: "T0BoundaryPalomar.T0HInf.meromorphicOn_W"
       module: "Palomar.T0Boundary.Solution"
@@ -279,8 +288,8 @@ alignment:
       status: proved
       note: >-
         Assume Z1, Z2, Stirling on strips, `1/2 ≤ B < 1` and `Y > 0`. There is `X > Y` such that
-        for `|Im s| ≤ Y` and an injectively indexed nonempty family of ordered nontrivial zero
-        pairs summing to `s`, if both real parts of every pair lie in `[1 − B, B]` and both
+        for every complex `s` with `|Im s| ≤ Y` and every injective family `p : ι → collisionIdx s`
+        with `ι : Type` nonempty, if both real parts of every pair lie in `[1 − B, B]` and both
         ordinates of every pair have modulus greater than `X`, the sum of `Aρ Aρ′` over the
         family is nonzero.
     - source: "Lemma 3.2, coefficient summability"

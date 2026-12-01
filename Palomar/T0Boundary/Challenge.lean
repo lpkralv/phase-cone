@@ -50,8 +50,8 @@ def lineOne : Set ℂ := {s | s.re = 1}
 /-- The distinct zeta zeros in the open critical strip 0 < Re ρ < 1. -/
 def NontrivialZeros : Set ℂ := {ρ | riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1}
 
-/-- The multiplicity of a nontrivial zeta zero, obtained by converting meromorphic order to a natural
-number. Infinite or negative orders are sent to zero. -/
+/-- For any complex `ρ`, the meromorphic order of ζ at `ρ` converted to a natural number.
+On nontrivial zeros this is the multiplicity. Infinite or negative orders are sent to zero. -/
 def zetaMult (ρ : ℂ) : ℕ := ((meromorphicOrderAt riemannZeta ρ).untopD 0).toNat
 
 /-- The Möbius function, cast to complex values. -/
@@ -165,8 +165,8 @@ namespace Phi2Proof
 def zeroCoef (ρ : ℂ) : ℂ := (zetaMult ρ : ℂ) * Gamma ρ
 end Phi2Proof
 
-/-- The negative logarithmic derivative ψ = −ζ′/ζ, with the formula understood away from zeros and the
-pole. -/
+/-- For every complex `z`, the totalized expression `−(deriv ζ z / ζ z)`.
+It represents the negative logarithmic derivative where ζ is holomorphic and nonzero. -/
 def negLogDerivZeta (z : ℂ) : ℂ := -(deriv riemannZeta z / riemannZeta z)
 
 /-- The n-th term μ(n)ψ(nz) of the Möbius expansion of the prime log series. -/
@@ -188,7 +188,8 @@ it with `Fₚ′(x)` for `x > 0`. -/
 def FpPrime (x : ℝ) : ℝ :=
   ∑' p : Nat.Primes, -((p : ℕ) : ℝ) * Real.log (p : ℕ) * Real.exp (-((p : ℕ) * x))
 
-/-- The filtered heat sum L(x) = Fₚ(x) + xFₚ′(x), cast to complex values. -/
+/-- For every real `x`, the complex cast of `Fp x + x * FpPrime x`.
+On `x > 0`, the paper’s proof of Lemma 3.1 identifies `FpPrime x` with the derivative of `Fp`. -/
 def L (x : ℝ) : ℂ := (Fp x + x * FpPrime x : ℝ)
 
 /-- The filtered zero coefficient Aρ = m(ρ)(ρ − 1)Γ(ρ). -/
@@ -230,7 +231,9 @@ def EL (z : ℂ) : ℂ := ∫ x in Ioi (1 : ℝ), L x * (x : ℂ) ^ (z - 1)
 /-- The Mellin integral E₂⁽⁰⁾(s) of L(x)² over x > 1. -/
 def E2 (z : ℂ) : ℂ := ∫ x in Ioi (1 : ℝ), L x ^ 2 * (x : ℂ) ^ (z - 1)
 
-/-- The single-zero sum S(z) = Σρ Aρ/(z − ρ). -/
+/-- The single-zero sum S(z) = Σρ Aρ/(z − ρ).
+This is a totalized sum defined for every complex argument. Each summand with zero denominator
+evaluates to zero. -/
 def singleC (z : ℂ) : ℂ := ∑' ρ : NontrivialZeros, zeroCoef ρ / (z - ρ)
 
 /-- Totalized expression for the meromorphic germ of the remainder transform in the proof of
@@ -256,7 +259,9 @@ def W (E : Finset NontrivialZeros) (s : ℂ) : ℂ :=
     2 * (∑ ρ ∈ E, zeroCoef ρ * Rhat (s - ρ)) + H E s
 
 /-- The Cauchy sum C₀(s) over ordered nontrivial zero pairs, with numerator Aρ Aρ′ and denominator s −
-ρ − ρ′. -/
+ρ − ρ′.
+This is a totalized sum defined for every complex argument. Each summand with zero denominator
+evaluates to zero. -/
 def C (s : ℂ) : ℂ := ∑' p : NontrivialZeros × NontrivialZeros,
   zeroCoef p.1 * zeroCoef p.2 / (s - p.1 - p.2)
 
@@ -270,7 +275,9 @@ totalized operations. -/
 def T0c (E : Finset NontrivialZeros) (s : ℂ) : ℂ := (C s + W E s) / Gamma s
 
 /-- The Cauchy sum over ordered pairs of critical-line zeros, with numerator Aρ Aρ′ and denominator s −
-ρ − ρ′. -/
+ρ − ρ′.
+This is a totalized sum defined for every complex argument. Each summand with zero denominator
+evaluates to zero. -/
 def criticalC (s : ℂ) : ℂ := ∑' p : Phi2HInf.CriticalZero × Phi2HInf.CriticalZero,
   zeroCoef (Phi2HInf.criticalVal p.1) * zeroCoef (Phi2HInf.criticalVal p.2) /
     (s - Phi2HInf.criticalVal p.1 - Phi2HInf.criticalVal p.2)
@@ -315,10 +322,10 @@ open Paper2
 open Phi2HInf
 
 /-- Auxiliary generalization of the proof of Corollary 4.2. Assume Z1, Z2, Stirling on strips, `1/2 ≤
-B < 1` and `Y > 0`. There is `X > Y` such that for `|Im s| ≤ Y` and an injectively indexed
-nonempty family of ordered nontrivial zero pairs summing to `s`, if both real parts of every pair
-lie in `[1 − B, B]` and both ordinates of every pair have modulus greater than `X`, the sum of `Aρ
-Aρ′` over the family is nonzero. -/
+B < 1` and `Y > 0`. There is `X > Y` such that for every complex `s` with `|Im s| ≤ Y` and every
+injective family `p : ι → collisionIdx s` with `ι : Type` nonempty, if both real parts of every pair
+lie in `[1 − B, B]` and both ordinates of every pair have modulus greater than `X`, the sum of
+`Aρ Aρ′` over the family is nonzero. -/
 theorem pair_family_ne_zero_of_large_of_sector (hZ1 : Z1) (hZ2 : Z2) (hStir : StirlingStrip)
     {B Y : ℝ} (hB : 1 / 2 ≤ B) (hB1 : B < 1) (hY : 0 < Y) :
     ∃ X : ℝ, Y < X ∧ ∀ s : ℂ, |s.im| ≤ Y →
@@ -372,8 +379,8 @@ theorem remainder_bound (hH : Hinf) (hZ1 : Z1) (hZ2 : Z2) (hZ3 : Z3)
     ∃ K : ℝ, 0 ≤ K ∧ ∀ x ∈ Ioc (0 : ℝ) 1, ‖R x‖ ≤ K * x ^ (-remainderAbscissa) := by
   sorry
 
-/-- Lemma 3.1, Mellin square. For complex `s` with `Re s > 2`, the Mellin integral of `L²` over `0 < x
-< ∞` converges and equals `Γ(s)T₀(s)`. -/
+/-- Lemma 3.1, Mellin square. For complex `s` with `Re s > 2`, the Mellin integrand
+`L(x)^2 x^(s−1)` is integrable on `0 < x < ∞`, and its integral equals `Γ(s)T₀(s)`. -/
 theorem t0_mellin_sq {s : ℂ} (hs : 2 < s.re) :
     MellinConvergent (fun x => L x ^ 2) s ∧ mellin (fun x => L x ^ 2) s = Gamma s * T0 s := by
   sorry

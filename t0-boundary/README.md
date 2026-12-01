@@ -15,7 +15,7 @@ Project declaration names have the prefix `GoldbachBoundaries.` This README omit
 | Paper result | Lean declaration | Source file |
 | --- | --- | --- |
 | Lemma 3.1, Mellin square | `T0HInf.t0_mellin_sq` | [PrimeMellin.lean](../GoldbachBoundaries/T0HInf/PrimeMellin.lean) |
-| Lemma 3.2, filtered explicit formula | `T0HInf.L_explicit`, `T0HInf.remainder_bound` | [ExplicitFormula.lean](../GoldbachBoundaries/T0HInf/ExplicitFormula.lean) |
+| Lemma 3.2, defining expansion and remainder estimate | `T0HInf.L_explicit`, `T0HInf.remainder_bound` | [ExplicitFormula.lean](../GoldbachBoundaries/T0HInf/ExplicitFormula.lean) |
 | Lemma 3.2, coefficient summability | `T0HInf.summable_norm_zeroCoef` | [ZeroCoefficients.lean](../GoldbachBoundaries/T0HInf/ZeroCoefficients.lean) |
 | Proposition 3.3, cutoff | `T0HInf.exists_cutoff` | [Cutoff.lean](../GoldbachBoundaries/T0HInf/Cutoff.lean) |
 | Proposition 3.3, correction and continuation | `T0HInf.meromorphicOn_W`, `T0HInf.t0_reg_identity`, `T0HInf.t0_hinf_continuation` | [Regularization.lean](../GoldbachBoundaries/T0HInf/Regularization.lean) |
@@ -25,7 +25,7 @@ Project declaration names have the prefix `GoldbachBoundaries.` This README omit
 | Corollary 4.2(b), critical-line atoms | `T0HInf.criticalAtom_ne_zero_of_large_of_sector` | [SectorBridge.lean](../GoldbachBoundaries/T0HInf/SectorBridge.lean) |
 | Auxiliary generalization of the proof of Corollary 4.2 | `T0HInf.pair_family_ne_zero_of_large_of_sector` | [SectorBridge.lean](../GoldbachBoundaries/T0HInf/SectorBridge.lean) |
 | Theorem 5.1, filtered prime pairs | `T0HInf.t0_hinf_natural_boundary_of_sector` | [SectorBoundary.lean](../GoldbachBoundaries/T0HInf/SectorBoundary.lean) |
-| Theorem 5.1, normal limit of the critical-line pair sum | `T0HInf.tendsto_eta_criticalC` | [CriticalCatalogue.lean](../GoldbachBoundaries/T0HInf/CriticalCatalogue.lean) |
+| Proof of Theorem 5.1, normal limit of the critical-line pair sum | `T0HInf.tendsto_eta_criticalC` | [CriticalCatalogue.lean](../GoldbachBoundaries/T0HInf/CriticalCatalogue.lean) |
 
 ## Definitions and premises
 

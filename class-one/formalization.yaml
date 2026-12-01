@@ -12,8 +12,8 @@ project:
     unrestricted limits under RH. The unrestricted unsubtracted real-point limit changes sign
     between two consecutive integer fold counts.
 
-    The Lean code and build files are Apache-2.0 under LICENSE.
-    The paper-folder documentation is CC BY 4.0, as stated in LICENSE-docs.
+    The Lean code, scripts and build files are Apache-2.0 under LICENSE.
+    The papers and repository documentation are CC BY 4.0 under LICENSE-docs.
   authors:
     - name: "Louis P. Slothouber"
       orcid: "0009-0005-4535-3306"
@@ -63,16 +63,16 @@ related_formalizations:
     note: >-
       The unrestricted series and continuation definitions and the proof of
       PhiRProof.PhiR_eq_PhiRc agree with the pinned Φ₂ Lean development.
-  - id: "https://github.com/lpkralv/phase-cone/blob/67094712ee61c295809f069f8127695f5c0506dc/phase-cone/formalization.yaml"
+  - id: "phase-cone/formalization.yaml"
     relationship: builds-on
     note: >-
-      The cone record is in this repository at phase-cone/formalization.yaml. Its
+      The cone record is at the same submitted commit. Its
       three compared cone theorems and the three class-one cone exports use the same
       GoldbachBoundaries declarations.
-  - id: "https://github.com/lpkralv/phase-cone/blob/67094712ee61c295809f069f8127695f5c0506dc/t0-boundary/formalization.yaml"
+  - id: "t0-boundary/formalization.yaml"
     relationship: other
     note: >-
-      The sibling record in this repository at t0-boundary/formalization.yaml
+      The sibling record at the same submitted commit
       also uses the polynomial cone.
 
 status:

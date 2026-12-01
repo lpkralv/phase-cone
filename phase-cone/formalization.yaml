@@ -4,18 +4,20 @@ version: "v0.4"
 project:
   name: "Phase cones for Gamma-weighted atoms of additive Dirichlet series"
   description: >-
-    For indexed sums of products of two Gamma values, strip Stirling and the stated strip,
-    sector, minimum-height and coefficient-mass hypotheses give absolute convergence and
-    nonvanishing uniformly for the stated ordinate window. The comparison includes polynomial
-    bins, squared-logarithm bins and nonnegative integer weights. It also covers one direction
+    Assuming Stirling on strips, the cone results give a minimum-height threshold fixed before
+    the shift and the indexed family. For each shift in the prescribed window and each family
+    satisfying the corresponding hypotheses, the weighted Gamma-product sum converges
+    absolutely and is nonzero. The comparison includes polynomial bins, squared-logarithm bins
+    and nonnegative integer weights. It also covers one direction
     of discwise invariance from §2.4. If H has no meromorphic extension from Re s > 1 at any
     point of a set L with codiscrete agreement, D is globally meromorphic, and F agrees
     codiscretely with D + H on Re s > 1, then F has the same nonextension property at every
     point of L.
+
+    The Lean code, scripts and build files are Apache-2.0 under LICENSE.
+    The papers and repository documentation are CC BY 4.0 under LICENSE-docs.
   authors:
     - "Louis P. Slothouber"
-  # Lean code and build files are Apache-2.0 (LICENSE). Paper-folder documents
-  # are CC BY 4.0 (LICENSE-docs).
   license: "Apache-2.0"
   responsible_maintainers:
     - "Louis P. Slothouber"
@@ -61,6 +63,13 @@ sources:
     note: >-
       Zenodo DOI 10.5281/zenodo.24551268. The cone paper cites this version of the
       companion application to class-one Goldbach series.
+  - title: "NIST Digital Library of Mathematical Functions, §5.11"
+    location: "https://dlmf.nist.gov/5.11"
+    relationship: background
+    note: >-
+      NIST Digital Library of Mathematical Functions, release 1.2.8, §5.11, is the paper’s
+      reference for Stirling on vertical strips. The compared cone theorems take this estimate
+      as the explicit premise `StirlingStrip`.
 
 related_formalizations:
   - id: "https://github.com/lpkralv/phi2-natural-boundary/tree/d4b9be10538d8b600f6e89fdd9b891d85588ad5e/Phi2NB"
@@ -73,9 +82,13 @@ related_formalizations:
 
 status:
   scope: >-
-    The sector theorems assume StirlingStrip, 1/2 ≤ B < 1, Y > 0 and a uniform large minimum
-    height for |τ| ≤ Y. Both real parts lie in the strip with constant sum, every unit height
-    bin is finite, and the bins at nonnegative heights obey the stated mass bound. For complex
+    Assuming StirlingStrip and fixing the numerical parameters for each theorem, including
+    1/2 ≤ B < 1 and Y > 0, the sector theorems give a minimum-height threshold before choosing
+    the shift τ or indexed family. For each |τ| ≤ Y and each family meeting the corresponding
+    hypotheses, the weighted Gamma-product sum converges absolutely and is nonzero. The family
+    must attain its minimum at or above the threshold. Both real parts lie in the strip with
+    constant sum, every unit height bin is finite, and the bins at nonnegative heights obey
+    the stated mass bound. For complex
     weights there is a positive lower bound on the minimum coefficient modulus and a common
     sector with 0 ≤ δ < π(1 − B). The integer signatures take nonnegative weights with weight at
     least one at the minimum. The transfer lemma assumes disc nonextension of H from Re s > 1
@@ -113,7 +126,7 @@ fidelity:
     invariance principle in §2.4. Endpoint sharpness, the cancellation and minimum-coefficient
     examples, the Mellin and atom-to-pole or normal-limit arguments, the comparison of T and Φ₂,
     and the companion-series applications are outside the comparison. The Liouville question
-    remains open.
+    remains open. The novelty of the compared results has not been established.
 
 review:
   status: agent-reviewed
@@ -196,8 +209,9 @@ alignment:
       module: "Palomar.PhaseCone.Solution"
       status: proved
       note: >-
-        Let `F, D, H : ℂ → ℂ` and `L ⊆ ℂ`. If `H` has no meromorphic extension from `HH` at any
-        point of `L` with codiscrete agreement, `D` is meromorphic on `ℂ`, and `F = D + H` on
+        Let `F, D, H : ℂ → ℂ`, `L ⊆ ℂ`, and `HH = {s : ℂ | Re s > 1}`. If `H` has no
+        meromorphic extension from `HH` at any point of `L` with codiscrete agreement, `D` is
+        meromorphic on `ℂ`, and `F = D + H` on
         `HH` off a relatively closed discrete set there, then `F` has the same nonextension
         property at every point of `L`.
     - source: "Lemma 3.3 (integer weights, original route in Appendix A)"
