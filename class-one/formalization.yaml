@@ -11,6 +11,9 @@ project:
     Euler-deletion transfer, the positive class-one limit after main-term subtraction, and the
     unrestricted limits under RH. The unrestricted unsubtracted real-point limit changes sign
     between two consecutive integer fold counts.
+
+    The Lean code and build files are Apache-2.0 under LICENSE.
+    The paper-folder documentation is CC BY 4.0, as stated in LICENSE-docs.
   authors:
     - name: "Louis P. Slothouber"
       orcid: "0009-0005-4535-3306"
@@ -36,40 +39,50 @@ sources:
     id: "hexagon:2611.00834v2"
     type: paper
     location: "https://hexagonmath.org/2611.00834v2"
-    relationship: background
+    relationship: adapts
     note: >-
-      Zenodo DOI 10.5281/zenodo.24483697. The earlier Φ₂ formalization supplies the shared
-      meromorphic and zero-sum setting.
+      Zenodo DOI 10.5281/zenodo.24483697. The finite-exception argument adapts the
+      Goldbach paper's treatment of off-line zeros. The modulus-two deduction transfers
+      its unrestricted natural boundary by Euler deletion. The unrestricted limits use
+      its continuation and normal-limit formulas.
   - title: "Phase cones for Gamma-weighted atoms of additive Dirichlet series"
     authors: ["Louis P. Slothouber"]
-    id: "hexagon:2611.01111"
+    id: "hexagon:2611.01111v1"
     type: paper
-    location: "https://hexagonmath.org/2611.01111"
-    relationship: background
+    location: "https://hexagonmath.org/2611.01111v1"
+    relationship: formalizes
     note: >-
-      Zenodo DOI 10.5281/zenodo.24551931. Section 2 restates the sector and integer-weight
-      results for the class-one applications.
+      The class-one bibliography cites Zenodo v1, DOI 10.5281/zenodo.24550714.
+      Hexagon v1 carries the corrected text, also available as Zenodo v2,
+      DOI 10.5281/zenodo.24551931. Theorem 3.1, Corollary 3.2 and Lemma 3.3
+      are restated as Theorem 2.1, Corollary 2.2 and Lemma 2.3, respectively.
 
 related_formalizations:
-  - id: "https://github.com/lpkralv/phi2-natural-boundary"
-    relationship: builds-on
-    note: "Φ₂ paper v2, hexagon:2611.00834v2 and Zenodo DOI 10.5281/zenodo.24483697."
-  - id: "https://doi.org/10.5281/zenodo.24551931"
+  - id: "https://github.com/lpkralv/phi2-natural-boundary/tree/d4b9be10538d8b600f6e89fdd9b891d85588ad5e/Phi2NB"
     relationship: builds-on
     note: >-
-      Phase cones for Gamma-weighted atoms of additive Dirichlet series (hexagon:2611.01111).
-      Section 2 restates the sector and integer-weight results for the class-one applications.
-  - id: "https://doi.org/10.5281/zenodo.24551160"
+      The unrestricted series and continuation definitions and the proof of
+      PhiRProof.PhiR_eq_PhiRc agree with the pinned Φ₂ Lean development.
+  - id: "https://github.com/lpkralv/phase-cone/blob/67094712ee61c295809f069f8127695f5c0506dc/phase-cone/formalization.yaml"
+    relationship: builds-on
+    note: >-
+      The cone record is in this repository at phase-cone/formalization.yaml. Its
+      three compared cone theorems and the three class-one cone exports use the same
+      GoldbachBoundaries declarations.
+  - id: "https://github.com/lpkralv/phase-cone/blob/67094712ee61c295809f069f8127695f5c0506dc/t0-boundary/formalization.yaml"
     relationship: other
     note: >-
-      The natural boundary of the filtered prime-pair Dirichlet series (hexagon:2611.01112v1).
-      Sibling formalization in the same repository, sharing the polynomial cone machinery.
+      The sibling record in this repository at t0-boundary/formalization.yaml
+      also uses the polynomial cone.
 
 status:
   scope: >-
-    The alignment covers all five theorems, four propositions and two corollaries in version 3,
-    with selected steps identified in the paper and its formal verification section. The
-    other class-one library declarations are not part of this record.
+    The alignment represents all 16 numbered results in version 3, with five theorems,
+    five lemmas, four propositions and two corollaries. The Lemma 3.1 clauses include the
+    Dirichlet series identity on Re s > 1 and primitive nonvanishing on Re s ≥ 1, used
+    in the GRH classification of poles. The two Lemma 3.5 clauses together give a
+    nonzero atom avoiding the meromorphic poles of W. The unrestricted limits use the
+    explicit formula PhiRc, with a separate agreement theorem on Re s > r.
     The GRH and finite-exception boundary statements assume nonzero q, q ≥ 2, Z3, Littlewood's
     gap estimate and strip Stirling, and take r ≥ 2 in the higher-fold case. The primitive local
     expansion is derived from the respective zero hypothesis. For q = 2 the Euler-deletion
@@ -78,8 +91,8 @@ status:
     theorem takes RH, Z2 and the separately proved low-zero certificate. The cone statements
     take strip Stirling and the strip, phase or integer-weight, minimum and bin hypotheses
     in the alignment.
-    The axiom and sorry counts describe the registered Solution declarations. Challenge contains
-    theorem stubs. The registered declarations depend on none of the five sorry placeholders in
+    The axiom and sorry counts describe the compared Solution declarations. Challenge contains
+    theorem stubs. The compared declarations depend on none of the five sorry placeholders in
     GoldbachBoundaries/Paper2/Statements.lean or the two in PrimeNumberTheoremAnd's Wiener.lean.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -99,17 +112,30 @@ automation:
         AI agents wrote and reviewed the Lean development and audited the Palomar statement
         wrappers.
 
+  notes: >-
+    Louis P. Slothouber originated the questions, chose the research direction and designed
+    the verification process. Anthropic Claude and OpenAI GPT models did much of the
+    mathematics and reviewed the arguments. An OpenAI GPT model drafted the manuscript
+    and an Anthropic Claude model revised it. AI agents wrote the Lean development.
+
 fidelity:
   divergences: >-
     The continuations agree pointwise with the series on their initial half-planes. The
     universal boundary clauses use codiscrete agreement. Some decomposition clauses use only a
     nonzero modulus where the paper states q ≥ 2. The character-average formula is pointwise
-    on Re s > 0 away from 1 and the inducing primitive zeros.
-    Lean does not formalize the residue computations and comparisons with Rüppel's Theorems 2,
-    3 and 5, or the discussion of other residue classes. The registration for Proposition 4.4
-    gives the certified integer gap and sign change. The finer decimal enclosure for r_* and
-    the paper's sharper auxiliary bounds from the Arb computation are not formalized by these
-    Lean statements. The registered Lean tail bound is 4.1 × 10⁻³⁹.
+    on Re s > 0 away from 1 and the inducing primitive zeros. Lemma 3.1 separately compares
+    agreement with the original class-one series on Re s > 1 and primitive nonvanishing
+    on Re s ≥ 1. In Lemma 3.5, take the finite exclusion set in the density clause to
+    contain the poles of W in a compact ordinate window. The two clauses give avoidance
+    of poles in the meromorphic sense. AnalyticAt for the raw totalized value of W at the
+    chosen point is outside the comparison. The unrestricted limits concern the explicit
+    continuation formula PhiRc. The comparison separately exports its pointwise agreement
+    with the original unrestricted series on Re s > r from the earlier Goldbach development.
+    The residue computations and comparisons with Rüppel's Theorems 2, 3 and 5 and the
+    discussion of other residue classes lie outside the comparison. Proposition 4.4 gives
+    the certified integer gap and sign change. The finer Arb decimal enclosure for r_*
+    and the paper's auxiliary bound D₀ < 1/6 lie outside the compared statements. The
+    compared Lean tail bound is 4.1 × 10⁻³⁹.
 
 review:
   status: agent-reviewed
@@ -117,7 +143,7 @@ review:
   notes: >-
     AI agents wrote and reviewed the Lean development. No human mathematician has checked it
     line by line. Assurance relies on Lean’s kernel, the configured Comparator check and axiom
-    audits of the compared declarations. The registry results are conditional on the hypotheses
+    audits of the compared declarations. The compared results are conditional on the hypotheses
     stated in Challenge and listed in the alignment. This records review before submission.
 
 alignment:
@@ -128,39 +154,54 @@ alignment:
       module: "Palomar.ClassOne.Solution"
       status: proved
       note: >-
-        Assume Stirling on strips. Fix real `B, Y, K, a, δ, A` with `1/2 ≤ B < 1`, `Y > 0`, `a >
-        0`, `A ≥ 0` and `0 ≤ δ < π(1 − B)`. For every real `τ` with `|τ| ≤ Y`, consider an
-        indexed family of real `bᵢ, cᵢ, uᵢ` and complex `dᵢ` with `bᵢ, cᵢ ∈ [1 − B, B]` and
-        constant sum `bᵢ + cᵢ`. The heights attain a minimum `uᵢ₀ ≥ U` with `|dᵢ₀| ≥ a`. There
-        is a common unit complex number `ω` and each coefficient is `ω |dᵢ| exp(iφᵢ)` for some
-        real `φᵢ` with `|φᵢ| ≤ δ`. Every bin `v ≤ uᵢ < v + 1` is finite for real `v`, and for `v
-        ≥ 0` its coefficient mass is at most `K(v + Y + 4)^A`. There is a uniform `U ≥ Y + 1`
-        for which every such Gamma-weighted sum converges absolutely and is nonzero.
+        Assume Stirling on strips. Fix real `B, Y, K, a, δ, A` with `1/2 ≤ B < 1`, `Y > 0`, `a > 0`,
+        `A ≥ 0` and `0 ≤ δ < π(1 − B)`. There is `U ≥ Y + 1`, depending only on the fixed
+        parameters. For every real `τ` with `|τ| ≤ Y`, consider an indexed family of real `bᵢ, cᵢ,
+        uᵢ` and complex `dᵢ` with `bᵢ, cᵢ ∈ [1 − B, B]` and constant sum `bᵢ + cᵢ`. The heights
+        attain a minimum `uᵢ₀ ≥ U` with `|dᵢ₀| ≥ a`. There is a common unit complex number `ω` and
+        each coefficient is `ω |dᵢ| exp(iφᵢ)` for some real `φᵢ` with `|φᵢ| ≤ δ`. Every bin `v ≤ uᵢ
+        < v + 1` is finite for real `v`, and for `v ≥ 0` its coefficient mass is at most `K(v + Y +
+        4)^A`. Each such Gamma-weighted sum converges absolutely and is nonzero.
     - source: "Corollary 2.2 (squared-logarithm bins)"
       lean: "ClassOnePalomar.PhaseCone.sum_bKer_ne_zero_sector_of_poly"
       module: "Palomar.ClassOne.Solution"
       status: proved
       note: >-
-        Assume Stirling on strips. Fix real `B, Y, K, a, δ` with `1/2 ≤ B < 1`, `Y > 0`, `a > 0`
-        and `0 ≤ δ < π(1 − B)`. For every real `τ` with `|τ| ≤ Y`, consider an indexed family of
-        real `bᵢ, cᵢ, uᵢ` and complex `dᵢ` with `bᵢ, cᵢ ∈ [1 − B, B]` and constant sum `bᵢ +
-        cᵢ`. The heights attain a minimum `uᵢ₀ ≥ U` with `|dᵢ₀| ≥ a`. There is a common unit
-        complex number `ω` and each coefficient is `ω |dᵢ| exp(iφᵢ)` for some real `φᵢ` with
-        `|φᵢ| ≤ δ`. Every bin `v ≤ uᵢ < v + 1` is finite for real `v`, and for `v ≥ 0` its
-        coefficient mass is at most `K log²(v + Y + 4)`. There is a uniform `U ≥ Y + 1` for
-        which every such Gamma-weighted sum converges absolutely and is nonzero.
+        Assume Stirling on strips. Fix real `B, Y, K, a, δ` with `1/2 ≤ B < 1`, `Y > 0`, `a > 0` and
+        `0 ≤ δ < π(1 − B)`. There is `U ≥ Y + 1`, depending only on the fixed parameters. For every
+        real `τ` with `|τ| ≤ Y`, consider an indexed family of real `bᵢ, cᵢ, uᵢ` and complex `dᵢ`
+        with `bᵢ, cᵢ ∈ [1 − B, B]` and constant sum `bᵢ + cᵢ`. The heights attain a minimum `uᵢ₀ ≥
+        U` with `|dᵢ₀| ≥ a`. There is a common unit complex number `ω` and each coefficient is `ω
+        |dᵢ| exp(iφᵢ)` for some real `φᵢ` with `|φᵢ| ≤ δ`. Every bin `v ≤ uᵢ < v + 1` is finite for
+        real `v`, and for `v ≥ 0` its coefficient mass is at most `K log²(v + Y + 4)`. Each such
+        Gamma-weighted sum converges absolutely and is nonzero.
     - source: "Lemma 2.3 (integer weights)"
       lean: "ClassOnePalomar.Phi2HInf.sum_bKer_ne_zero_hinf"
       module: "Palomar.ClassOne.Solution"
       status: proved
       note: >-
-        Assume Stirling on strips. Fix real `B, Y, K` with `1/2 ≤ B < 1` and `Y > 0`. For every
-        real `τ` with `|τ| ≤ Y`, consider an indexed family of real `bᵢ, cᵢ, uᵢ` with `bᵢ, cᵢ ∈
-        [1 − B, B]` and constant sum `bᵢ + cᵢ`. The coefficients `qᵢ` are nonnegative integers
-        and the heights attain a minimum `uᵢ₀ ≥ U` with `qᵢ₀ ≥ 1`. Every bin `v ≤ uᵢ < v + 1` is
-        finite for real `v`, and for `v ≥ 0` its coefficient mass is at most `K log²(v + Y +
-        4)`. There is a uniform `U ≥ Y + 1` for which every such Gamma-weighted sum converges
+        Assume Stirling on strips. Fix real `B, Y, K` with `1/2 ≤ B < 1` and `Y > 0`. There is `U ≥
+        Y + 1`, depending only on the fixed parameters. For every real `τ` with `|τ| ≤ Y`, consider
+        an indexed family of real `bᵢ, cᵢ, uᵢ` with `bᵢ, cᵢ ∈ [1 − B, B]` and constant sum `bᵢ +
+        cᵢ`. The coefficients `qᵢ` are nonnegative integers and the heights attain a minimum `uᵢ₀ ≥
+        U` with `qᵢ₀ ≥ 1`. Every bin `v ≤ uᵢ < v + 1` is finite for real `v`, and for `v ≥ 0` its
+        coefficient mass is at most `K log²(v + Y + 4)`. Each such Gamma-weighted sum converges
         absolutely and is nonzero.
+    - source: "Lemma 3.1, Dirichlet series identity"
+      lean: "ClassOnePalomar.ResidueClass.D_eq_lSeries"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        For nonzero q and Re s > 1, the character average D equals the Dirichlet series
+        of the class-one von Mangoldt weight.
+    - source: "Lemma 3.1, zero-free region input"
+      lean: "ClassOnePalomar.ResidueClass.primitiveL_ne_zero_of_one_le_re"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        For nonzero q and any character χ modulo q, the inducing primitive L-function
+        is nonzero on Re s ≥ 1, using the totalized value at a pole. This is a
+        zero-free region input to the classification of poles under GRH.
     - source: "Lemma 3.1, corrected character average"
       lean: "ClassOnePalomar.ResidueClass.D_eq_primitive_average"
       module: "Palomar.ClassOne.Solution"
@@ -220,7 +261,8 @@ alignment:
       status: proved
       note: >-
         For nonzero q and any real δ, the vertical remainder is bounded in norm by C x^(−δ) for
-        a nonnegative C and all x > 0.
+        a nonnegative C and all x > 0. For arbitrary real δ, this bounds the totalized Bochner
+        integral, which is zero when the integrand is not integrable.
     - source: "Lemma 3.2, weight summability"
       lean: "ClassOnePalomar.ResidueClass.summable_norm_gammaWeight"
       module: "Palomar.ClassOne.Solution"
@@ -282,14 +324,14 @@ alignment:
       status: proved
       note: >-
         For nonzero q under GRH at q, the ordered pair sum is holomorphic on Re s > 1.
-    - source: "Lemma 3.4, corrected pair-sum normal limit"
+    - source: "Lemma 3.4, Gamma-multiplied normal limit"
       lean: "ClassOnePalomar.ResidueClass.tendsto_radial_regularPart_of_proved"
       module: "Palomar.ClassOne.Solution"
       status: proved
       note: >-
         Under nonzero q, GRH at q and Z3, at every real τ the η-weighted right normal limit of
         the pair sum plus holomorphic correction at 1 + iτ is the pair atom.
-    - source: "Lemma 3.4, Gamma-normalized normal limit"
+    - source: "Lemma 3.4, divided-by-Gamma normal limit"
       lean: "ClassOnePalomar.ResidueClass.tendsto_radial_phi2Continuation_of_proved"
       module: "Palomar.ClassOne.Solution"
       status: proved
@@ -310,6 +352,8 @@ alignment:
       status: proved
       note: >-
         For nonzero q and real a,b, only finitely many t ∈ [a,b] give a pole of W at 1 + it.
+        Together with the density clause, this gives a nonzero atom avoiding meromorphic poles
+        of W by including them in the finite exclusion set for a compact window.
     - source: "Section 3.5, the case q = 2, reduction of zero hypotheses"
       lean: "ClassOnePalomar.ResidueClass.grh_two_iff_riemannHypothesis"
       module: "Palomar.ClassOne.Solution"
@@ -321,8 +365,8 @@ alignment:
       module: "Palomar.ClassOne.Solution"
       status: proved
       note: >-
-        Under RH and r ≥ 2, the continued-series difference after subtracting the Euler
-        correction on Re s > r − 1 extends holomorphically to Re s > r − 3/2.
+        Under RH and r ≥ 2, there is an analytic H on Re s > r − 3/2 that agrees with
+        PhiRc − phiRTwoContinuation − twoEulerCorrection on Re s > r − 1.
     - source: "Section 3.5, the case q = 2, continuation and universal boundary"
       lean: "ClassOnePalomar.ResidueClass.phiR_two_natural_boundary_of_unrestricted"
       module: "Palomar.ClassOne.Solution"
@@ -345,8 +389,8 @@ alignment:
       status: proved
       note: >-
         Under nonzero q, GRH at q, Z3, r ≥ 2 and Re s > r, Γ times the higher-fold series splits
-        into the translated binary and linear terms, the constant pole term and higher
-        remainder.
+        into the translated binary and linear terms, the rational term d_r/(s − r) and the
+        higher remainder. The rational term vanishes at r = 2.
     - source: "Proposition 3.7, higher-fold meromorphy"
       lean: "ClassOnePalomar.ResidueClass.meromorphicOn_phiRContinuation_of_proved"
       module: "Palomar.ClassOne.Solution"
@@ -413,6 +457,13 @@ alignment:
         Under nonzero q, q ≥ 2, GRH at q, Z3 and r ≥ 2, the η-weighted class-one right normal
         limit at r − 1 after main-term subtraction equals the stated φ(q)-normalized
         squared-weight sum and is positive.
+    - source: "Section 4, agreement of the unrestricted continuation with its series"
+      lean: "ClassOnePalomar.PhiRProof.PhiR_eq_PhiRc"
+      module: "Palomar.ClassOne.Solution"
+      status: proved
+      note: >-
+        For r ≥ 2 and Re s > r, the unrestricted Goldbach series equals PhiRc pointwise.
+        The identity comes from the earlier Goldbach development and takes no RH premise.
     - source: "Proposition 4.2, holomorphy and normal limit"
       lean: "ClassOnePalomar.PhiRProof.phiR_sub_main_radial_limit"
       module: "Palomar.ClassOne.Solution"
@@ -448,14 +499,15 @@ alignment:
       module: "Palomar.ClassOne.Solution"
       status: proved
       note: >-
-        Under RH, weights at absolute ordinate > 32 are summable and their sum is less than 4.1
-        × 10⁻³⁹.
+        Under RH, the weights π m(ρ)^2/cosh(π Im ρ) at absolute ordinate > 32 are summable
+        and their sum is less than 4.1 × 10⁻³⁹.
     - source: "Proposition 4.4, certified integer gap"
       lean: "ClassOnePalomar.PhiRProof.rStar_gap_RH"
       module: "Palomar.ClassOne.Solution"
       status: proved
       note: >-
-        Under RH, Z2 and ReleaseLowZeros, the threshold lies strictly between gapN and gapN + 1.
+        Under RH, Z2 and ReleaseLowZeros, the threshold r_* lies strictly between N and N + 1,
+        where gapN is the integer N used in the enclosure.
     - source: "Proposition 4.4, low-zero certification"
       lean: "ClassOnePalomar.PhiRProof.releaseLowZeros_proved"
       module: "Palomar.ClassOne.Solution"

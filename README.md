@@ -20,7 +20,7 @@ The cone and T₀ papers cite repository release `v1.0` with Lean 4.34.0. Class-
 
 - Phase cones for Gamma-weighted atoms of additive Dirichlet series. The corrected text is Hexagon v1 and Zenodo v2. The T₀ and class-one papers cite the pre-correction Zenodo v1. [Hexagon 2611.01111v1](https://hexagonmath.org/2611.01111v1) · [Zenodo v2](https://doi.org/10.5281/zenodo.24551931) · [Zenodo v1](https://doi.org/10.5281/zenodo.24550714)
 - The natural boundary of the filtered prime-pair Dirichlet series, Hexagon and Zenodo v1. [Hexagon 2611.01112v1](https://hexagonmath.org/2611.01112v1) · [Zenodo v1](https://doi.org/10.5281/zenodo.24551160)
-- Natural boundaries and real-point limits for class-one Goldbach series. The class-one submission cites v3, and the cone paper’s bibliography cites v1. [Hexagon 2611.01114v3](https://hexagonmath.org/2611.01114v3) · [Zenodo v3](https://doi.org/10.5281/zenodo.24613364) · [Hexagon 2611.01114v1](https://hexagonmath.org/2611.01114v1) · [Zenodo v1](https://doi.org/10.5281/zenodo.24551268)
+- Natural boundaries and real-point limits for class-one Goldbach series. This submission compares statements for v3. The cone paper's bibliography cites v1. [Hexagon 2611.01114v3](https://hexagonmath.org/2611.01114v3) · [Zenodo v3](https://doi.org/10.5281/zenodo.24613364) · [Hexagon 2611.01114v1](https://hexagonmath.org/2611.01114v1) · [Zenodo v1](https://doi.org/10.5281/zenodo.24551268)
 
 ## Changes in v1.2
 
@@ -28,7 +28,7 @@ The primitive L-function local expansion is proved from GRH at the modulus or fr
 
 ## Changes in v1.1
 
-The class-one development now proves the unsubtracted real-point limit and its sign for every integer `r ≥ 2`, assuming RH, Z2 and Z3. It checks the four low zeros and the numerical enclosure of the sign-change threshold in Lean.
+The class-one development now proves the unsubtracted real-point limit and its sign for every integer `r ≥ 2`, assuming RH, Z2 and Z3. Lean certifies the four low zeros and the integer gap containing the sign-change threshold.
 
 ## Build and check
 

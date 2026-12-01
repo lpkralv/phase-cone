@@ -2,6 +2,9 @@
   "challenge_module": "Palomar.ClassOne.Challenge",
   "solution_module": "Palomar.ClassOne.Solution",
   "theorem_names": [
+    "ClassOnePalomar.ResidueClass.D_eq_lSeries",
+    "ClassOnePalomar.ResidueClass.primitiveL_ne_zero_of_one_le_re",
+    "ClassOnePalomar.PhiRProof.PhiR_eq_PhiRc",
     "ClassOnePalomar.PhaseCone.sum_bKer_ne_zero_sector_of_poly",
     "ClassOnePalomar.PhaseCone.sum_bKer_ne_zero_sector_poly",
     "ClassOnePalomar.Phi2HInf.sum_bKer_ne_zero_hinf",
@@ -85,6 +88,7 @@
     "ClassOnePalomar.PhiRProof.phiRCoef",
     "ClassOnePalomar.PhiRProof.phiRRest",
     "ClassOnePalomar.PhiRProof.PhiRc",
+    "ClassOnePalomar.PhiRProof.PhiR",
     "ClassOnePalomar.Paper2.Nzero",
     "ClassOnePalomar.Paper2.Z2",
     "ClassOnePalomar.Paper2.Z3",

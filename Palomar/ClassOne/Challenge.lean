@@ -32,8 +32,11 @@ def StirlingStrip : Prop :=
 def bKerH (b c τ u : ℝ) : ℂ :=
   Gamma ((b : ℂ) + (u + τ : ℝ) * I) * Gamma ((c : ℂ) - (u : ℂ) * I)
 end Phi2HInf
+/-- The open right half-plane `Re s > a`. -/
 def halfPlane (a : ℝ) : Set ℂ := {s | a < s.re}
+/-- The open right half-plane `Re s > 1`. -/
 abbrev HH : Set ℂ := halfPlane 1
+/-- The vertical line `Re s = 1`. -/
 def lineOne : Set ℂ := {s | s.re = 1}
 /-- The zeros of ζ in the open critical strip 0 < Re ρ < 1. -/
 def NontrivialZeros : Set ℂ := {ρ | riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1}
@@ -46,39 +49,61 @@ def HasResidue (f : ℂ → ℂ) (a c : ℂ) : Prop :=
 def NoMeromorphicExtensionAt (F : ℂ → ℂ) (U : Set ℂ) (z₀ : ℂ) : Prop :=
   ∀ r : ℝ, 0 < r → ¬ ∃ f : ℂ → ℂ, MeromorphicOn f (ball z₀ r) ∧
     f =ᶠ[codiscreteWithin (ball z₀ r ∩ U)] F
-/-- Every point of `L` has the no-extension property for `F` on `U` with codiscrete agreement. -/
+/-- At each point of `L`, the no-disc-extension property for `F` on `U` with codiscrete agreement.
+The boundary theorems supply meromorphy on `U` and identify `L` as the boundary line. -/
 def IsNaturalBoundary (F : ℂ → ℂ) (U L : Set ℂ) : Prop :=
   ∀ z₀ ∈ L, NoMeromorphicExtensionAt F U z₀
+/-- The negative logarithmic derivative `−ζ′(z)/ζ(z)`, with totalized division. -/
 def negLogDerivZeta (z : ℂ) : ℂ := -(deriv riemannZeta z / riemannZeta z)
 namespace Phi2Proof
 /-- `FL(t) = ∑_{n ≥ 1} Λ(n) e^{-nt}` (Sol's `F(x)`; `Λ(0) = 0`). Meaningful for `t > 0`. -/
 def FL (t : ℝ) : ℝ := ∑' n : ℕ, ArithmeticFunction.vonMangoldt n * Real.exp (-((n : ℝ) * t))
+/-- The unrestricted von Mangoldt heat sum with its leading term `1/t` subtracted. -/
 def hL (t : ℝ) : ℝ := FL t - 1 / t
+/-- The Mellin integral of the unrestricted heat sum over `t > 1`. -/
 def e1L (z : ℂ) : ℂ := ∫ t in Ioi (1 : ℝ), (FL t : ℂ) * (t : ℂ) ^ (z - 1)
+/-- The Mellin integral of the square of the unrestricted heat sum over `t > 1`. -/
 def E2L (s : ℂ) : ℂ := ∫ t in Ioi (1 : ℝ), ((FL t ^ 2 : ℝ) : ℂ) * (t : ℂ) ^ (s - 1)
+/-- The Mellin integral over `0 < t ≤ 1` of the squared residual heat sum `(FL t − 1/t)^2`. -/
 def RrL (s : ℂ) : ℂ := ∫ t in Ioc (0 : ℝ) 1, ((hL t ^ 2 : ℝ) : ℂ) * (t : ℂ) ^ (s - 1)
+/-- The binary Mellin remainder `(E2L s − 2 e1L (s − 1) + RrL s) / Γ(s)`. -/
 def Hphi2 (s : ℂ) : ℂ := (E2L s - 2 * e1L (s - 1) + RrL s) * (Gamma s)⁻¹
+/-- The unrestricted binary main term `2(−ζ′/ζ)(s − 1)/(s − 1) − 1/(Γ(s)(s − 2))`. -/
 def phi2Main (s : ℂ) : ℂ := 2 * negLogDerivZeta (s - 1) / (s - 1) - 1 / (Gamma s * (s - 2))
+/-- The explicit unrestricted binary continuation formula, `phi2Main + Hphi2`. -/
 def Phi2c (s : ℂ) : ℂ := phi2Main s + Hphi2 s
+/-- The Gamma weight of a zeta zero, its multiplicity times `Γ(ρ)`. -/
 def zeroCoef (ρ : ℂ) : ℂ := (zetaMult ρ : ℂ) * Gamma ρ
+/-- Ordered pairs of nontrivial zeta zeros summing to `1 + iτ`. A diagonal pair is allowed. -/
 def pairIdx (τ : ℝ) : Type := {p : NontrivialZeros × NontrivialZeros // (p.1 : ℂ) + p.2 = 1 + τ * I}
-/-- The atom `μ{τ} = ∑_{ρ + ρ' = 1 + iτ} a_ρ a_ρ'` (`0` if there is no pair). The radial coefficient of `Φ₂` at `1 + iτ`, `τ ≠ 0`, is `pairAtom τ / Γ(1 + iτ)` (Sol's `C(τ)`). -/
+/-- The totalized sum of products of Gamma weights over ordered strip-zero pairs summing
+to `1 + iτ`. Each zero is indexed once, its multiplicity is in the weight, and diagonal pairs
+are allowed. Proposition 4.2 gives the normal-limit interpretation under RH, Z2 and Z3 for `r ≥ 2`. -/
 def pairAtom (τ : ℝ) : ℂ := ∑' p : pairIdx τ, zeroCoef p.1.1 * zeroCoef p.1.2
 end Phi2Proof
 namespace PhiRProof
 section
 open Phi2Proof
+/-- The quadratic heat coefficient `r(r − 1)/2`, equal to the binomial coefficient for `r ≥ 2`. -/
 def cC (r : ℕ) : ℝ := (r : ℝ) * ((r : ℝ) - 1) / 2
+/-- The signed linear heat coefficient `−r(r − 2)` in the unrestricted reduction. -/
 def cB (r : ℕ) : ℝ := -((r : ℝ) * ((r : ℝ) - 2))
+/-- The constant heat coefficient `(r − 1)(r − 2)/2` in the unrestricted reduction. -/
 def cA (r : ℕ) : ℝ := ((r : ℝ) - 1) * ((r : ℝ) - 2) / 2
 /-- `Q_r(t) = FL^r - C(r,2) t^{-(r-2)} FL² - B_r t^{-(r-1)} FL - A_r t^{-r}` (Sol's eq. (10)). Meaningful for `t > 0` and `r ≥ 2` (natural-number exponents `r - 2`, `r - 1`). -/
 def QR (r : ℕ) (t : ℝ) : ℝ :=
   FL t ^ r - cC r * FL t ^ 2 / t ^ (r - 2) - cB r * FL t / t ^ (r - 1) - cA r / t ^ r
+/-- The Mellin integral of the unrestricted power remainder `QR r` over `0 < t ≤ 1`. -/
 def JR (r : ℕ) (s : ℂ) : ℂ := ∫ t in Ioc (0 : ℝ) 1, (QR r t : ℂ) * (t : ℂ) ^ (s - 1)
+/-- The Mellin integral of the unrestricted heat power `FL^r` over `t > 1`. -/
 def ER (r : ℕ) (s : ℂ) : ℂ := ∫ t in Ioi (1 : ℝ), ((FL t ^ r : ℝ) : ℂ) * (t : ℂ) ^ (s - 1)
+/-- The unrestricted Mellin remainder `JR + ER` minus the shifted quadratic and linear heat tails weighted by `cC` and `cB`. -/
 def KR (r : ℕ) (s : ℂ) : ℂ :=
   JR r s + ER r s - (cC r : ℂ) * E2L (s - r + 2) - (cB r : ℂ) * e1L (s - r + 1)
+/-- The unrestricted binary multiplier `cC r · Γ(s − r + 2)/Γ(s)`. -/
 def phiRCoef (r : ℕ) (s : ℂ) : ℂ := (cC r : ℂ) * Gamma (s - r + 2) * (Gamma s)⁻¹
+/-- The remaining terms of the unrestricted continuation, divided by `Γ(s)`: the shifted
+logarithmic derivative weighted by `cB`, the rational term weighted by `cA`, and the Mellin remainder `KR`. -/
 def phiRRest (r : ℕ) (s : ℂ) : ℂ :=
   ((cB r : ℂ) * Gamma (s - r + 1) * negLogDerivZeta (s - r + 1) + (cA r : ℂ) / (s - r) + KR r s) *
     (Gamma s)⁻¹
@@ -87,6 +112,8 @@ def PhiRc (r : ℕ) (s : ℂ) : ℂ := phiRCoef r s * Phi2c (s - r + 2) + phiRRe
 end
 end PhiRProof
 namespace Paper2
+/-- The count of nontrivial zeta zeros with `0 < Im ρ ≤ t`, as a real number.
+The finite sum weights each distinct zero by its multiplicity. -/
 def Nzero (t : ℝ) : ℝ :=
   ∑ᶠ ρ ∈ {ρ : ℂ | ρ ∈ NontrivialZeros ∧ 0 < ρ.im ∧ ρ.im ≤ t}, (zetaMult ρ : ℝ)
 /-- (Z2), Riemann–von Mangoldt: `N(t) = (t/2π) log(t/2π) - t/2π + O(log t)` as `t → ∞`, and `N(t+1) - N(t) ≤ C₁ log(t+3)` for all `t ≥ 0`. (The paper's further consequences, "hence ...", are derived from these two.) -/
@@ -95,7 +122,9 @@ def Z2 : Prop :=
       |Nzero t - (t / (2 * Real.pi) * Real.log (t / (2 * Real.pi)) - t / (2 * Real.pi))| ≤
         C * Real.log t) ∧
     ∃ C₁ : ℝ, ∀ t : ℝ, 0 ≤ t → Nzero (t + 1) - Nzero t ≤ C₁ * Real.log (t + 3)
-/-- (Z3), the local expansion of `ζ'/ζ`: for `-1 ≤ Re z ≤ 2`, `|Im z| ≥ 2`, `ζ'/ζ(z) = ∑_{|γ - Im z| ≤ 1} m(ρ)/(z - ρ) + O(log |Im z|)` uniformly. Asserted at points with `ζ(z) ≠ 0` (at a zero both sides have a pole; the identity is one of meromorphic functions). -/
+/-- (Z3), a uniform pointwise bound on the error in approximating `ζ′/ζ(z)` by the finite sum of
+`m(ρ)/(z − ρ)` over nontrivial zeros with `|Im ρ − Im z| ≤ 1`. The error is at most
+`C log |Im z|` on `−1 ≤ Re z ≤ 2`, `|Im z| ≥ 2`, at points where `ζ(z) ≠ 0`. -/
 def Z3 : Prop :=
   ∃ C : ℝ, ∀ z : ℂ, -1 ≤ z.re → z.re ≤ 2 → 2 ≤ |z.im| → riemannZeta z ≠ 0 →
     ‖deriv riemannZeta z / riemannZeta z -
@@ -113,6 +142,7 @@ def phiRMain (r : ℕ) (s : ℂ) : ℂ :=
     ((r : ℂ) - 1) / (s - r)) / Gamma s
 end PhiRProof
 namespace ResidueClass
+/-- The von Mangoldt weight on the class `1 mod q`, with zero weight outside that class. -/
 def mangoldtOne (q n : ℕ) : ℝ :=
   ArithmeticFunction.vonMangoldt.residueClass (1 : ZMod q) n
 /-- The binary series over ordered pairs with both entries congruent to one modulo `q`. The term vanishes if either entry is zero. The initial half-plane is `Re s > 2`. -/
@@ -128,6 +158,7 @@ variable {q : ℕ} [modulus_nonzero : NeZero q]
 def primitiveL (χ : DirichletCharacter ℂ q) : ℂ → ℂ :=
   letI : NeZero χ.conductor := ⟨χ.conductor_ne_zero⟩
   χ.primitiveCharacter.LFunction
+/-- The distinct zeros of the primitive L-function inducing `χ` in `0 < Re ρ < 1`. -/
 def primitiveZeros (χ : DirichletCharacter ℂ q) : Set ℂ :=
   {ρ | primitiveL χ ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1}
 /-- The analytic order of the inducing L-function at `ρ` as a natural number. In the open critical strip it is the zero multiplicity, with value zero at regular nonzeros. -/
@@ -136,10 +167,11 @@ def primitiveMult (χ : DirichletCharacter ℂ q) (ρ : ℂ) : ℕ :=
 /-- Ordinary GRH at modulus `q`. Every zero in the open critical strip of the primitive L-function inducing any character modulo `q` lies on the critical line. The principal character contributes the Riemann zeta function. -/
 def GRH (q : ℕ) [modulus_nonzero : NeZero q] : Prop :=
   ∀ χ : DirichletCharacter ℂ q, ∀ ρ ∈ primitiveZeros χ, ρ.re = 1 / 2
-/-- For nonprincipal characters modulo `q`, the analogue of the paper's (Z3). At sufficiently large absolute heights, the logarithmic derivative of the inducing primitive
-L-function on `0 < Re z ≤ 2` differs from the sum of the simple fractions over strip zeros within one unit of height by `O_q(log (2 + |Im z|))`. Each fraction is weighted by
-the zero's multiplicity. The bound is uniform over the characters and is asserted away from zeros. Rüppel (2012), Lemma 1 (6), gives the classical estimate and cites
-Montgomery–Vaughan, Lemma 12.6, (12.5). The negative-height estimate follows by conjugating and pairing the characters. The principal case uses `Paper2.Z3`. -/
+/-- The primitive local log-derivative estimate in §2.5. At fixed nonzero `q`, common constants
+`C ≥ 0` and `T₀ ≥ 2` work for every nonprincipal character. For `0 < Re z ≤ 2`, `|Im z| ≥ T₀`
+and `primitiveL χ z ≠ 0`, the error from the finite sum of `mχ(ρ)/(z − ρ)` over strip zeros within
+one unit of `Im z` is at most `C log (2 + |Im z|)`. Section 5 and Appendix A describe the Lean
+derivations under GRH and under finite exceptions. The principal case uses `Paper2.Z3`. -/
 def LogDerivPrimitiveLocal (q : ℕ) [modulus_nonzero : NeZero q] : Prop :=
   ∃ C T₀ : ℝ, 0 ≤ C ∧ 2 ≤ T₀ ∧
     ∀ χ : DirichletCharacter ℂ q, χ ≠ 1 →
@@ -156,24 +188,33 @@ def D (s : ℂ) : ℂ :=
 end
 section
 variable {q : ℕ} [modulus_nonzero : NeZero q] (χ : DirichletCharacter ℂ q)
+/-- The sum of primitive analytic orders at `s`, counting the inducing function once for each character modulo `q`. -/
 def totalMult (q : ℕ) [modulus_nonzero : NeZero q] (s : ℂ) : ℕ :=
   ∑ χ : DirichletCharacter ℂ q, primitiveMult χ s
+/-- The critical-line point `1/2 + it` at ordinate `t`. -/
 def criticalPoint (t : ℝ) : ℂ := 1 / 2 + (t : ℂ) * I
+/-- The total primitive multiplicity at the critical-line point of ordinate `t`, summed over characters modulo `q`. -/
 def ordinateWeight (q : ℕ) [modulus_nonzero : NeZero q] (t : ℝ) : ℕ :=
   totalMult q (criticalPoint t)
+/-- The set of distinct real ordinates with positive total primitive multiplicity on the critical line. -/
 def Ordinates (q : ℕ) [modulus_nonzero : NeZero q] : Set ℝ := {t | 0 < ordinateWeight q t}
 end
 section
 variable {q : ℕ} [modulus_nonzero : NeZero q]
+/-- The principal heat coefficient `1/φ(q)`, as a complex number. -/
 def principalWeight (q : ℕ) : ℂ := (q.totient : ℂ)⁻¹
-/-- The Gamma-weighted multiplicity, with the sign of the zero residue taken outside. -/
+/-- The critical-line multiplicity times `Γ(1/2 + it)/φ(q)`. The explicit formula subtracts the resulting zero sum. -/
 def gammaWeight (q : ℕ) [modulus_nonzero : NeZero q] (t : ℝ) : ℂ :=
   principalWeight q * (ordinateWeight q t : ℂ) * Gamma (criticalPoint t)
+/-- The totalized sum of `gammaWeight q t · x^(−1/2−it)` over the distinct critical-line ordinates. -/
 def zeroTerm (q : ℕ) [modulus_nonzero : NeZero q] (x : ℝ) : ℂ :=
   ∑' t : Ordinates q, gammaWeight q t * (x : ℂ) ^ (-criticalPoint t)
+/-- An ordered pair of critical-line ordinates, with diagonal pairs allowed. -/
 abbrev OrdinatePair (q : ℕ) [modulus_nonzero : NeZero q] := Ordinates q × Ordinates q
+/-- The product of the two Gamma weights of an ordered ordinate pair. -/
 def pairWeight (q : ℕ) [modulus_nonzero : NeZero q] (p : OrdinatePair q) : ℂ :=
   gammaWeight q p.1 * gammaWeight q p.2
+/-- The sum of the two critical-line points, `1 + i(t₁ + t₂)`. -/
 def pairPoint (q : ℕ) [modulus_nonzero : NeZero q] (p : OrdinatePair q) : ℂ :=
   criticalPoint p.1 + criticalPoint p.2
 /-- The double Cauchy series on the half-plane to the right of all pair locations. -/
@@ -182,11 +223,13 @@ def cauchySquare (q : ℕ) [modulus_nonzero : NeZero q] (s : ℂ) : ℂ :=
 end
 section
 variable (q : ℕ)
+/-- The class-one heat sum of `mangoldtOne q n · exp(−nx)` over natural numbers. -/
 def smoothed (x : ℝ) : ℝ :=
   ∑' n : ℕ, mangoldtOne q n * Real.exp (-((n : ℝ) * x))
 end
 section
 variable (q : ℕ) [modulus_nonzero : NeZero q]
+/-- The inverse Mellin integrand `x^(−z) Γ(z) D(q,z)`. -/
 def inverseKernel (x : ℝ) (z : ℂ) : ℂ :=
   (x : ℂ) ^ (-z) * (Gamma z * D q z)
 /-- Completing the Mellin transform of the linear term gives this correction. The rational term subtracts one copy of the squared principal contribution. -/
@@ -195,20 +238,27 @@ def W (s : ℂ) : ℂ :=
 end
 section
 variable {q : ℕ} [modulus_nonzero : NeZero q]
+/-- The class-one heat sum with its principal term `1/(φ(q)x)` subtracted. -/
 def smoothedResidual (q : ℕ) (x : ℝ) : ℂ :=
   (smoothed q x : ℂ) - principalWeight q / (x : ℂ)
+/-- The Mellin integral of the `k`th power of the class-one heat sum over `x > 1`. -/
 def tailMellin (q k : ℕ) (s : ℂ) : ℂ :=
   ∫ x in Ioi (1 : ℝ), (smoothed q x : ℂ)^k * (x : ℂ) ^ (s - 1)
+/-- The difference of squares of the residual class-one heat sum and its critical-line zero term. -/
 def smallRemainder (q : ℕ) [modulus_nonzero : NeZero q] (x : ℝ) : ℂ :=
   smoothedResidual q x ^ 2 - zeroTerm q x ^ 2
 /-- The tail of the binary Mellin transform minus the continued linear tail, plus the small-x square remainder. -/
 def holomorphicCorrection (q : ℕ) [modulus_nonzero : NeZero q] (s : ℂ) : ℂ :=
   (∫ x in Ioc (0 : ℝ) 1, smallRemainder q x * (x : ℂ) ^ (s - 1)) +
     tailMellin q 2 s - 2 * principalWeight q * tailMellin q 1 (s - 1)
+/-- The explicit binary class-one continuation formula, `(W + cauchySquare + holomorphicCorrection)/Γ(s)`. -/
 def phi2Continuation (q : ℕ) [modulus_nonzero : NeZero q] (s : ℂ) : ℂ :=
   (Gamma s)⁻¹ * (W q s + cauchySquare q s + holomorphicCorrection q s)
+/-- The set of ordered ordinate pairs whose ordinates sum to `τ`, including a diagonal pair when present. -/
 def pairFibre (q : ℕ) [modulus_nonzero : NeZero q] (τ : ℝ) : Set (OrdinatePair q) :=
   {p | (p.1 : ℝ) + (p.2 : ℝ) = τ}
+/-- The totalized sum of products of Gamma weights over ordered ordinate pairs summing to `τ`.
+Lemma 3.4 identifies it with the one-sided normal limit in Gamma-multiplied form under GRH and Z3. -/
 def pairResidue (q : ℕ) [modulus_nonzero : NeZero q] (τ : ℝ) : ℂ :=
   ∑' p : pairFibre q τ, pairWeight q p.1
 end
@@ -219,6 +269,7 @@ variable {E : Type*} [normed_group : NormedAddCommGroup E] [normed_space : Norme
 /-- Upward contour integral on Re z = σ, represented by i times the Bochner integral over the height. -/
 def VerticalIntegral (f : ℂ → E) (σ : ℝ) : E :=
     I • ∫ t : ℝ, f (σ + t * I)
+/-- The upward vertical integral normalized by multiplication by `1/(2πi)`. -/
 abbrev VerticalIntegral' (f : ℂ → E) (σ : ℝ) : E :=
     (1 / (2 * π * I)) • VerticalIntegral f σ
 end
@@ -228,25 +279,34 @@ variable {q : ℕ} [modulus_nonzero : NeZero q]
 /-- All distinct off-line strip zeros of the inducing family, including real zeros and the zeros of zeta from the principal character. -/
 def OffLineZeros (q : ℕ) [modulus_nonzero : NeZero q] : Set ℂ :=
   {ρ | (∃ χ : DirichletCharacter ℂ q, ρ ∈ primitiveZeros χ) ∧ ρ.re ≠ 1 / 2}
+/-- The normalized vertical integral of the inverse Mellin kernel on `Re z = δ`.
+The Bochner integral is totalized, with value zero when the integrand is nonintegrable. -/
 def lineRemainder (q : ℕ) [modulus_nonzero : NeZero q] (δ x : ℝ) : ℂ :=
   VerticalIntegral' (inverseKernel q x) δ
 end
 section
 variable {q : ℕ} (χ : DirichletCharacter ℂ q)
+/-- The factor `1 − χ*(p) p^(−s)` for the primitive character `χ*` inducing `χ`. -/
 def eulerFactor (p : ℕ) (s : ℂ) : ℂ :=
   1 - χ.primitiveCharacter p * (p : ℂ) ^ (-s)
 end
 end ResidueClass
+/-- The vertical line `Re s = a`. -/
 def lineAt (a : ℝ) : Set ℂ := {s | s.re = a}
 namespace ResidueClass
 section
 variable {q : ℕ} [modulus_nonzero : NeZero q]
+/-- The principal class-one heat term `1/(φ(q)x)`. -/
 def principalTerm (q : ℕ) (x : ℝ) : ℂ := principalWeight q / (x : ℂ)
+/-- The terms in the `r`th heat power with at least three factors of the residual heat sum. -/
 def higherTail (q r : ℕ) (x : ℝ) : ℂ :=
   ∑ j ∈ Finset.Ico 3 (r + 1), (r.choose j : ℂ) *
     principalTerm q x ^ (r - j) * smoothedResidual q x ^ j
+/-- The coefficient of the shifted binary Mellin term, `choose(r,2)/φ(q)^(r−2)` for `r ≥ 2`. -/
 def binaryFactor (q r : ℕ) : ℂ := (r.choose 2 : ℂ) * principalWeight q ^ (r - 2)
+/-- The coefficient of the shifted linear Mellin term, `(r − 2 choose(r,2))/φ(q)^(r−1)` for `r ≥ 2`. -/
 def linearFactor (q r : ℕ) : ℂ := ((r : ℂ) - 2 * (r.choose 2 : ℂ)) * principalWeight q ^ (r - 1)
+/-- The coefficient of the rational term `1/(s − r)`, `(1 − r + choose(r,2))/φ(q)^r`. It vanishes at `r = 2`. -/
 def constantFactor (q r : ℕ) : ℂ := (1 - (r : ℂ) + (r.choose 2 : ℂ)) * principalWeight q ^ r
 /-- The Mellin correction from three or more residual factors and the three compensating tails. -/
 def higherRemainder (q r : ℕ) (s : ℂ) : ℂ :=
@@ -256,12 +316,14 @@ def higherRemainder (q r : ℕ) (s : ℂ) : ℂ :=
 /-- The binomial coefficient times the principal weight to power r − 2, with the shifted Gamma ratio. -/
 def higherCoefficient (q r : ℕ) (s : ℂ) : ℂ :=
   (Gamma s)⁻¹ * (binaryFactor q r * Gamma (s - r + 2))
+/-- The shifted linear term, rational term and higher Mellin remainder, divided by `Γ(s)`. -/
 def higherCorrection (q r : ℕ) [modulus_nonzero : NeZero q] (s : ℂ) : ℂ :=
   (Gamma s)⁻¹ * (linearFactor q r * (Gamma (s - r + 1) * D q (s - r + 1)) +
     constantFactor q r / (s - r) + higherRemainder q r s)
 /-- The shifted binary continuation and the meromorphic correction for the higher series. -/
 def phiRContinuation (q r : ℕ) [modulus_nonzero : NeZero q] (s : ℂ) : ℂ :=
   higherCorrection q r s + higherCoefficient q r s * phi2Continuation q (s - r + 2)
+/-- The heat-tail correction to the subtracted main term, formed from the `r`th tail and the shifted binary and linear tails. -/
 def phiRMainTail (q r : ℕ) (s : ℂ) : ℂ :=
   tailMellin q r s -
     (r.choose 2 : ℂ) * principalWeight q ^ (r - 2) * tailMellin q 2 (s - r + 2) +
@@ -276,17 +338,22 @@ namespace PhiRProof
 section
 open Paper2
 open Phi2Proof
-/-- The mass at ordinate zero, the sum of π times squared multiplicities divided by cosh(π Im ρ) over distinct nontrivial zeros. -/
+/-- The real sum of `π m(ρ)^2/cosh(π Im ρ)` over distinct nontrivial zeta zeros.
+Under RH this equals the ordinate-zero atom `Phi2Proof.pairAtom 0` after coercion to ℂ. -/
 def muZero : ℝ :=
   ∑' ρ : NontrivialZeros,
     Real.pi * (zetaMult (ρ : ℂ) : ℝ) ^ 2 / Real.cosh (Real.pi * (ρ : ℂ).im)
+/-- The real weight `π m(ρ)^2/cosh(π Im ρ)` used in the unrestricted ordinate-zero mass. -/
 def zeroWeight (ρ : ℂ) : ℝ :=
   Real.pi * (zetaMult ρ : ℝ) ^ 2 / Real.cosh (Real.pi * ρ.im)
 end
+/-- The integer numerators of the four lower endpoints in the low-zero certificate, in increasing order. -/
 def start : Fin 4 → ℕ :=
   ![14134725141734693790457251983562, 21022039638771554992628479593896,
     25010857580145688763213790992562, 30424876125859513210311897530584]
+/-- The lower endpoint of the `i`th open low-zero interval, `start i / 10^30`. -/
 def lo (i : Fin 4) : ℝ := (start i : ℝ) / ↑(10 ^ 30 : ℕ)
+/-- The upper endpoint of the `i`th open low-zero interval, `(start i + 1) / 10^30`. -/
 def hi (i : Fin 4) : ℝ := (↑(start i + 1) : ℝ) / ↑(10 ^ 30 : ℕ)
 /-- Four distinct simple critical-line zeros in the specified rational intervals exhaust the positive-ordinate nontrivial zeros up to and including height 32. -/
 def ReleaseLowZeros : Prop :=
@@ -295,11 +362,12 @@ def ReleaseLowZeros : Prop :=
     {z : ℂ | z ∈ NontrivialZeros ∧ z.im ∈ Ioc 0 32} = Set.range ρ
 section
 open Paper2
-/-- The integer immediately below the real threshold. -/
+/-- The integer `N` used in the conditional enclosure `N < r_* < N + 1` in Proposition 4.4. -/
 def gapN : ℕ := 5639249912025015212
 end
 end PhiRProof
 namespace ResidueClass
+/-- The heat contribution of the positive powers of two, each with von Mangoldt weight `log 2`. -/
 def deletedTwoHeat (x : ℝ) : ℝ :=
   Real.log 2 * ∑' k : ℕ, Real.exp (-((2 : ℝ) ^ (k + 1) * x))
 section
@@ -308,14 +376,21 @@ local notation "f₂" => smoothed 2
 /-- The difference of the two heat powers after removal of the term linear in the deleted heat sum, with the other factors replaced by the leading heat term. -/
 def twoHeatRemainder (r : ℕ) (x : ℝ) : ℝ :=
   FL x ^ r - f₂ x ^ r - (r : ℝ) * x⁻¹ ^ (r - 1) * deletedTwoHeat x
+/-- The complex-valued version of the real heat difference `twoHeatRemainder r`. -/
 def twoHeatRemainderC (r : ℕ) (x : ℝ) : ℂ := twoHeatRemainder r x
+/-- The modulus-two correction from the term linear in the deleted heat,
+`r log(2) Γ(z) 2^(−z)/(Γ(s)(1 − 2^(−z)))` with `z = s − r + 1`. -/
 def twoEulerCorrection (r : ℕ) (s : ℂ) : ℂ :=
   let z := s - r + 1
   (r : ℂ) * (Real.log 2 : ℂ) * Gamma z * (2 : ℂ) ^ (-z) /
     (Gamma s * (1 - (2 : ℂ) ^ (-z)))
+/-- The Mellin transform `mellin (twoHeatRemainderC r) s` divided by `Γ(s)`. Under RH and
+`r ≥ 2`, the modulus-two extension theorem supplies an analytic `H` on `Re s > r − 3/2` agreeing
+with `PhiRc − phiRTwoContinuation − twoEulerCorrection` on `Re s > r − 1`. -/
 def twoHolomorphicRemainder (r : ℕ) (s : ℂ) : ℂ :=
   mellin (twoHeatRemainderC r) s / Gamma s
 end
+/-- The Euler correction plus the Mellin remainder subtracted from the unrestricted continuation at modulus two. -/
 def twoDifference (r : ℕ) (s : ℂ) : ℂ :=
   twoEulerCorrection r s + twoHolomorphicRemainder r s
 /-- The odd-summand continuation obtained by deleting the Euler-factor contribution and the holomorphic Mellin remainder from the unrestricted continuation. -/
@@ -324,10 +399,10 @@ def phiRTwoContinuation (r : ℕ) (s : ℂ) : ℂ :=
 end ResidueClass
 namespace PhaseCone
 open Phi2HInf
-/-- Theorem 2.1 (polynomial bins). Assume Stirling on strips. Fix real `B, Y, K, a, δ, A` with `1/2 ≤ B < 1`, `Y > 0`, `a > 0`, `A ≥ 0` and `0 ≤ δ < π(1 − B)`. For every real `τ`
+/-- Theorem 2.1 (polynomial bins). Assume Stirling on strips. Fix real `B, Y, K, a, δ, A` with `1/2 ≤ B < 1`, `Y > 0`, `a > 0`, `A ≥ 0` and `0 ≤ δ < π(1 − B)`. There is `U ≥ Y + 1`, depending only on the fixed parameters. For every real `τ`
 with `|τ| ≤ Y`, consider an indexed family of real `bᵢ, cᵢ, uᵢ` and complex `dᵢ` with `bᵢ, cᵢ ∈ [1 − B, B]` and constant sum `bᵢ + cᵢ`. The heights attain a minimum `uᵢ₀ ≥ U`
 with `|dᵢ₀| ≥ a`. There is a common unit complex number `ω` and each coefficient is `ω |dᵢ| exp(iφᵢ)` for some real `φᵢ` with `|φᵢ| ≤ δ`. Every bin `v ≤ uᵢ < v + 1` is finite
-for real `v`, and for `v ≥ 0` its coefficient mass is at most `K(v + Y + 4)^A`. There is a uniform `U ≥ Y + 1` for which every such Gamma-weighted sum converges absolutely and
+for real `v`, and for `v ≥ 0` its coefficient mass is at most `K(v + Y + 4)^A`. Each such Gamma-weighted sum converges absolutely and
 is nonzero. -/
 theorem sum_bKer_ne_zero_sector_poly (hStir : StirlingStrip) {B Y K a δ A : ℝ} (hB : 1 / 2 ≤ B) (hB1 : B < 1) (hY : 0 < Y) (ha : 0 < a) (hA : 0 ≤ A) (hδ0 : 0 ≤ δ) (hδ : δ < Real.pi * (1 - B)) :
     ∃ U : ℝ, Y + 1 ≤ U ∧ ∀ τ : ℝ, |τ| ≤ Y →
@@ -341,10 +416,10 @@ theorem sum_bKer_ne_zero_sector_poly (hStir : StirlingStrip) {B Y K a δ A : ℝ
         (∑ᶠ (i) (_hm : i ∈ {i | u i ∈ Ico v (v + 1)}), ‖d i‖) ≤ K * (v + Y + 4) ^ A) →
       Summable (fun i => ‖d i * bKerH (b i) (c i) τ (u i)‖) ∧
         ∑' i, d i * bKerH (b i) (c i) τ (u i) ≠ 0 := by sorry
-/-- Corollary 2.2 (squared-logarithm bins). Assume Stirling on strips. Fix real `B, Y, K, a, δ` with `1/2 ≤ B < 1`, `Y > 0`, `a > 0` and `0 ≤ δ < π(1 − B)`. For every real `τ`
+/-- Corollary 2.2 (squared-logarithm bins). Assume Stirling on strips. Fix real `B, Y, K, a, δ` with `1/2 ≤ B < 1`, `Y > 0`, `a > 0` and `0 ≤ δ < π(1 − B)`. There is `U ≥ Y + 1`, depending only on the fixed parameters. For every real `τ`
 with `|τ| ≤ Y`, consider an indexed family of real `bᵢ, cᵢ, uᵢ` and complex `dᵢ` with `bᵢ, cᵢ ∈ [1 − B, B]` and constant sum `bᵢ + cᵢ`. The heights attain a minimum `uᵢ₀ ≥ U`
 with `|dᵢ₀| ≥ a`. There is a common unit complex number `ω` and each coefficient is `ω |dᵢ| exp(iφᵢ)` for some real `φᵢ` with `|φᵢ| ≤ δ`. Every bin `v ≤ uᵢ < v + 1` is finite
-for real `v`, and for `v ≥ 0` its coefficient mass is at most `K log²(v + Y + 4)`. There is a uniform `U ≥ Y + 1` for which every such Gamma-weighted sum converges absolutely
+for real `v`, and for `v ≥ 0` its coefficient mass is at most `K log²(v + Y + 4)`. Each such Gamma-weighted sum converges absolutely
 and is nonzero. -/
 theorem sum_bKer_ne_zero_sector_of_poly (hStir : StirlingStrip) {B Y K a δ : ℝ} (hB : 1 / 2 ≤ B) (hB1 : B < 1) (hY : 0 < Y) (ha : 0 < a) (hδ0 : 0 ≤ δ) (hδ : δ < Real.pi * (1 - B)) :
     ∃ U : ℝ, Y + 1 ≤ U ∧ ∀ τ : ℝ, |τ| ≤ Y →
@@ -360,10 +435,9 @@ theorem sum_bKer_ne_zero_sector_of_poly (hStir : StirlingStrip) {B Y K a δ : �
         ∑' i, d i * bKerH (b i) (c i) τ (u i) ≠ 0 := by sorry
 end PhaseCone
 namespace Phi2HInf
-/-- Lemma 2.3 (integer weights). Assume Stirling on strips. Fix real `B, Y, K` with `1/2 ≤ B < 1` and `Y > 0`. For every real `τ` with `|τ| ≤ Y`, consider an indexed family of
+/-- Lemma 2.3 (integer weights). Assume Stirling on strips. Fix real `B, Y, K` with `1/2 ≤ B < 1` and `Y > 0`. There is `U ≥ Y + 1`, depending only on the fixed parameters. For every real `τ` with `|τ| ≤ Y`, consider an indexed family of
 real `bᵢ, cᵢ, uᵢ` with `bᵢ, cᵢ ∈ [1 − B, B]` and constant sum `bᵢ + cᵢ`. The coefficients `qᵢ` are nonnegative integers and the heights attain a minimum `uᵢ₀ ≥ U` with `qᵢ₀ ≥
-1`. Every bin `v ≤ uᵢ < v + 1` is finite for real `v`, and for `v ≥ 0` its coefficient mass is at most `K log²(v + Y + 4)`. There is a uniform `U ≥ Y + 1` for which every such
-Gamma-weighted sum converges absolutely and is nonzero. -/
+1`. Every bin `v ≤ uᵢ < v + 1` is finite for real `v`, and for `v ≥ 0` its coefficient mass is at most `K log²(v + Y + 4)`. Each such Gamma-weighted sum converges absolutely and is nonzero. -/
 theorem sum_bKer_ne_zero_hinf (hStir : StirlingStrip) {B Y K : ℝ} (hB : 1 / 2 ≤ B) (hB1 : B < 1) (hY : 0 < Y) :
     ∃ U : ℝ, Y + 1 ≤ U ∧ ∀ τ : ℝ, |τ| ≤ Y →
       ∀ {ι : Type} (b c u : ι → ℝ) (q : ι → ℕ) (i₀ : ι),
@@ -376,6 +450,14 @@ theorem sum_bKer_ne_zero_hinf (hStir : StirlingStrip) {B Y K : ℝ} (hB : 1 / 2 
         ∑' i, (q i : ℂ) * bKerH (b i) (c i) τ (u i) ≠ 0 := by sorry
 end Phi2HInf
 namespace PhiRProof
+/-- The unrestricted von Mangoldt Dirichlet series over ordered `r`-tuples,
+including zero entries with zero weight. Its initial half-plane is `Re s > r`. -/
+def PhiR (r : ℕ) (s : ℂ) : ℂ :=
+  ∑' k : Fin r → ℕ, (∏ i, ((ArithmeticFunction.vonMangoldt (k i) : ℝ) : ℂ)) *
+    (((∑ i, k i : ℕ) : ℂ)) ^ (-s)
+/-- Unrestricted agreement used in §4. For `r ≥ 2`, the original series
+equals the explicit continuation at each point of `Re s > r`. -/
+theorem PhiR_eq_PhiRc {r : ℕ} (hr : 2 ≤ r) {s : ℂ} (hs : (r : ℝ) < s.re) : PhiR r s = PhiRc r s := by sorry
 /-- Proposition 4.4, low-zero certification. Unconditionally, the four specified positive zero intervals each contain exactly one simple critical-line zero and exhaust the positive nontrivial ordinates through height 32. -/
 theorem releaseLowZeros_proved : ReleaseLowZeros := by sorry
 section
@@ -385,7 +467,7 @@ theorem d0_identity (hRH : RiemannHypothesis) :
     Summable (fun ρ : NontrivialZeros => (zetaMult (ρ : ℂ) : ℝ) / (1 / 4 + (ρ : ℂ).im ^ 2)) ∧
     (∑' ρ : NontrivialZeros, (zetaMult (ρ : ℂ) : ℝ) / (1 / 4 + (ρ : ℂ).im ^ 2)) =
       2 + Real.eulerMascheroniConstant - Real.log (4 * Real.pi) := by sorry
-/-- Proposition 4.4, RH tail bound. Under RH, weights at absolute ordinate > 32 are summable and their sum is less than 4.1 × 10⁻³⁹. -/
+/-- Proposition 4.4, RH tail bound. Under RH, weights `π m(ρ)^2/cosh(π Im ρ)` at absolute ordinate > 32 are summable and their sum is less than 4.1 × 10⁻³⁹. -/
 theorem tail_above_32_of_RH (hRH : RiemannHypothesis) :
     let tail := {ρ : NontrivialZeros | 32 < |(ρ : ℂ).im|}
     let f (ρ : tail) := zeroWeight (ρ.1 : ℂ)
@@ -444,6 +526,10 @@ theorem phiR_two_natural_boundary_of_unrestricted (hRH : RiemannHypothesis) (hZ2
 end
 section
 variable (q : ℕ) [modulus_nonzero : NeZero q]
+/-- Lemma 3.1, Dirichlet series identity. On `Re s > 1`, the character average
+`D` at nonzero modulus `q` equals the Dirichlet series of the class-one von Mangoldt weight. -/
+theorem D_eq_lSeries {s : ℂ} (hs : 1 < s.re) :
+    D q s = LSeries (fun n ↦ (mangoldtOne q n : ℂ)) s := by sorry
 /-- Proposition 3.3, meromorphic correction. For nonzero q, W is meromorphic on ℂ. -/
 theorem meromorphic_W : Meromorphic (W q) := by sorry
 end
@@ -467,13 +553,18 @@ theorem D_eq_primitive_average {s : ℂ} (hs : 0 < s.re) (hs₁ : s ≠ 1) (hne 
 end
 section
 variable {q : ℕ} [modulus_nonzero : NeZero q]
+/-- Lemma 3.1, zero-free region input. For a character modulo nonzero `q`, the inducing
+primitive L-function is nonzero at `Re s ≥ 1`, using Mathlib’s totalized value at a pole. -/
+theorem primitiveL_ne_zero_of_one_le_re (χ : DirichletCharacter ℂ q) {s : ℂ} (hs : 1 ≤ s.re) :
+    primitiveL χ s ≠ 0 := by sorry
 /-- Lemma 3.2, weight summability. Under nonzero q and GRH at q, the absolute Gamma-weighted coefficients on the critical line are summable. -/
 theorem summable_norm_gammaWeight (hGRH : GRH q) :
     Summable (fun t : Ordinates q ↦ ‖gammaWeight q t‖) := by sorry
 /-- Lemma 3.5, density with exclusions. Under nonzero q, GRH at q, Littlewood's gap estimate and strip Stirling, for any real y, ε > 0 and finite set E of ordinates, a distinct τ within ε of y outside E has nonzero atom. -/
 theorem exists_nearby_pairResidue_ne_zero (hGRH : GRH q) (hGap : Paper2.ZLittlewood) (hStir : Phi2HInf.StirlingStrip) (y : ℝ) {ε : ℝ} (hε : 0 < ε) {E : Set ℝ} (hE : E.Finite) :
     ∃ τ : ℝ, τ ≠ y ∧ |τ - y| < ε ∧ τ ∉ E ∧ pairResidue q τ ≠ 0 := by sorry
-/-- Lemma 3.2, vertical remainder bound. For nonzero q and any real δ, the vertical remainder is bounded in norm by C x^(−δ) for a nonnegative C and all x > 0. -/
+/-- Lemma 3.2, vertical remainder bound. For nonzero q and any real δ, the vertical remainder is bounded in norm by C x^(−δ) for a nonnegative C and all x > 0.
+For arbitrary real δ, this bounds the totalized Bochner integral, which is zero when the integrand is not integrable. -/
 theorem norm_lineRemainder_le (q : ℕ) [modulus_nonzero : NeZero q] (δ : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ x > 0, ‖lineRemainder q δ x‖ ≤ C * x ^ (-δ) := by sorry
 /-- Lemma 3.5, pole exclusions in the boundary proof. For nonzero q and real a,b, only finitely many t ∈ [a,b] give a pole of W at 1 + it. -/
@@ -498,17 +589,17 @@ theorem meromorphicOn_phi2Continuation_of_proved (hGRH : GRH q) (hZ3 : Paper2.Z3
 /-- Proposition 3.3, pointwise agreement. Under nonzero q, GRH at q and Z3, the explicit binary continuation equals the series pointwise on Re s > 2. -/
 theorem eqOn_phi2Continuation_of_proved (hGRH : GRH q) (hZ3 : Paper2.Z3) :
     EqOn (phi2Continuation q) (Phi2 q) (halfPlane 2) := by sorry
-/-- Lemma 3.4, corrected pair-sum normal limit. Under nonzero q, GRH at q and Z3, at every real τ the η-weighted right normal limit of the pair sum plus holomorphic correction at 1 + iτ is the pair atom. -/
+/-- Lemma 3.4, Gamma-multiplied normal limit. Under nonzero q, GRH at q and Z3, at every real τ the η-weighted right normal limit of the pair sum plus holomorphic correction at 1 + iτ is the pair atom. -/
 theorem tendsto_radial_regularPart_of_proved (hGRH : GRH q) (hZ3 : Paper2.Z3) (τ : ℝ) :
     Tendsto (fun η : ℝ ↦ (η : ℂ) *
       (cauchySquare q (1 + τ * I + η) + holomorphicCorrection q (1 + τ * I + η)))
       (𝓝[>] 0) (𝓝 (pairResidue q τ)) := by sorry
-/-- Lemma 3.4, Gamma-normalized normal limit. Under nonzero q, GRH at q and Z3, at every real τ the η-weighted right normal limit at 1 + iτ after subtracting W/Γ is the pair atom divided by Γ(1 + iτ). -/
+/-- Lemma 3.4, divided-by-Gamma normal limit. Under nonzero q, GRH at q and Z3, at every real τ the η-weighted right normal limit at 1 + iτ after subtracting W/Γ is the pair atom divided by Γ(1 + iτ). -/
 theorem tendsto_radial_phi2Continuation_of_proved (hGRH : GRH q) (hZ3 : Paper2.Z3) (τ : ℝ) :
     Tendsto (fun η : ℝ ↦ (η : ℂ) *
       (phi2Continuation q (1 + τ * I + η) - W q (1 + τ * I + η) / Gamma (1 + τ * I + η)))
       (𝓝[>] 0) (𝓝 (pairResidue q τ / Gamma (1 + τ * I))) := by sorry
-/-- Proposition 3.7, higher-fold decomposition. Under nonzero q, GRH at q, Z3, r ≥ 2 and Re s > r, Γ times the higher-fold series splits into the translated binary and linear terms, the constant pole term and higher remainder. -/
+/-- Proposition 3.7, higher-fold decomposition. Under nonzero q, GRH at q, Z3, r ≥ 2 and Re s > r, Γ times the higher-fold series splits into the translated binary and linear terms, the rational term and higher remainder. -/
 theorem Gamma_mul_PhiR_eq_of_proved (hGRH : GRH q) (hZ3 : Paper2.Z3) {r : ℕ} (hr : 2 ≤ r) {s : ℂ} (hs : (r : ℝ) < s.re) :
     Gamma s * PhiR q r s =
       binaryFactor q r * (Gamma (s - r + 2) * Phi2 q (s - r + 2)) +
