@@ -56,6 +56,24 @@ sources:
       Hexagon v1 carries the corrected text, also available as Zenodo v2,
       DOI 10.5281/zenodo.24551931. Theorem 3.1, Corollary 3.2 and Lemma 3.3
       are restated as Theorem 2.1, Corollary 2.2 and Lemma 2.3, respectively.
+  - title: "Convolutions of the von Mangoldt function over residue classes"
+    authors: ["F. Rüppel"]
+    type: paper
+    location: "Šiauliai Math. Semin. 7(15) (2012), 135–156"
+    relationship: background
+    note: >-
+      Conjectures 1 and 3 give the binary and higher-fold boundary questions. Theorems 2, 3
+      and 5 give the comparison results discussed in §3. The paper cites p. 154 for
+      Conjecture 3 and pp. 153–154 for the higher-fold residues in Theorem 5.
+  - title: "NIST Digital Library of Mathematical Functions"
+    type: book
+    location: "https://dlmf.nist.gov/"
+    relationship: background
+    note: >-
+      Release 1.2.8 of 2026-09-15, edited by F. W. J. Olver, A. B. Olde Daalhuis,
+      D. W. Lozier, B. I. Schneider, R. F. Boisvert, C. W. Clark, B. R. Miller,
+      B. V. Saunders, H. S. Cohl and M. A. McClain. §5.11 supplies the strip
+      Stirling premise, and §§5.2 and 5.5 give the Gamma identities used in the paper.
 
 related_formalizations:
   - id: "https://github.com/lpkralv/phi2-natural-boundary/tree/d4b9be10538d8b600f6e89fdd9b891d85588ad5e/Phi2NB"
@@ -79,8 +97,8 @@ status:
   scope: >-
     The alignment represents all 16 numbered results in version 3, with five theorems,
     five lemmas, four propositions and two corollaries. The Lemma 3.1 clauses include the
-    Dirichlet series identity on Re s > 1 and primitive nonvanishing on Re s ≥ 1, used
-    in the GRH classification of poles. The two Lemma 3.5 clauses together give a
+    Dirichlet series identity on Re s > 1 and primitive nonvanishing on Re s ≥ 1.
+    The two Lemma 3.5 clauses together give a
     nonzero atom avoiding the meromorphic poles of W. The unrestricted limits use the
     explicit formula PhiRc, with a separate agreement theorem on Re s > r.
     The GRH and finite-exception boundary statements assume nonzero q, q ≥ 2, Z3, Littlewood's
@@ -94,6 +112,7 @@ status:
     The axiom and sorry counts describe the compared Solution declarations. Challenge contains
     theorem stubs. The compared declarations depend on none of the five sorry placeholders in
     GoldbachBoundaries/Paper2/Statements.lean or the two in PrimeNumberTheoremAnd's Wiener.lean.
+    The novelty of the compared results has not been established.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -125,12 +144,20 @@ fidelity:
     nonzero modulus where the paper states q ≥ 2. The character-average formula is pointwise
     on Re s > 0 away from 1 and the inducing primitive zeros. Lemma 3.1 separately compares
     agreement with the original class-one series on Re s > 1 and primitive nonvanishing
-    on Re s ≥ 1. In Lemma 3.5, take the finite exclusion set in the density clause to
+    on Re s ≥ 1. The GRH pole classification in Lemma 3.1 is read jointly from the
+    regular-point, pole-order, and primitive nonvanishing clauses and the GRH definition.
+    The Dirichlet series identity and primitive nonvanishing also allow q = 1.
+    In Lemma 3.5, take the finite exclusion set in the density clause to
     contain the poles of W in a compact ordinate window. The two clauses give avoidance
     of poles in the meromorphic sense. AnalyticAt for the raw totalized value of W at the
     chosen point is outside the comparison. The unrestricted limits concern the explicit
     continuation formula PhiRc. The comparison separately exports its pointwise agreement
-    with the original unrestricted series on Re s > r from the earlier Goldbach development.
+    with the original unrestricted series for r ≥ 2 on Re s > r from the earlier Goldbach
+    development. Under RH, Z2, Z3 and r ≥ 2, the actual Lean difference PhiRc r − phiRMain r
+    is analytic at every point with Re s > r − 1. For every real τ, η times this difference
+    at r − 1 + iτ + η tends to choose(r, 2) · pairAtom(τ)/Γ(r − 1 + iτ) as η ↓ 0.
+    The paper states Proposition 4.2 for the holomorphic function obtained by removing
+    singularities of the difference on Re s > r − 1.
     The residue computations and comparisons with Rüppel's Theorems 2, 3 and 5 and the
     discussion of other residue classes lie outside the comparison. Proposition 4.4 gives
     the certified integer gap and sign change. The finer Arb decimal enclosure for r_*
@@ -143,8 +170,10 @@ review:
   notes: >-
     AI agents wrote and reviewed the Lean development. No human mathematician has checked it
     line by line. Assurance relies on Lean’s kernel, the configured Comparator check and axiom
-    audits of the compared declarations. The compared results are conditional on the hypotheses
-    stated in Challenge and listed in the alignment. This records review before submission.
+    audits of the compared declarations. Each compared declaration has the premises stated in
+    Challenge and the alignment. The low-zero certificate is unconditional. The main boundary
+    and limit theorems take the zero hypotheses and classical estimates listed for their
+    respective clauses. This records review before submission.
 
 alignment:
   namespace: "ClassOnePalomar"
@@ -192,16 +221,16 @@ alignment:
       module: "Palomar.ClassOne.Solution"
       status: proved
       note: >-
-        For nonzero q and Re s > 1, the character average D equals the Dirichlet series
-        of the class-one von Mangoldt weight.
+        For every nonzero natural modulus q and complex s with Re s > 1,
+        D(q,s) = ∑_{n≥1} Λ(n) 𝟙_{n≡1 mod q} n^(−s).
     - source: "Lemma 3.1, zero-free region input"
       lean: "ClassOnePalomar.ResidueClass.primitiveL_ne_zero_of_one_le_re"
       module: "Palomar.ClassOne.Solution"
       status: proved
       note: >-
-        For nonzero q and any character χ modulo q, the inducing primitive L-function
-        is nonzero on Re s ≥ 1, using the totalized value at a pole. This is a
-        zero-free region input to the classification of poles under GRH.
+        For every character χ modulo nonzero q and every complex s with Re s ≥ 1,
+        primitiveL χ s ≠ 0. At s = 1 for the principal character this concerns Mathlib’s
+        assigned value at the zeta pole.
     - source: "Lemma 3.1, corrected character average"
       lean: "ClassOnePalomar.ResidueClass.D_eq_primitive_average"
       module: "Palomar.ClassOne.Solution"
@@ -344,8 +373,8 @@ alignment:
       status: proved
       note: >-
         Under nonzero q, GRH at q, Littlewood's gap estimate and strip Stirling, for any real y,
-        ε > 0 and finite set E of ordinates, a distinct τ within ε of y outside E has nonzero
-        atom.
+        ε > 0 and arbitrary finite set E ⊆ ℝ, there is a real τ with τ ≠ y, |τ − y| < ε,
+        τ ∉ E and pairResidue q τ ≠ 0.
     - source: "Lemma 3.5, pole exclusions in the boundary proof"
       lean: "ClassOnePalomar.ResidueClass.finite_W_poles_line_Icc"
       module: "Palomar.ClassOne.Solution"
@@ -373,16 +402,18 @@ alignment:
       status: proved
       note: >-
         Under RH, Z2, Z3, Littlewood's gap estimate and r ≥ 2, the explicit odd-series
-        continuation is meromorphic on Re s > r − 1 and agrees pointwise on Re s > r. Every
-        meromorphic continuation with codiscrete agreement there has boundary Re s = r − 1.
+        continuation is meromorphic on Re s > r − 1 and agrees pointwise on Re s > r.
+        Every function meromorphic on Re s > r − 1 that agrees codiscretely with the defining
+        series on Re s > r has natural boundary Re s = r − 1.
     - source: "Theorem 3.6, continuation and universal boundary"
       lean: "ClassOnePalomar.ResidueClass.phi2_natural_boundary_of_proved"
       module: "Palomar.ClassOne.Solution"
       status: proved
       note: >-
         Under nonzero q, q ≥ 2, GRH at q, Z3, Littlewood's gap estimate and strip Stirling, a
-        meromorphic continuation to Re s > 1 agrees pointwise on Re s > 2, and every meromorphic
-        continuation with codiscrete agreement there has boundary Re s = 1.
+        meromorphic continuation to Re s > 1 agrees pointwise on Re s > 2.
+        Every function meromorphic on Re s > 1 that agrees codiscretely with the defining
+        series on Re s > 2 has natural boundary Re s = 1.
     - source: "Proposition 3.7, higher-fold decomposition"
       lean: "ClassOnePalomar.ResidueClass.Gamma_mul_PhiR_eq_of_proved"
       module: "Palomar.ClassOne.Solution"
@@ -430,16 +461,18 @@ alignment:
       status: proved
       note: >-
         Under nonzero q, q ≥ 2, GRH at q, Z3, Littlewood's gap estimate, strip Stirling and r ≥
-        2, a meromorphic continuation to Re s > r − 1 agrees pointwise on Re s > r, and every
-        meromorphic continuation with codiscrete agreement there has boundary Re s = r − 1.
+        2, a meromorphic continuation to Re s > r − 1 agrees pointwise on Re s > r.
+        Every function meromorphic on Re s > r − 1 that agrees codiscretely with the defining
+        series on Re s > r has natural boundary Re s = r − 1.
     - source: "Theorem 3.9, binary case"
       lean: "ClassOnePalomar.ResidueClass.phi2_natural_boundary_finite_exceptions"
       module: "Palomar.ClassOne.Solution"
       status: proved
       note: >-
         Under nonzero q, q ≥ 2, finite off-line strip zeros, Z3, Littlewood's gap estimate and
-        strip Stirling, a meromorphic continuation to Re s > 1 agrees pointwise on Re s > 2, and
-        every meromorphic continuation with codiscrete agreement there has boundary Re s = 1.
+        strip Stirling, a meromorphic continuation to Re s > 1 agrees pointwise on Re s > 2.
+        Every function meromorphic on Re s > 1 that agrees codiscretely with the defining
+        series on Re s > 2 has natural boundary Re s = 1.
     - source: "Theorem 3.9, continuation and universal boundary"
       lean: "ClassOnePalomar.ResidueClass.phiR_natural_boundary_finite_exceptions"
       module: "Palomar.ClassOne.Solution"
@@ -447,8 +480,8 @@ alignment:
       note: >-
         Under nonzero q, q ≥ 2, finite off-line strip zeros, Z3, Littlewood's gap estimate,
         strip Stirling and r ≥ 2, a meromorphic continuation to Re s > r − 1 agrees pointwise on
-        Re s > r, and every meromorphic continuation with codiscrete agreement there has
-        boundary Re s = r − 1.
+        Re s > r. Every function meromorphic on Re s > r − 1 that agrees codiscretely with
+        the defining series on Re s > r has natural boundary Re s = r − 1.
     - source: "Theorem 4.1, positive regularized limit"
       lean: "ClassOnePalomar.ResidueClass.phiR_sub_main_real_limit_of_proved"
       module: "Palomar.ClassOne.Solution"
@@ -457,7 +490,7 @@ alignment:
         Under nonzero q, q ≥ 2, GRH at q, Z3 and r ≥ 2, the η-weighted class-one right normal
         limit at r − 1 after main-term subtraction equals the stated φ(q)-normalized
         squared-weight sum and is positive.
-    - source: "Section 4, agreement of the unrestricted continuation with its series"
+    - source: "§4.2, initial-half-plane agreement for the continuation used in Proposition 4.2, Corollary 4.3 and Proposition 4.4"
       lean: "ClassOnePalomar.PhiRProof.PhiR_eq_PhiRc"
       module: "Palomar.ClassOne.Solution"
       status: proved
@@ -469,9 +502,9 @@ alignment:
       module: "Palomar.ClassOne.Solution"
       status: proved
       note: >-
-        Assume RH, Z2, Z3 and r ≥ 2. The main-term-subtracted unrestricted continuation is
-        holomorphic on Re s > r − 1. At every real τ its right normal limit weighted by η is the
-        ordered-pair atom times the stated binomial and Gamma factor.
+        Under RH, Z2, Z3 and r ≥ 2, the actual Lean difference PhiRc r − phiRMain r is
+        analytic at every point with Re s > r − 1. For every real τ, η times this difference
+        at r − 1 + iτ + η tends to choose(r, 2) · pairAtom(τ)/Γ(r − 1 + iτ) as η ↓ 0.
     - source: "Corollary 4.3, positive regularized limit"
       lean: "ClassOnePalomar.PhiRProof.phiR_sub_main_real_limit"
       module: "Palomar.ClassOne.Solution"

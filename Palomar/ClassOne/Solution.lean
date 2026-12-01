@@ -45,7 +45,8 @@ abbrev HH : Set ℂ := halfPlane 1
 def lineOne : Set ℂ := {s | s.re = 1}
 /-- The zeros of ζ in the open critical strip 0 < Re ρ < 1. -/
 def NontrivialZeros : Set ℂ := {ρ | riemannZeta ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1}
-/-- The meromorphic order of ζ as a natural number, giving the multiplicity at a nontrivial zero. -/
+/-- The meromorphic order of ζ at `ρ`, with infinite order and negative orders mapped to zero.
+At a nontrivial zero this gives its multiplicity. -/
 def zetaMult (ρ : ℂ) : ℕ := ((meromorphicOrderAt riemannZeta ρ).untopD 0).toNat
 /-- The punctured limit of (s − a) f(s) at a is c. For a meromorphic germ of order at least −1 this is its Laurent residue. -/
 def HasResidue (f : ℂ → ℂ) (a c : ℂ) : Prop :=
@@ -112,7 +113,8 @@ logarithmic derivative weighted by `cB`, the rational term weighted by `cA`, and
 def phiRRest (r : ℕ) (s : ℂ) : ℂ :=
   ((cB r : ℂ) * Gamma (s - r + 1) * negLogDerivZeta (s - r + 1) + (cA r : ℂ) / (s - r) + KR r s) *
     (Gamma s)⁻¹
-/-- The explicit unrestricted higher-fold continuation, the shifted binary continuation times its coefficient plus the normalized remainder, used on Re s > r − 1 under RH and r ≥ 2. -/
+/-- The totalized formula `phiRCoef r s * Phi2c (s − r + 2) + phiRRest r s`.
+For `r ≥ 2` it agrees pointwise with `PhiR r` on `Re s > r`. -/
 def PhiRc (r : ℕ) (s : ℂ) : ℂ := phiRCoef r s * Phi2c (s - r + 2) + phiRRest r s
 end
 end PhiRProof
@@ -222,7 +224,9 @@ def pairWeight (q : ℕ) [modulus_nonzero : NeZero q] (p : OrdinatePair q) : ℂ
 /-- The sum of the two critical-line points, `1 + i(t₁ + t₂)`. -/
 def pairPoint (q : ℕ) [modulus_nonzero : NeZero q] (p : OrdinatePair q) : ℂ :=
   criticalPoint p.1 + criticalPoint p.2
-/-- The double Cauchy series on the half-plane to the right of all pair locations. -/
+/-- For nonzero `q` and any complex `s`, the totalized sum of
+`pairWeight q p / (s − pairPoint q p)` over ordered ordinate pairs.
+Proposition 3.3 gives holomorphy on `Re s > 1` under GRH at `q`. -/
 def cauchySquare (q : ℕ) [modulus_nonzero : NeZero q] (s : ℂ) : ℂ :=
   ∑' p : OrdinatePair q, pairWeight q p / (s - pairPoint q p)
 end
@@ -262,8 +266,10 @@ def phi2Continuation (q : ℕ) [modulus_nonzero : NeZero q] (s : ℂ) : ℂ :=
 /-- The set of ordered ordinate pairs whose ordinates sum to `τ`, including a diagonal pair when present. -/
 def pairFibre (q : ℕ) [modulus_nonzero : NeZero q] (τ : ℝ) : Set (OrdinatePair q) :=
   {p | (p.1 : ℝ) + (p.2 : ℝ) = τ}
-/-- The totalized sum of products of Gamma weights over ordered ordinate pairs summing to `τ`.
-Lemma 3.4 identifies it with the one-sided normal limit in Gamma-multiplied form under GRH and Z3. -/
+/-- For nonzero `q`, the totalized sum of `pairWeight q p` over ordered pairs of ordinates
+summing to `τ`. Under GRH at `q` and Z3, Lemma 3.4 identifies it with the limit of
+`η(C_q + H_q)(1 + iτ + η)` as `η ↓ 0`, where `C_q` is `cauchySquare q` and `H_q` is
+`holomorphicCorrection q`. -/
 def pairResidue (q : ℕ) [modulus_nonzero : NeZero q] (τ : ℝ) : ℂ :=
   ∑' p : pairFibre q τ, pairWeight q p.1
 end
@@ -313,7 +319,9 @@ def binaryFactor (q r : ℕ) : ℂ := (r.choose 2 : ℂ) * principalWeight q ^ (
 def linearFactor (q r : ℕ) : ℂ := ((r : ℂ) - 2 * (r.choose 2 : ℂ)) * principalWeight q ^ (r - 1)
 /-- The coefficient of the rational term `1/(s − r)`, `(1 − r + choose(r,2))/φ(q)^r`. It vanishes at `r = 2`. -/
 def constantFactor (q r : ℕ) : ℂ := (1 - (r : ℂ) + (r.choose 2 : ℂ)) * principalWeight q ^ r
-/-- The Mellin correction from three or more residual factors and the three compensating tails. -/
+/-- The Mellin integral of `higherTail q r` over `0 < x ≤ 1`, plus
+`E_r(s) − b_r E_2(s − r + 2) − ℓ_r E_1(s − r + 1)`, where `E_k = tailMellin q k`,
+`b_r = binaryFactor q r` and `ℓ_r = linearFactor q r`. -/
 def higherRemainder (q r : ℕ) (s : ℂ) : ℂ :=
   (∫ x in Ioc (0 : ℝ) 1, higherTail q r x * (x : ℂ) ^ (s - 1)) +
     tailMellin q r s - binaryFactor q r * tailMellin q 2 (s - r + 2) -
@@ -343,8 +351,8 @@ namespace PhiRProof
 section
 open Paper2
 open Phi2Proof
-/-- The real sum of `π m(ρ)^2/cosh(π Im ρ)` over distinct nontrivial zeta zeros.
-Under RH this equals the ordinate-zero atom `Phi2Proof.pairAtom 0` after coercion to ℂ. -/
+/-- The totalized real sum of `π m(ρ)^2 / cosh(π Im ρ)` over distinct nontrivial zeta zeros.
+This is the expression used for the ordinate-zero mass in the compared Proposition 4.4 formula. -/
 def muZero : ℝ :=
   ∑' ρ : NontrivialZeros,
     Real.pi * (zetaMult (ρ : ℂ) : ℝ) ^ 2 / Real.cosh (Real.pi * (ρ : ℂ).im)
@@ -378,7 +386,8 @@ def deletedTwoHeat (x : ℝ) : ℝ :=
 section
 open Phi2Proof (FL)
 local notation "f₂" => smoothed 2
-/-- The difference of the two heat powers after removal of the term linear in the deleted heat sum, with the other factors replaced by the leading heat term. -/
+/-- The real expression `F(x)^r − F₂(x)^r − r(x⁻¹)^(r−1) P(x)`, where `F = FL`,
+`F₂ = smoothed 2` and `P = deletedTwoHeat`. The exponent `r − 1` is natural-number subtraction. -/
 def twoHeatRemainder (r : ℕ) (x : ℝ) : ℝ :=
   FL x ^ r - f₂ x ^ r - (r : ℝ) * x⁻¹ ^ (r - 1) * deletedTwoHeat x
 /-- The complex-valued version of the real heat difference `twoHeatRemainder r`. -/
@@ -398,7 +407,9 @@ end
 /-- The Euler correction plus the Mellin remainder subtracted from the unrestricted continuation at modulus two. -/
 def twoDifference (r : ℕ) (s : ℂ) : ℂ :=
   twoEulerCorrection r s + twoHolomorphicRemainder r s
-/-- The odd-summand continuation obtained by deleting the Euler-factor contribution and the holomorphic Mellin remainder from the unrestricted continuation. -/
+/-- The explicit modulus-two formula `PhiRc r s − twoEulerCorrection r s − twoHolomorphicRemainder r s`.
+Under RH and `r ≥ 2`, the difference `PhiRc r − phiRTwoContinuation r − twoEulerCorrection r`
+agrees on `Re s > r − 1` with an analytic function on `Re s > r − 3/2`. -/
 def phiRTwoContinuation (r : ℕ) (s : ℂ) : ℂ :=
   PhiRProof.PhiRc r s - twoDifference r s
 end ResidueClass
@@ -463,8 +474,9 @@ including zero entries with zero weight. Its initial half-plane is `Re s > r`. -
 def PhiR (r : ℕ) (s : ℂ) : ℂ :=
   ∑' k : Fin r → ℕ, (∏ i, ((ArithmeticFunction.vonMangoldt (k i) : ℝ) : ℂ)) *
     (((∑ i, k i : ℕ) : ℂ)) ^ (-s)
-/-- Unrestricted agreement used in §4. For `r ≥ 2`, the original series
-equals the explicit continuation at each point of `Re s > r`. -/
+/-- §4.2, initial-half-plane agreement. For `r ≥ 2`, the unrestricted series `PhiR r`
+equals `PhiRc r` at each point of `Re s > r`. This is the formula used in Proposition 4.2,
+Corollary 4.3 and Proposition 4.4. -/
 theorem PhiR_eq_PhiRc {r : ℕ} (hr : 2 ≤ r) {s : ℂ} (hs : (r : ℝ) < s.re) : PhiR r s = PhiRc r s := by
   exact GoldbachBoundaries.PhiRProof.PhiR_eq_PhiRc hr hs
 /-- Proposition 4.4, low-zero certification. Unconditionally, the four specified positive zero intervals each contain exactly one simple critical-line zero and exhaust the positive nontrivial ordinates through height 32. -/
@@ -499,7 +511,10 @@ end
 section
 open Paper2
 open Phi2Proof
-/-- Proposition 4.2, holomorphy and normal limit. Assume RH, Z2, Z3 and r ≥ 2. The main-term-subtracted unrestricted continuation is holomorphic on Re s > r − 1. At every real τ its right normal limit weighted by η is the ordered-pair atom times the stated binomial and Gamma factor. -/
+/-- Proposition 4.2, holomorphy and normal limit. Under RH, Z2, Z3 and `r ≥ 2`, the actual Lean
+difference `PhiRc r − phiRMain r` is analytic at every point with `Re s > r − 1`.
+For every real `τ`, `η` times this difference at `r − 1 + iτ + η` tends to
+`choose(r, 2) * pairAtom τ / Γ(r − 1 + iτ)` as `η ↓ 0`. -/
 theorem phiR_sub_main_radial_limit (hRH : RiemannHypothesis) (hZ2 : Z2) (hZ3 : Z3) {r : ℕ} (hr : 2 ≤ r) :
     AnalyticOnNhd ℂ (fun s => PhiRc r s - phiRMain r s) (halfPlane ((r : ℝ) - 1)) ∧
     ∀ τ : ℝ, Tendsto (fun η : ℝ => (η : ℂ) *
@@ -535,7 +550,9 @@ theorem phiRc_sub_phiRTwoContinuation_extends (hRH : RiemannHypothesis) {r : ℕ
       EqOn H (fun s ↦ PhiRProof.PhiRc r s - phiRTwoContinuation r s - twoEulerCorrection r s)
         (halfPlane ((r : ℝ) - 1)) := by
   exact @GoldbachBoundaries.ResidueClass.phiRc_sub_phiRTwoContinuation_extends hRH r hr
-/-- Section 3.5, the case q = 2, continuation and universal boundary. Under RH, Z2, Z3, Littlewood's gap estimate and r ≥ 2, the explicit odd-series continuation is meromorphic on Re s > r − 1 and agrees pointwise on Re s > r. Every meromorphic continuation with codiscrete agreement there has boundary Re s = r − 1. -/
+/-- Section 3.5, the case q = 2, continuation and universal boundary. Under RH, Z2, Z3, Littlewood's gap estimate and r ≥ 2, the explicit odd-series continuation is meromorphic on Re s > r − 1 and agrees pointwise on Re s > r.
+Every function meromorphic on `Re s > r − 1` that agrees codiscretely with the defining series
+on `Re s > r` has natural boundary `Re s = r − 1`. -/
 theorem phiR_two_natural_boundary_of_unrestricted (hRH : RiemannHypothesis) (hZ2 : Z2) (hZ3 : Z3) (hL : ZLittlewood) {r : ℕ} (hr : 2 ≤ r) :
     (MeromorphicOn (phiRTwoContinuation r) (halfPlane ((r : ℝ) - 1)) ∧
       EqOn (phiRTwoContinuation r) (PhiR 2 r) (halfPlane r)) ∧
@@ -546,8 +563,8 @@ theorem phiR_two_natural_boundary_of_unrestricted (hRH : RiemannHypothesis) (hZ2
 end
 section
 variable (q : ℕ) [modulus_nonzero : NeZero q]
-/-- Lemma 3.1, Dirichlet series identity. On `Re s > 1`, the character average
-`D` at nonzero modulus `q` equals the Dirichlet series of the class-one von Mangoldt weight. -/
+/-- Lemma 3.1, Dirichlet series identity. For every nonzero natural modulus `q` and complex
+`s` with `Re s > 1`, `D(q,s) = ∑_{n≥1} Λ(n) 𝟙_{n≡1 mod q} n^(−s)`. -/
 theorem D_eq_lSeries {s : ℂ} (hs : 1 < s.re) :
     D q s = LSeries (fun n ↦ (mangoldtOne q n : ℂ)) s := by
   exact GoldbachBoundaries.ResidueClass.D_eq_lSeries q hs
@@ -579,8 +596,9 @@ theorem D_eq_primitive_average {s : ℂ} (hs : 0 < s.re) (hs₁ : s ≠ 1) (hne 
 end
 section
 variable {q : ℕ} [modulus_nonzero : NeZero q]
-/-- Lemma 3.1, zero-free region input. For a character modulo nonzero `q`, the inducing
-primitive L-function is nonzero at `Re s ≥ 1`, using Mathlib’s totalized value at a pole. -/
+/-- Lemma 3.1, zero-free region input. For every character `χ` modulo nonzero `q` and every
+complex `s` with `Re s ≥ 1`, `primitiveL χ s ≠ 0`.
+At `s = 1` for the principal character this concerns Mathlib’s assigned value at the zeta pole. -/
 theorem primitiveL_ne_zero_of_one_le_re (χ : DirichletCharacter ℂ q) {s : ℂ} (hs : 1 ≤ s.re) :
     primitiveL χ s ≠ 0 := by
   exact GoldbachBoundaries.ResidueClass.primitiveL_ne_zero_of_one_le_re χ hs
@@ -588,7 +606,9 @@ theorem primitiveL_ne_zero_of_one_le_re (χ : DirichletCharacter ℂ q) {s : ℂ
 theorem summable_norm_gammaWeight (hGRH : GRH q) :
     Summable (fun t : Ordinates q ↦ ‖gammaWeight q t‖) := by
   exact @GoldbachBoundaries.ResidueClass.summable_norm_gammaWeight q inferInstance hGRH
-/-- Lemma 3.5, density with exclusions. Under nonzero q, GRH at q, Littlewood's gap estimate and strip Stirling, for any real y, ε > 0 and finite set E of ordinates, a distinct τ within ε of y outside E has nonzero atom. -/
+/-- Lemma 3.5, density with exclusions. Under nonzero `q`, GRH at `q`, Littlewood's gap estimate
+and strip Stirling, for any real `y`, `ε > 0` and arbitrary finite set `E ⊆ ℝ`, there is a
+real `τ` with `τ ≠ y`, `|τ − y| < ε`, `τ ∉ E` and `pairResidue q τ ≠ 0`. -/
 theorem exists_nearby_pairResidue_ne_zero (hGRH : GRH q) (hGap : Paper2.ZLittlewood) (hStir : Phi2HInf.StirlingStrip) (y : ℝ) {ε : ℝ} (hε : 0 < ε) {E : Set ℝ} (hE : E.Finite) :
     ∃ τ : ℝ, τ ≠ y ∧ |τ - y| < ε ∧ τ ∉ E ∧ pairResidue q τ ≠ 0 := by
   exact @GoldbachBoundaries.ResidueClass.exists_nearby_pairResidue_ne_zero q inferInstance hGRH hGap hStir y ε hε E hE
@@ -675,13 +695,17 @@ theorem phiR_sub_main_real_limit_of_proved (hq : 2 ≤ q) (hGRH : GRH q) (hZ3 : 
     0 < (r.choose 2 : ℝ) / ((q.totient : ℝ) ^ r * ((r - 2).factorial : ℝ)) *
       ∑' t : Ordinates q, (ordinateWeight q t : ℝ) ^ 2 * ‖Gamma (criticalPoint t)‖ ^ 2 := by
   exact @GoldbachBoundaries.ResidueClass.phiR_sub_main_real_limit_of_proved q inferInstance hq hGRH hZ3 r hr
-/-- Theorem 3.6, continuation and universal boundary. Under nonzero q, q ≥ 2, GRH at q, Z3, Littlewood's gap estimate and strip Stirling, a meromorphic continuation to Re s > 1 agrees pointwise on Re s > 2, and every meromorphic continuation with codiscrete agreement there has boundary Re s = 1. -/
+/-- Theorem 3.6, continuation and universal boundary. Under nonzero q, q ≥ 2, GRH at q, Z3, Littlewood's gap estimate and strip Stirling, a meromorphic continuation to Re s > 1 agrees pointwise on Re s > 2.
+Every function meromorphic on `Re s > 1` that agrees codiscretely with the defining series
+on `Re s > 2` has natural boundary `Re s = 1`. -/
 theorem phi2_natural_boundary_of_proved (hq : 2 ≤ q) (hGRH : GRH q) (hZ3 : Paper2.Z3) (hGap : Paper2.ZLittlewood) (hStir : Phi2HInf.StirlingStrip) :
     (∃ F : ℂ → ℂ, MeromorphicOn F HH ∧ EqOn F (Phi2 q) (halfPlane 2)) ∧
     (∀ F : ℂ → ℂ, MeromorphicOn F HH → F =ᶠ[codiscreteWithin (halfPlane 2)] Phi2 q →
       IsNaturalBoundary F HH lineOne) := by
   exact @GoldbachBoundaries.ResidueClass.phi2_natural_boundary_of_proved q inferInstance hq hGRH hZ3 hGap hStir
-/-- Theorem 3.8, continuation and universal boundary. Under nonzero q, q ≥ 2, GRH at q, Z3, Littlewood's gap estimate, strip Stirling and r ≥ 2, a meromorphic continuation to Re s > r − 1 agrees pointwise on Re s > r, and every meromorphic continuation with codiscrete agreement there has boundary Re s = r − 1. -/
+/-- Theorem 3.8, continuation and universal boundary. Under nonzero q, q ≥ 2, GRH at q, Z3, Littlewood's gap estimate, strip Stirling and r ≥ 2, a meromorphic continuation to Re s > r − 1 agrees pointwise on Re s > r.
+Every function meromorphic on `Re s > r − 1` that agrees codiscretely with the defining series
+on `Re s > r` has natural boundary `Re s = r − 1`. -/
 theorem phiR_natural_boundary_of_proved (hq : 2 ≤ q) (hGRH : GRH q) (hZ3 : Paper2.Z3) (hGap : Paper2.ZLittlewood) (hStir : Phi2HInf.StirlingStrip) {r : ℕ} (hr : 2 ≤ r) :
     (∃ F : ℂ → ℂ, MeromorphicOn F (halfPlane ((r : ℝ) - 1)) ∧
       EqOn F (PhiR q r) (halfPlane r)) ∧
@@ -689,13 +713,17 @@ theorem phiR_natural_boundary_of_proved (hq : 2 ≤ q) (hGRH : GRH q) (hZ3 : Pap
       F =ᶠ[codiscreteWithin (halfPlane r)] PhiR q r →
       IsNaturalBoundary F (halfPlane ((r : ℝ) - 1)) (lineAt ((r : ℝ) - 1))) := by
   exact @GoldbachBoundaries.ResidueClass.phiR_natural_boundary_of_proved q inferInstance hq hGRH hZ3 hGap hStir r hr
-/-- Theorem 3.9, binary case. Under nonzero q, q ≥ 2, finite off-line strip zeros, Z3, Littlewood's gap estimate and strip Stirling, a meromorphic continuation to Re s > 1 agrees pointwise on Re s > 2, and every meromorphic continuation with codiscrete agreement there has boundary Re s = 1. -/
+/-- Theorem 3.9, binary case. Under nonzero q, q ≥ 2, finite off-line strip zeros, Z3, Littlewood's gap estimate and strip Stirling, a meromorphic continuation to Re s > 1 agrees pointwise on Re s > 2.
+Every function meromorphic on `Re s > 1` that agrees codiscretely with the defining series
+on `Re s > 2` has natural boundary `Re s = 1`. -/
 theorem phi2_natural_boundary_finite_exceptions (hq : 2 ≤ q) (hE : (OffLineZeros q).Finite) (hZ3 : Paper2.Z3) (hGap : Paper2.ZLittlewood) (hStir : Phi2HInf.StirlingStrip) :
     (∃ F : ℂ → ℂ, MeromorphicOn F HH ∧ EqOn F (Phi2 q) (halfPlane 2)) ∧
     (∀ F : ℂ → ℂ, MeromorphicOn F HH → F =ᶠ[codiscreteWithin (halfPlane 2)] Phi2 q →
       IsNaturalBoundary F HH lineOne) := by
   exact @GoldbachBoundaries.ResidueClass.phi2_natural_boundary_finite_exceptions q inferInstance hq hE hZ3 hGap hStir
-/-- Theorem 3.9, continuation and universal boundary. Under nonzero q, q ≥ 2, finite off-line strip zeros, Z3, Littlewood's gap estimate, strip Stirling and r ≥ 2, a meromorphic continuation to Re s > r − 1 agrees pointwise on Re s > r, and every meromorphic continuation with codiscrete agreement there has boundary Re s = r − 1. -/
+/-- Theorem 3.9, continuation and universal boundary. Under nonzero q, q ≥ 2, finite off-line strip zeros, Z3, Littlewood's gap estimate, strip Stirling and r ≥ 2, a meromorphic continuation to Re s > r − 1 agrees pointwise on Re s > r.
+Every function meromorphic on `Re s > r − 1` that agrees codiscretely with the defining series
+on `Re s > r` has natural boundary `Re s = r − 1`. -/
 theorem phiR_natural_boundary_finite_exceptions (hq : 2 ≤ q) (hE : (OffLineZeros q).Finite) (hZ3 : Paper2.Z3) (hGap : Paper2.ZLittlewood) (hStir : Phi2HInf.StirlingStrip) {r : ℕ} (hr : 2 ≤ r) :
     (∃ F : ℂ → ℂ, MeromorphicOn F (halfPlane ((r : ℝ) - 1)) ∧
       EqOn F (PhiR q r) (halfPlane r)) ∧
