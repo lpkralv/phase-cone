@@ -713,4 +713,4 @@ The Lake toolchain and dependency lockfile match the source project. The release
 
 All cited project declarations were located. The class-one appendix prints public statements. The class-one README lists the private helpers. The pointwise Gamma identity is `norm_Gamma_half_sq`, a private lemma in [`Phi2/Fill/norm_bKer.lean`](GoldbachBoundaries/Phi2/Fill/norm_bKer.lean). Lean and Mathlib supply the standard axioms, notation, and `RiemannHypothesis`.
 
-An imported module retains five `sorry` placeholders on results outside the cited set: `thm_class_i`, `thm_class_ii`, `rem_class_domain`, `ex_squares` and `ex_S`. [Paper2/Statements.lean](GoldbachBoundaries/Paper2/Statements.lean)
+No module of the local development contains a `sorry`.

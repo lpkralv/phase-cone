@@ -105,11 +105,9 @@ status:
     cone carries strip Stirling and its strip, window, least-height, coefficient lower bound,
     sector and bin-mass conditions. The alignment records the premises of each support
     declaration. The axiom and sorry counts apply to the compared Solution declarations.
-    Challenge contains deliberate theorem stubs. The library contains five unrelated sorry
-    placeholders in GoldbachBoundaries/Paper2/Statements.lean (thm_class_i, thm_class_ii,
-    rem_class_domain, ex_squares, ex_S). The pinned PrimeNumberTheoremAnd dependency emits two
-    sorry warnings in Wiener.lean. The compared declarations depend on none of these seven
-    placeholders.
+    Challenge contains deliberate theorem stubs. The local library has no sorry. The pinned
+    PrimeNumberTheoremAnd dependency emits two sorry warnings in Wiener.lean. The compared
+    declarations depend on neither.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]

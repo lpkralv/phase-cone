@@ -12,7 +12,7 @@ public import GoldbachBoundaries.Paper2.M6.Fill.local_form_slitDiscL_of_slitDisc
 # M6: Theorem D for the Goldbach series (`cl:ex:G`, conclusions)
 
 Paper 2's Theorem D for `G` is paper 1's Theorem A, so `ex_G` is proved from paper 1's `ThmA` library, not through
-`thm_class_i`/`thm_class_ii` (M7). Three translations:
+the general class theorem (`cl:thm:class`, not formalized). Three translations:
 
 1. **Regions and germs.** Under RH, `catalogueL idL = catalogue` (M4a's `prop_catalogue_i_proof`, paper 1's
    `catalogue_subset_HH`), `idL.HL = ℍ`, `idL.RL = {σ > 2}` (M4b), so `IsAdmissibleGermOn G (ℍ_L ∖ 𝒞_L) R_L` is paper 1's

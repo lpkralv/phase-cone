@@ -94,10 +94,9 @@ status:
     least one at the minimum. The transfer lemma assumes disc nonextension of H from Re s > 1
     at every point of L, globally meromorphic D and codiscrete agreement of F with D + H on
     Re s > 1. The compared Solution declarations are sorry-free and use only the listed axioms.
-    Challenge contains deliberate theorem stubs. The library contains five unrelated sorry placeholders in
-    GoldbachBoundaries/Paper2/Statements.lean (thm_class_i, thm_class_ii, rem_class_domain,
-    ex_squares, ex_S). The pinned PrimeNumberTheoremAnd dependency emits two sorry warnings in
-    Wiener.lean. The compared declarations depend on none of these seven placeholders.
+    Challenge contains deliberate theorem stubs. The local library has no sorry. The pinned
+    PrimeNumberTheoremAnd dependency emits two sorry warnings in Wiener.lean. The compared
+    declarations depend on neither.
   axioms: ["propext", "Quot.sound", "Classical.choice"]
 
 automation:

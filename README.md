@@ -52,7 +52,7 @@ lake env lean t0-boundary/Check.lean
 lake env lean class-one/Check.lean
 ```
 
-The local `GoldbachBoundaries` development has five `sorry` placeholders in `Paper2/Statements.lean`, all outside the cited results. The pinned `PrimeNumberTheoremAnd` dependency also emits two `sorry` warnings from `Wiener.lean` during the build. The axiom checks confirm that none of the checked declarations depends on any of these placeholders. [Local source declarations](GoldbachBoundaries/Paper2/Statements.lean)
+The local `GoldbachBoundaries` development has no `sorry`. The pinned `PrimeNumberTheoremAnd` dependency emits two `sorry` warnings from `Wiener.lean` during the build. The axiom checks confirm that none of the checked declarations depends on them.
 
 ## Use of AI
 
