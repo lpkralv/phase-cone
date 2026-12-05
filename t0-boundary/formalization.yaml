@@ -106,8 +106,9 @@ status:
     sector and bin-mass conditions. The alignment records the premises of each support
     declaration. The axiom and sorry counts apply to the compared Solution declarations.
     Challenge contains deliberate theorem stubs. The local library has no sorry. The pinned
-    PrimeNumberTheoremAnd dependency has two lemmas proved by sorry, in Wiener.lean; none of
-    the compared declarations depends on either of them.
+    PrimeNumberTheoremAnd dependency has five lemmas proved by sorry in the modules this library
+    imports (two in Wiener.lean, three in StrongPNT.lean); none of the compared declarations
+    depends on any of them.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]

@@ -52,7 +52,7 @@ lake env lean t0-boundary/Check.lean
 lake env lean class-one/Check.lean
 ```
 
-The local `GoldbachBoundaries` development has no `sorry`. The pinned `PrimeNumberTheoremAnd` dependency emits two `sorry` warnings from `Wiener.lean` during the build. The axiom checks confirm that none of the checked declarations depends on them.
+The local `GoldbachBoundaries` development has no `sorry`. The pinned `PrimeNumberTheoremAnd` dependency has five lemmas proved by `sorry` in the modules this library imports: two in `Wiener.lean` and three in `StrongPNT.lean`. The axiom checks confirm that none of the checked declarations depends on them.
 
 ## Use of AI
 

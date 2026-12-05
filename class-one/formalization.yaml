@@ -111,8 +111,8 @@ status:
     in the alignment.
     The axiom and sorry counts describe the compared Solution declarations. Challenge contains
     theorem stubs. The local library has no sorry. The pinned PrimeNumberTheoremAnd dependency
-    has two lemmas proved by sorry, in Wiener.lean; none of the compared declarations depends
-    on either of them.
+    has five lemmas proved by sorry in the modules this library imports (two in Wiener.lean,
+    three in StrongPNT.lean); none of the compared declarations depends on any of them.
     The novelty of the compared results has not been established.
   sorry_count: 0
   sorry_in_definitions: 0
