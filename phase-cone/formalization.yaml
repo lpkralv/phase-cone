@@ -95,8 +95,8 @@ status:
     at every point of L, globally meromorphic D and codiscrete agreement of F with D + H on
     Re s > 1. The compared Solution declarations are sorry-free and use only the listed axioms.
     Challenge contains deliberate theorem stubs. The local library has no sorry. The pinned
-    PrimeNumberTheoremAnd dependency emits two sorry warnings in Wiener.lean. The compared
-    declarations depend on neither.
+    PrimeNumberTheoremAnd dependency has two lemmas proved by sorry, in Wiener.lean; none of
+    the compared declarations depends on either of them.
   axioms: ["propext", "Quot.sound", "Classical.choice"]
 
 automation:

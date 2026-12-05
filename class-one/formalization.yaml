@@ -110,8 +110,9 @@ status:
     take strip Stirling and the strip, phase or integer-weight, minimum and bin hypotheses
     in the alignment.
     The axiom and sorry counts describe the compared Solution declarations. Challenge contains
-    theorem stubs. The local library has no sorry. The compared declarations depend on neither
-    of the two sorry warnings in PrimeNumberTheoremAnd's Wiener.lean.
+    theorem stubs. The local library has no sorry. The pinned PrimeNumberTheoremAnd dependency
+    has two lemmas proved by sorry, in Wiener.lean; none of the compared declarations depends
+    on either of them.
     The novelty of the compared results has not been established.
   sorry_count: 0
   sorry_in_definitions: 0
